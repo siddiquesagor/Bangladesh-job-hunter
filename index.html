@@ -22,6 +22,7 @@ h1{margin:0 0 12px;font-size:clamp(34px,5.2vw,56px);line-height:1.15;color:#fff;
 .counter{color:#d8c9b8;font-size:16px;letter-spacing:1px}
 .paperRow{display:flex;gap:10px;align-items:center;margin:20px 0 6px;color:#e9dccb;font-weight:600}
 .topic{border:1px solid rgba(202,181,167,.6);border-radius:999px;padding:1px 12px;font-size:13px;font-weight:500}
+.topic.light{background:#cab5a7;color:#0f2e38;border-color:#cab5a7;font-weight:700}
 .hlTitle{display:block;color:#fff;text-decoration:none;font-size:clamp(22px,3.4vw,34px);font-weight:700;line-height:1.35;min-height:2.7em}
 .hlTitle:hover{text-decoration:underline}
 .progressRow{display:flex;align-items:center;gap:22px;margin-top:14px}
@@ -59,8 +60,8 @@ footer{text-align:center;color:#b9a892;padding:26px 16px;font-size:14px}
 <div class="note">📋 প্রতিদিন সকালে নতুন সার্কুলার স্বয়ংক্রিয়ভাবে যোগ হয়, আর মেয়াদ শেষ হওয়াগুলো দেখানো হয় না।</div>
 </header>
 
-<div class="panel" aria-label="বিসিএস ও পরীক্ষার হেডলাইন">
-<div class="panelTop"><span class="pill sand">📰 বিসিএস ও পরীক্ষার হেডলাইন</span><span class="counter" id="hlCounter"></span></div>
+<div class="panel" aria-label="বিসিএস ও হালকা খবর">
+<div class="panelTop"><span class="pill sand">📰 বিসিএস ও হালকা খবর</span><span class="counter" id="hlCounter"></span></div>
 <div class="paperRow"><span id="hlPaper"></span><span class="topic" id="hlTopic"></span></div>
 <a class="hlTitle" id="hlTitle" target="_blank" rel="noopener"></a>
 <div class="progressRow"><div class="progress"><i id="hlBar"></i></div>
@@ -489,187 +490,217 @@ const DATA={
   }
  ],
  "headlines": [
-  {
-   "paper": "প্রথম আলো",
-   "title": "২০২৭ সালে কত বিদেশি শিক্ষার্থী নেবে, জানাল অস্ট্রেলিয়া",
-   "topic": "শিক্ষা",
-   "url": "https://www.prothomalo.com/education/higher-education/av64emz6ys"
-  },
-  {
-   "paper": "যুগান্তর",
-   "title": "প্রধানমন্ত্রীর ভারত সফর অনেকটাই চূড়ান্ত",
-   "topic": "বাংলাদেশ বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBCSE1VTHBYTGZmb3JqU2lRZXBFTVRTb3UyWVVvVHJYSGVmUEZUNkdNT2MwWXhxb1RhZmszb29lWTlqb3RfMi1EaTdRSkN4TldoTXZCVElDWk4?oc=5"
-  },
-  {
-   "paper": "দৈনিক ইত্তেফাক",
-   "title": "সরকারি কর্মচারীদের সন্তানদের শিক্ষাবৃত্তির আবেদন শুরু",
-   "topic": "শিক্ষা",
-   "url": "https://news.google.com/rss/articles/CBMi3wRBVV95cUxPYkpsNUFjZ3Q4bTFEcXRWTUVhb1VLSDd3WFlpS0hzODBKRXB4X04zVjJGVWJCR3Y1SFNfdmY5b0ZjNV9vNGxLbTdqZ0wybElzNDNGWnZFN3AwbTZmTVk3bEd1bkJ6ZXZrWnlwZzNrOG5wcE5pM3ZwQTI5aGpGMTBTakVVbTlPZ1ZoTzlOeWhPbktNNlFSWFRTd25nRFhZM0JYSjhHMGF4U3h3QUJ1X3NyNUg3YVFmVG9Rcy0xdXFtQkFRN3pLdlBobVJ5VElYazlmMWlVVnBYQjJjeVp5R000Z0ViTkFWUy1URzJ6OERjWmFONC1zdDRGaWRMM1hEZUhxUFpGTGdudjhzOWZwT1F4LThGVVVlWkRCdHk5S3BDS3plSVlSUzVCT2dmWTBLV0ZrSkE1Tkhqc0Jjd0F6dDh2Q2YtdURYSDF0VENhNGdaemt4b2o3TnV5azhuS01RdHc0RG9xb2lhX1pYSnJGbU0xaWhOUV8tek9hTmJsYkhSQ0o1YllUX3JrNGljc3JWcDI5SEEzTm04em9SbS1fS3dVRUJlU1F3QnpBMEMyRUJYZk5sSF9SWTlHSGR0emtoMURFcFFySlRVOHFzMWtGVElhd1ZQSVRKNTZJTUFnd1o4RDVOT244ZmlyXzdJem12bkh0VGc5eDNDTF9lN2tEV2RZalRybGFSM3BPRFRPMkxDSmRoQzE3a1c0NHF4ZVBaSW5vQ0I1QWoyX1hlUXRtNkNqTXJmaW54bm1YVFk1YS11cVVxTUdpdWtSNEhucWYwRURlLVJrYXBKLWxsM2w3NDJF0gHkBEFVX3lxTE5tdkVqREhXMlE5a3g1ZEh3NVBzaHctVjB2enR6YjBpS3JnN0kwWXVyUW5NbjROWFJoeTJjc3hZMTM2VkVTX0dXWnhMbE9RZUhQbGpPbEw1WVJBbll0NEFlcXRpU3Nhcmx4cVVkVU1nekdLNkRVNDJfSmhybktqVU9lNmtEQUxuOHNLSnlCbGdFS2RDMF9FUVZ4VjlOZmFYblNoZTgzT202ZHVFR0JndTctbmgxZWlnbEl4cWlxUWJBWW9FV1VqMjU3ZDZ6NUphYmw5NGc5UzZvWVF3M3hDS3pmREJrMHNwWVF0U3FDTzBHMkIxbnlRbEpkWnBmbHVIVnFKbGNvWEJ0SllRNjFQZkZ0eE0zeFRpalFVc3phR0N3VS1LelJ1QjNNR1UzN0RHRU5FSjI0Ti1GX1ZSU1J1dGxES3JaQWFVYUtiMzVDREV4VWs3VTM2ZXJOUW03TUJLUF9SMzlOdHdSaVk3VEFsdVJ6OE5pZmtfUnFDRXNxRGRXUTVLRlEwTDNZMnl1QnJPaWtqNGNZNzBWNmYxaS1haERibndmdENWb0VwQWl3U3JkaTNBXzNTU3F0V0lsaTg4UnpkblVtbm5faXlzNENnYURQRGM1R2kzUGtUeUMydDY2QkJabWtoX3ZBcFdBZjFmUEozTTdUWFVtay03Z2RZOG50cFpNekMwcVdIdmd6cWJudTZ6YkJhcDQzQXcybVZRSUFmR3ZUcU9LSXpZcE9Md2hmckpwMXNxN0EzSjZBaDdpLXktS1RKc3dzMnBJNTh6MVhsNGpKLWU3Q1h3VWF0VXhmNmt4SQ?oc=5"
-  },
-  {
-   "paper": "সমকাল",
-   "title": "পাটগ্রাম সীমান্তে ড্রোন ফেলে পালালেন ভারতীয় নাগরিক, উদ্ধার বিজিবির",
-   "topic": "আন্তর্জাতিক বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMilAZBVV95cUxPa2NPQ1F2MHNfY2dzS0wtZ05VcHVwSElYWlNJajhMdEFObWV3V1pCRGVtVmJDdmxXZXpuZ1RaLTdzYWZoczU2YmRISlM0dG1TQTZHa0EteWVGOS1NNmFkUjh5TDF4eTdFUGZiZllWaERIQ0EtLW9JODBzRjdLOVJCMTg3bGZrUTFPSkZ5YTU4TVdMaXNRend6WnJwdTUzRUJ0S2Eta0dDVGRIeG03V3BzeVgwQWN0bTZLRmUzM1ZrWi1zbV8wOHE4cDU4ZGdrU1BQZ21waHJOaFBDQk9jQmxHd0dUQTZUU0U4NjlrQm1PcUpZemdFakdtRnpOY3JHRnJjTUYzaWM4WS14YV9KTzMtenJBVFpJeWt5WHRJNFBiYVVQOEJLSFdBRWg4NDJia21OSjhKNGVkVWQ5U0Vha3ZXWkk3bk5LTUFEMGNVUUlkWXI0Q1d1MkFwNnUtTDVuTWhGMUVRLTBvZTRxTHN0U21QUUNib2I5NWk3MndpWVlOVjJCQkxuTGJSVFgwS0NXY2ZFOFg0XzJfaXRqVmhIbUFiWVZyUEJINGszMkI1ckNIVXdEOHNlV3lkM2VOSVBTTG9BVUJhUlZRWlZERlVIdnBlbEdUOFdTelU1cEw3ZVBWQ2RIaWVydzJvQ2pBRXktSFRCLXpwTURuTkQ1T1RHbWlQYk9QTXJ1V19sczV3TDBnRWJoTENhQ2doeEFka2ZOMjROZWdWbjVMQURSUXM0MWJ4QkpMM0huRlJaS09hZms5MzhUaHI3WXJuZllZRm9ic2pHZ2VGc3dYTndNbllDUC12OER1VEpBWWRUdWtMbFNpaW54UXhEeUQwMUU5YU01V2dCVTVaNE9lZ3NPQUFqY1RHeGE3NVJLSFQ2YlJnY3U0YjFRcG1yNXJTa0ttRzA0all6cGxaTHNMdkpzTm1HNFlNbU5nN3piY0x0M2ozcW5EeFotaV9DZ0x3ME1OaF9iSkVOSG1icXVkNFh0b2VRdTdxWVBvNU81b056VUZBbmt6SW1NT056Y0NfSGo2eFB6VEhlY241Zw?oc=5"
-  },
-  {
-   "paper": "The Daily Star",
-   "title": "Faisal Taher re-elected Uttara Club president",
-   "topic": "বাংলাদেশ বিষয়াবলি",
-   "url": "https://www.thedailystar.net/news/bangladesh/news/faisal-taher-re-elected-uttara-club-president-4370646"
-  },
-  {
-   "paper": "প্রথম আলো",
-   "title": "ভিনগ্রহ থেকে প্রথম বেতারসংকেত শনাক্ত করলেন বিজ্ঞানীরা",
-   "topic": "বিজ্ঞান ও প্রযুক্তি",
-   "url": "https://www.prothomalo.com/technology/science/g0q4n8dlxr"
-  },
-  {
-   "paper": "যুগান্তর",
-   "title": "বন ও পরিবেশ খাতে যোগ্যদের নিয়োগ নিশ্চিতে কাজ করব: পরিবেশমন্ত্রী",
-   "topic": "বাংলাদেশ বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB1NHl4ODNFeFljZjRIcUhFMXlQNWQzc3dJaGQ0TTA2Q3V4dEtGelk1R2NTYjQ5TnFlYU5oQ1NrQjIzcGE5MzdYNjFLZHgxY3RRVi1r?oc=5"
-  },
-  {
-   "paper": "দৈনিক ইত্তেফাক",
-   "title": "কিংবদন্তি কণ্ঠশিল্পী রুনা লায়লা ও সাবিনা ইয়াসমিনের সঙ্গে প্রধানমন্ত্রীর কুশল বিনিময়",
-   "topic": "বাংলাদেশ বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMi4gRBVV95cUxPZFAzYXplWk5wRUJOTmFTY2RoaG04c1hJLXg3MU9lRHpJbVNuZ0FxR3ZMdFEyb0FOWWw3b0ZNQ1pWZVNJaDdQVnRjWXNuekt4bk5rVWhzQnozMkoxQ29JNXN4UWwtN2VfUlBtUzhOZ2k3YUgwZ3B0cERjZmpLNVZzc1R4TnVlZWNKYmVlV2JYZXFEVjJGUXplQTZIMER4MXJYWnFRLW9hV2NvYl9NbkctU2lzMTYxS09vaEdEbm94eEV0MVpuTDBHeURHZDJJdUFsdUtmcW1pSlBpTjlxSmR4dGtYVFZGNVlGUEMtd1doVmVWalRzN19HRlFMcEhXdlYxUUxlS2Zrdm4ybDNWU1RjcUNRRFRBUkZ3WFFHYi1CNGl2azd3a3RVbDk3SUl0bWdtTmtEOGZwbDNNMUF1Rk4zcmlGOUN0RnVoNzVUbnlUR3FfNHQ1LUJfaEF3Vk52VUsta181bTgwOThTcjMwTjJsUDUycXpkSVREOFhTVVV5c1A2Z2tnWFNpWV9Dblk3anlSTjRzN1FWU2ZSQWwtUkRDR0VxS0ExNi1SeEZRM2RSakZ2TGw1TmU3b2xWSlFoN1FBSFZzc0hkX2NXYnktNm9WZnJ5UzNtUERINXBBRS13LXNmSWFYSGRvd2pVSURNa2FOeVhWeUlYYXhUaTAwRTdUQ25tOVRQa1hoVUVFUlhEcVo4MExGMVphaEpMZWRXOHltNFlDVGJNckVlenBOd3ZUZzJTajFMT0lsbFp2ckZ3RVBLandlWmJCaVdMTWJqTk04cWhyUlR0NF83YVlpRU9zWkZn0gHnBEFVX3lxTFB6SHFURjZBbjFpcGNkd1ZpYUduM3JkbFFCVktRTHVINExNWTJpdmNtaXBIdkxidEtvYkFlUWUyV2ZLaGlZby15LXZid3BoY3NNZVo4c2ZNcnF1VnNjNHlmRmFLTzFsOHlFVDF4WWNBT3pGYk50cVo3MzBpOExBanV3Vmlrdnp0SHBmbTZKQ0hCNEQxRXN2Y3RTVzc0SjBuTnJRYTNaQ0J5OG1BSk9ILUtRMGlhMjVQRWJfbXpuLWo2WXY4dnBqeW5hdVZmMmxZMTZjTV9KRlEwejYtbVhmUE9FMFhwVE03OVo0NEJYblhOWVVRT3p2bjB0ZUlXOXZISVhfZDZmZktPc1pfb0tTcVE4TTNWY25peUt4MWwySmRDSE93RnBGbUttV0ZrT3JoZkRHUTVxSklUSkJtYlA1OUhySFd4SE1pWS1FZjFKdVBtZ0VyeGR5cUlJRkZJUE9tUWtDVTIwVTgxWExyQTJ1NkpDNEQzSEVCdkRzZVI4WHltWGo0eC1acmd4SldMVDlMbTJtQk1lMmRkakpZaUxJUzlaQ01oaFJyd2VyY1NwbF93VDVJWkt3WVB1eXk4RmM5NXQ1NElBejFva3lZajd0WnpCQ2pQX1ljNFgteE1uc19BS0U2dG1BVUh3OUpEYl9UOUdZRy1Pbk9xelJOQ2xwQmNGX2h5MGEtWGlCTmdHcV9lX2VfU0hDajVkYU5ad1N5WVFOdENIZUktTEZybFBTQkJrRnhjcExvbDB4X2JIcHJuSWo5VmxfM2Eza2V4MnZkUXJuaEwycXQ1M1JoalpIQ29ZQ1dFYWN1TQ?oc=5"
-  },
-  {
-   "paper": "সমকাল",
-   "title": "বাংলাদেশ ব্যাংকের পাশে ককটেল বিস্ফোরণ, আটক ৩",
-   "topic": "অর্থনীতি ও ব্যাংকিং",
-   "url": "https://news.google.com/rss/articles/CBMingRBVV95cUxOZXp5T0g2dmlpTlFPYzhLVmZlQUdibU5SYWdwbGxINElmVlQzNlZHbzVVMUlvZl9tRVdXeFpLUXphTHFPRllHQ1BKZXdrV3BRWnFBWWppZ2I4YnVMZEx3RmxYYXNBbnh4Mkt3TTMzR3RGVDM0ZHV0NFNfVlp4VGtvMl9zU2dsYzRsYlYtX0UtVzBsdk8yTDhuVTk5RTN2UjNsYVlMWjE1SzdkdnFCb1R3MGh2aGNjNVFtWWk3UllnM1dFYWc5RjlrRnJJWHZ2YUlDb3BWTVZ0YnpNLUVFcjBMbHN5NHJTRDVnTVpKeWkyQWw1VVB1MldSVGxGN0Jibnc3cndkUUhTNTFwYndSTGtwbXdRRm9BUmFQVE53eWl3WUJ6UWtFVW9XcGgwUjhDMVppUzJXZ0tlVDY5MTA0OTAzY1c0VWFSQ3M5Z2FXcVg4dGZ0OWZyR3FNZW4xS1dCMUM0djV4MXpUeGFHZHczNzJzeHdQXzNkWERQVXVpYTFWbUx5RURTQkZQbnRPekFpeE1KS21iU09JQVNmUjU4a0pnU2FvVjBBanlReElnX25KMWZfX25FSjc1RE53YUJVUTloSHljeF96TVVvQUZ1RTlmcVhUVGxHekN3UnZZUW5lNnZFdFdsV3FxRVFZOUY3UGdwUVhSU2R1MGlZRXFiUllaRnhWemp2ZkdxMHZzSGJmdFNwZ0pJSldmREpuNjQ0QQ?oc=5"
-  },
-  {
-   "paper": "The Daily Star",
-   "title": "Wave of US military aircraft positioning near Cuba: AFP analysis",
-   "topic": null,
-   "url": "https://www.thedailystar.net/news/world/news/wave-us-military-aircraft-positioning-near-cuba-afp-analysis-4370661"
-  },
-  {
-   "paper": "প্রথম আলো",
-   "title": "‘দোষের বেলায় কও, চাঁদেরও কলঙ্ক আছে। নিজের কলঙ্ক ঢাকতে ফিল্টার মারো’ — কোল্ড সুপারমুন",
-   "topic": "বিজ্ঞান ও প্রযুক্তি",
-   "url": "https://www.prothomalo.com/fun/rgmi2jzmyl"
-  },
-  {
-   "paper": "যুগান্তর",
-   "title": "সংসদে আ স ম রবের দ্বিতীয় জানাজা, অংশ নিলেন রাষ্ট্রপতি ও প্রধানমন্ত্রী",
-   "topic": "বাংলাদেশ বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1OSkFnN0pwVllKSFAxNFd3Y3N0amJid3gtN0RmQnBOOU4tUzdha0ZVWGxCdjVFV2hZS25JaGJuamFUY24teFpJV2JRWFFhT0kzRzdV?oc=5"
-  },
-  {
-   "paper": "দৈনিক ইত্তেফাক",
-   "title": "বিটিভিকে হতে হবে জনগণের মুখপাত্র: প্রধানমন্ত্রী",
-   "topic": "বাংলাদেশ বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMivARBVV95cUxPdDNHQ1NFcUczejhqbzZEQlZyNEY4OUQzVTU1bF9KZWpCYzZGeFg3bDdRRVlUcTZEd1BBeGl3SnJHV1F0UXdmck9KOG1NR1NZbnMxbGM0YTFERi1Ic1djTTRuRVJBNFdrWnRObkl1aXlmU2hYMVR0TlIxcGRiWkZXOEZ6dkFxRHBSUUtyek5YSjRjeGZOODZRV0R0b2pkMm5PTU1uR3czbzBYcm84RUJ4RGpPM0lsN21UVEotNE9OVlFfVHJTR2E4Y0ltX2l3WFA1MmRBOTJfay1hNHoyd2dDYm8yLWgxcklxZDNsQTlWUzZsbjRpZ0JXNUtpdUIybFpJS2p5cXAxVU1ZMFFmRnNTeEktRlZScFViX0g4d1VuaDAtM0VyMW5TQl9ETkRRT2hqMGZsYl9PYTB3U3NYTlZ5elQ3RVVjYktzUV9GV1kwZm5OWkdRY05EVGFwaDhraTNyYkhLUXctbDFmNTlFVHJnejVXM21hRFhJNFRHaXU1YThSRnhQRW1WczM1QXluNFVPdV80QVZCNzNnRmhsai1qeHNhakVFaFdJOEVaaU5HX0pBR0NrRWRhTmk3cDFFSEtZU0tZMFNtRUNXTTZsOVlhWEJGNFVWZ3N5ODZldVdWNmpxR0tNQXB2X1Z6c2tsR2gxakpTZmVBNm95ZHVPM0k4QlZDMXd6bEtNeGx2NnFPdnoydHZ1ekdWNXV1bVlGN1p4OFRiWXFScW1FQ1NrUS1CRW5Oc1llOGg5TVYtUdIBwgRBVV95cUxNS0tRZG80NTA0ejBjVG1JVlhQQmlDNlZvdjZhMl9GblJzYWdpeEdKNHVPdkYwd1ExQWpWYjcwOHZDZzRIM2tNUUZBNng3YWtjbU53ZDc0dzdyQzJlaW1GdERrOUFHQmNDU2VjeExmRk1pb1d4SkNYM2x4SUlfOTlWMV9RZFFwOTRBVnRNZDIzanJ5OE90ZDRsMjN2dmI0YnBZYWpQRDY2bmdLN1NBMXJIUXQ0dlNsWDZ0WGUydGpEc3FzTHh5d3RYQW5pRUJBMnR5bUtyU3JYMHhhRDA2ZXpTaXlhZXU5S19Ub3dSbm1zOVlqRkhpejhZRjdKSUlhNVNrM0NCM1VhU1dyLWhZNktTSlZOU0NUZTBoUTZOZERURVlycmlIMmtudC1uTWhqbnotdmt5V213V0cxRHUtY0xFaUs5NVh5RllBQ2RpUGpUbDBGWVBHdkE0NEZDOHMyWVVTRno1Y0RZal9kclkxT2lJTDFOdmFUQjZfMDBqb2pSQ2duVmp5SThqbmxGS3FCb3hxcVp3VDRQbnJmZ0pHNUJYWl9vbjYxR01iVFRKT0dFYlRvQ2Vld1NnbEI4S1FIOHlGTU1LUDlLS1VoeWxsNnYtY05weGY5ODBFTFdkUWpiUmdWX2Y1YWd6cmpDeE1xMW1yMHd1Z05PazJGajRIbjZ6NUFjNTQzWXhQZHFQUzd3MGpsbXpFM3Y0UEFWMGQxQ2V2TXVPcHdfcmtGY3RBb0tjcUJMMXZFVkYyN0Rwelh3T3dhQQ?oc=5"
-  },
-  {
-   "paper": "সমকাল",
-   "title": "যারা এক কাপড়ে পালিয়ে যায় তারা আয়োজন করে ফেরে না: বিদ্যুৎ প্রতিমন্ত্রী",
-   "topic": "বাংলাদেশ বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMimgZBVV95cUxOYmhianZuWk4yZDBLN2FFTGVMOENZVjJoTGV3dk9qQUQ0QlRDN3JxYlQ0ekd2T0Vpa0kyN3BISEpPM0cyZ0RvWk9fYzh6aEExMU1Fakd6RDJPMDdmZkIxdWRNY21iSEpjdUxielMzRlROOFFsRjM5RjE3MGp0NnZRRzBXX2RpR1Z1U09RZ2lHa1lOQVdMZ0hEbWxvQ3NzMmNrSkdZa1ZGSjRwdnBDaEhJdFpodlBRSEZiaVFtelBjTkFyWnlZaVhaQ0tKaTZBTkU1UlFXb19UNWlLUFNnQ2FXcThnUm83VzdWSFk2UTNXa2JBRWdnS2Y2bGVMNEpiUy1yd1o4OW9NVmNrdWlpa293Vmh1NERXcl9MYjk5TF9CS0ZiWmI5YnlBMC1jVldYTlpXM2p2cjlaVW0xYWFBS3lqekFjbUxIM1FtZWZIZjZhd1JMWlg4d1drVzBGUlkxdEhSWjlhMzdOLTRxcHYzanFzeEYteVAtZjNtYUZ2U2hCMXlOdHd6cHEySVNqbERaTWY0NUxtSG1vdFhBcW9maFozQ3pxczhwSlN1RDFMcnppMVBlX3M5RjZ1V2x1RnplU1JPblc5VDFZYnVuZW82MWh3dGJ5MF80c1VERWJzWTNtMFU0ODNrNDZoSzFBcmNpSlI0LVB4b2RDaVB3Wm9fVTJWNWRROFhLcDNIc2lWVWNFamJZSERxbnZMcENxa3lQZ1ZiVWtJT1RMR3VPWnJQZGhMRE9tZkdmUEZ3VUtRY09peFhDMGViRy01U0I3WFNEeXlKcFFVYnBnYnlBV2dZVk0yLUctNWxqb09VS2c4YTZWVG8wR19BV2F1cWotb1liRW0temFNWXZ1TVlaNFZXaWxUeXJlcDcwT1I5elJMN3E4NnA5ajZrTGZGUFVWeFJEdGpRdndtbjFSZUxZZ2MxT2tSLVdpcUJqbjdqQW92bU9zVVM4anhYOEVzczk0endyQ01ndFc5UzhEZE10T1A5MEJKYWNsck9TSmtnOFZBdW95b0t5Um05a1lEdnd2anA4eTNYbHlXR2ltWTc4Zw?oc=5"
-  },
-  {
-   "paper": "The Daily Star",
-   "title": "Be honest and skilled citizens",
-   "topic": null,
-   "url": "https://www.thedailystar.net/news/bangladesh/news/be-honest-and-skilled-citizens-4370651"
-  },
-  {
-   "paper": "প্রথম আলো",
-   "title": "ভূমি মন্ত্রণালয়ে ৩০২ পদে চাকরি, জেনে নিন আবেদনের পূর্ণাঙ্গ নিয়ম",
-   "topic": null,
-   "url": "https://www.prothomalo.com/chakri/chakri-suggestion/eke8u2w4j9"
-  },
-  {
-   "paper": "যুগান্তর",
-   "title": "যশোর সীমান্তে কঠোর নিরাপত্তা, বিজিবির সঙ্গে পাহারায় বিএনপি-জামায়াত",
-   "topic": "বাংলাদেশ বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1pc0FiZTMyeU1ES01TS3VDUkJuRjMxVU9PMlAwUy1aSW1XdlpqR1ZWX3l0N3FnNVlUZDlXV1VJVlBIQnZZNDFrV0RUWHB6TE1makIzd0hmaTA?oc=5"
-  },
-  {
-   "paper": "দৈনিক ইত্তেফাক",
-   "title": "আল-জাজিরার কার্যালয় বন্ধ করল পাকিস্তান সরকার",
-   "topic": "বাংলাদেশ বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMimgRBVV95cUxQWXRYdjltRE5LMGNmejNfc0pEbWhHY1N0Y2k2T0xNeXpCX0pzNjNFel9RaGNJWEcwMDBabnJRcTZ2N09LSzBfbm9FX2ttRC1CZENxVS1rU0U1dWhjd0l0aUxJNEhDZ1N2dDlpMGlRQlhqS0hRR1VNb2N5WktZc2VWSG1HaXBZVFZNOGRaVllMQ0pibVFfazYyVl82SjlZX0ZKLU5xV2dFckJMa3dHOW1XNFhFLTRwZXphdnNuSVpfUUVmekRueEFSbG1mdjZOMFR6VUd4QTQ4bVU5RzhDNEd1SHlFQUs0T2JzVmpyNjQ4V20wTFg5d2tUdUZLaEtka05MUm85TzJHWkdNSTlBSUM3dWNKRjZCMFBWMWgwMUZLbFhWYlVKdGpPTW1wWGFkck5aWEhUSk5ZWjlMMEdqQ0JBSW9NQlRCTmdneFBSRXYwWkZKMWtuQWFkcF9MZnhYQWFNLVJ4T3RUeTRWYnVncXNXdXVPY2QzaXhkeFhXbXVERFhzcWl6OWhMTFhwV0l3VlBqZl9Bd0FPcE5kaWJjXzFQaEtFWTZPR0lYS293bWhvOE5GWGlWT0ZQXzV1QjQwNnA5eVZMMDBZMC01b1E3VTVmdDNvb1A0RDREaVZwS29laXp6dUtfSkJzMndkTUEwWXNkb3kzejBZbXRjYURCdE4wZVJkNkdxZHZ3U3RIY29BMWpsN3BEdGM3MmFR0gGfBEFVX3lxTE9JeGN2d0VSbEpqaWpPbFB5eXpuVWdMbi1rTXBrWEs3OElfV3ItYTgwYXZ6UGljVm9ocXg0M05rOTB1OGdTZi1jcC1mS0MwbDhBdDUyeVBpQV9PQjdVQmI5TVlLNzdTdUc2ZjlrQjBLcXhNbHNIaGpScGxXczlNZnFoblp4ZDExY0FZb0IyV3ZXbjRvTk1lUGNxZ1dNbHVmWXBBTjJza0xBSnB2eUd6TjlCY2RrRUNHMWtqYmFVdk94WU56RXQ4eEtPX1NlUFg2SDd4RWgycjZuRUhSZlpOSjh2eS05TDFTdFFhbE94a3BVektyakVmZ2E3M2taWkpLUzRaQlVjbnBfNmc2Rm1tbjZ1ZkdkaG5hUUtkdEJoRFFlaG5uUFRCYUhaMUlxMjNLRlVNVDRGYWpsdTljOTB4RXRjLVNPM3hCa0x3ei0zRzEwVXpYeGpyRXE1N2tWbHJURnRkX3J3WjRwM25za21PSElUdEtwbDRVOGRoWXVOMkNPcnpmemVqZGVlR3BfOU1yczJMTnZqdnRLaktBZjA5bDNudlBXUzhtbHhjcnN5ekJzb0FicXZoZG1QLVM5N2M1NWEwTV9rSUl1d2VwZVdBUlJBNlVXV1ZId24tMElDWERQcGlzZDJSbjJWVjFWbGsybjRYcTNTemR0aW01dVE5MFlKNTE3dlNDYWRaRHBMOERhUGt5UWplbDFUcE1KdFI0UQ?oc=5"
-  },
-  {
-   "paper": "সমকাল",
-   "title": "মন্ত্রীর বাসায় বিস্ফোরণ, সাবেক মেয়র-এমপিসহ ৫ জনের বিরুদ্ধে মামলা",
-   "topic": "বাংলাদেশ বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMi8gVBVV95cUxNZ0VvWC1GWnNOaURiSEE2TVF6dWhmbkx2LUFCTk5mR01fT2JQMklzUVdnWmwwWEQ5c0txWnJWNXNfUGFoeGZ0STZJdF9PNGgyOURnZTlSaVNCckVWeEd2NVQ3ZVI2WVdBbGdxLXhwRGRLRkVYYzlLSHdKeGg0MUhOVkdkRHFmNVV0YWRqbUM0Rk40RkFEZ2xBMTdSTVQzejZ6bjh5RFFkendXQnVJNGhJcE02R2N2N1dqdWJiQ1Q4RDRpRHVfenREMDlCLWE5WGN3TU1Xc1FENl9xVTFaNl9BdU1BSWEyUVJLUHpQMEJkNFlpdlBvX3ZsOFJIb25GNTRKaDBCaEVJZVYyU2NyZWNuNHhuZEJOVkZCdElFRnQ2cnE0b3diekprT041NFc1R0ZRNk0tQ2EtdldoNl81WkVhdG9kcWQzS0RhcHZ1VTJYSUtGVU9vbjgzSmRkN3NDUUhRd1h5VjExQnlwUHluQk1Jemtwc21pbE55QnN6dHVEbjVmUnc1cHFCRU16dDRDYjFOc1ljanF0R2E2ak9ROXVNeXZmUWVIdk5wRllJQmFLRHRWXzhFZ1RJR1VfdTN1TlRISFJXQkl0TzlVWHNxOGk4TzY2cHRYNVBEVTJyS29iNFE1S0pOUUhaZEIwNkRqSzE2Y1BNMnBzaXdOclRGWF9zNm5qd3NhamkxVTZZdmMxSngtZDJXcjZMRHZLbGFCN1FYMXZJbEtjcmpOLWRPYlNHVnNDRTlyWWJTVHNGVFZUSFpOeU14bkJmdXZMX21KSlZsRjFsZEhBanEwX18wWHVsM0JGRnROeGpWVXdub3Z5M0M1RUQ5WkJLcmN4cUN6clhhd2VLRjZtcW9tRk5XY1REcldIa0hNNGR5Tm5maWJDOHNYMnpkZmxVdUZYV2FvcFRWRXFjV0NpR3RUX3JybWhmVDQ5UDNHWVYwelhXeUs0Z0EyNXZMM1hwb0FSVFg1VmNVQkxJRjdqQzR5ZzVldnhRTXZ3?oc=5"
-  },
-  {
-   "paper": "The Daily Star",
-   "title": "Govt to expand village-based family welfare centres",
-   "topic": null,
-   "url": "https://www.thedailystar.net/news/bangladesh/news/govt-expand-village-based-family-welfare-centres-4370641"
-  },
-  {
-   "paper": "প্রথম আলো",
-   "title": "শীতের সন্ধ্যায় গরম নিহারির টানে মানুষ ছোটেন ইয়ারুলের হোটেলে",
-   "topic": null,
-   "url": "https://www.prothomalo.com/bangladesh/district/inatvahjxs"
-  },
-  {
-   "paper": "যুগান্তর",
-   "title": "মার্কিন সেনাদের জন্য পাঁচ বছরের খরচ রেকর্ড ১০.২৫ বিলিয়ন ডলারে তুলছে জাপান",
-   "topic": "অর্থনীতি ও ব্যাংকিং",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pNUd4VXBDSlpYZkhxdFlCTzhzNkRMSDl3dGJDTjdRWldSTEZEQ2NxbzdXUll3SlREdllRbkJaanNpd0ZiSTZ4V0pQa3J3RnRjRFAtWnlkdTd3dw?oc=5"
-  },
-  {
-   "paper": "দৈনিক ইত্তেফাক",
-   "title": "দাউদ ইব্রাহিমের মুম্বাইয়ের বাসভবন ভেঙে ফেলার নির্দেশ হাইকোর্টের",
-   "topic": "বাংলাদেশ বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMipARBVV95cUxPc0FocU5DcWFlUjktSzh6cms3QTNLZ2U5R1czWUQ0VUh3eFV3MXlFcDdSdjktZmxybGJoaHJXeDhpOVEtRDk4Y2hMWEJwUW9ncTYtQlkyV1M4OGp3My14RTY3M21GV0hsSk5kT0o1YXRfNVdYc0ZoTVA3SzI2VUpValFFa3d4Yk1Td0ViYlVrTlZrbGxjMTBRUzVPTUg5MkVCM0x1UG5xLWZScFNuay1SVmhQeEFoUmN3TktFd0V0TkFuQUxqRFQ2Ny1nVEVpaWFpMmVxWnhXOXZGSTgwR1k1OWl1WVEzaklyUjhxZGZFejN3WWxOYmF2eFZPM1I1bF94and5Rmszdk5jOV9jOU52SVBRU1dMMlllOENJYU5IbU4yOUloOTJ2UEVfZk1oNHM4TnFUQ2I5NHNOTlpQZlJhQjJqQlN4RVNYSHNfN2Z4UWNTczdhajBpaUhwdXB5Mk9saFNBZEJWMklLWk9QOGxucWYwVFJmS1NCZ1pPa3dFbnBuX1RKWFZuZk9fdy1CcUhXald0VENrVzl6eklUR2FwNWRSRkgwMFF5S2c3RmVLYmNsY3k1eUg1RWFaUFRnU2tRX0Y2M3JvdERvRjZua1hFT3FNS2VFaW11WE85WWx5WXZ3b3d2WEpiWFlRd0hGYXUwU2lXdmJuSlBteThMQ2ZlMHZyb0JnZXladGJNU1dqSzRFRzJwT3NjTnNnVHRoMWdTdV9kZNIBqgRBVV95cUxOTTVOS3pGNGx4Mjk4Y3d2NXNsUFJ3WHhHejRtZmJPN0xLSmtreXp2bVhzSlZxeFlvSGwtejVMbksxUTNwVmtFSDBkM2M1Y0FGeEpRZ29yYjV1YTBKWGNCVkV0bWdNaEkta1lPQVhWWENRNU5faGJQejNDdDZfMWtmUkpoTzE3V2lxanpZa0N3UHl2MS1KQmllNkhlTUF4ZFNzVkxybjdGRXNyRWtxM0dDVE5YZzhZcWtPSkZtdVVhWUpxaUFrLW1JblJydnlyaTJ0dE4yYXhua19fLXJPNmNuc0dEamhFSmNNeUVFNmZ6VTdxamhRcTRLTEs5bG9xXzNJMVFaR0Rha0VuNzMyLVBIbFhyNzR5d2trTzlwUDJOaHR1M3JXaE1DcUVHMVlIRFhpa1JqaTVXZGlobXlDTG10UGJ2LXN4RkxhMDRUVmo0VXFyNnpwUDdCM1RFcEVmUkRWcUxLQi1Dd2ZYM0dzTUFmbWlXc1lsS3N5VkxySDUyY2t5NlB0eUg1LWdYTFp3cU9FWnZJc0lWYTAxVlkzWkRPUFV2M1ltS2QyMWR2Rk43OXJGZFY2ZUxGU3NFVnN0RTJMc2gyUHRNRFNRNjRueW9SOUVDUFhqLTRQckpXWXp4OFJjRWgzTXQ2SmpuemlZOW4xa1dVbXFZdlJDY3BWOGZNVjkwbHd4dldrMEt2YnlYTDNfYmV0cWlUMWpjTklGYUZzM3l6T29mc0pOZw?oc=5"
-  },
-  {
-   "paper": "সমকাল",
-   "title": "শেখ হাসিনার দেশে ফেরার গুঞ্জন, বাংলাবান্ধা বন্দরসহ সীমান্তে ৩ স্তরের নিরাপত্তা",
-   "topic": "আন্তর্জাতিক বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMijwdBVV95cUxQT3lqUEdkenN2MF9MUnhRRWNILVJ2aE1DYmRTUmlvVkdFbmd4LWlydE95aFZwVGlsOWJXNEJ0bW1uRTNBc3dUOVBadkp2ZVMyUDRHdHJ4dzBJNmpLekJHaWFwaUgxZHF5SEFqc1hGUl9LOFV0UklhTldiZ0hYcnVwTVhDM2liTDZxa3UyMy1QY2dERmMtc0QxaUJrbVduQ2FWMXg5TnJlLVotU1prUVR0UXZCTTBFRVF2d3JBMl9PM1hmLVY4TUdZWWcwa3pDckc1REllU0JmS2JtdnFCbllQOThBTjB1MGVydHVhUWFzQUVuSVlrYXd6RGR6UEtZbDZ5WHNsZXYwTGhNYWJTcHM3QXROcjNXS08xVG9LME8xZk1VNThVaU5iUXQyaWp4RzlVcjktZVk2MTFHWGN3RW1zMnRYUHFnRUp2a2RKYUZYekRMNXJlWTl2OTNyNWtRY0lOcGlaOEpmUDZKdlo5X1AxV05GY3VSOFdaLTdxLXBUVnBMLVpjV1VYLXY3RWFqYmRheE5tSG5RX002eXhaV3NLamwwb1o3RzV1UVBGN2NyeW92Ym5CM281ZGpDQTU3aGNoTC11MnpxTDJiSXdTaV9nbjBlMnZUYklsVmcya3NqaHJJaGxCcjJiUTJwZGhadV96bi11M3lmbE9YUUZGR242V010NVlyXzZMaTJOZVBEQkptVGxONW8zeUVIVmhJQWVoSzdHYl92N01WaDF6U3o1akV2N0IySkVsTkFwcGFIQ3N6UnpCZXBscGtDMzgzNXM3RzlTRHlUVGJIUzZKazVIZ0tCWnltYkJaNmc5RG9HX0QzTHNDU1N5d3Y5TFJhbUxlb2RudjZuYkEyQ0p0SmdpM3U3T0FlNThiZ1czZkZXOVFVMEk2cjdoNGJ1VTdYS1RvUzA5NzQ4X09GbWVwbk1mYXVDYWNkZi1HQXJ2Z0J1NnpCdDZqbF8zVEZveGxUX1lia2hjdTVDcEhuNVl5c0YzNzkxMTU2eE1tZFZpNmpWUFM5MVlBUmdCb25kUXoweDduUzQtQ1hTSTJLM2g5STZXS3B2OFpOUlhwZXFQLTdIaWlvWjYyOTRtek1ZRzljcTlzVEgyS0I4SDRBMFRYdXhVNVZMVXRSRUd5dFcyaURiY3pYNkdhMEhadDVsTnR2ZEdXc21NNzRKRDg0X0xOUmlQYU9mS2tvaVRwRnJfcHY5aw?oc=5"
-  },
-  {
-   "paper": "The Daily Star",
-   "title": "Two more die with measles-like symptoms",
-   "topic": null,
-   "url": "https://www.thedailystar.net/news/bangladesh/news/two-more-die-measles-symptoms-4370636"
-  },
-  {
-   "paper": "প্রথম আলো",
-   "title": "আজ থেকে ৩০ কোম্পানির শেয়ারে স্ক্রিপ নেটিং, কী সুবিধা, কার লাভ তাতে",
-   "topic": null,
-   "url": "https://www.prothomalo.com/business/market/wle6itzde8"
-  },
-  {
-   "paper": "যুগান্তর",
-   "title": "শীত ও তাপমাত্রা নিয়ে আবহাওয়া অফিসের নতুন বার্তা",
-   "topic": "পরিবেশ ও জলবায়ু",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5FZHNCSi1wdC02TlV6SlJyUWlsVXhCU3I5X2V4dXNhV0xIaER3WUxsX3VfOEc2TjJCbUp6MW1kbkVlemxkbnl1NVQ5OGlmREZPTGRfblFRWW5ianYz?oc=5"
-  },
-  {
-   "paper": "দৈনিক ইত্তেফাক",
-   "title": "চোখ রাঙানি দিয়ে বাংলাদেশের মানুষকে ভীত-সন্ত্রস্ত করা যাবে না: সমাজকল্যাণমন্ত্রী",
-   "topic": "বাংলাদেশ বিষয়াবলি",
-   "url": "https://news.google.com/rss/articles/CBMiygRBVV95cUxQOC1VWnBzSjhOZUkwbHYtUm5VNW9iZDUxX2t2b2ZvUFV2bEc5LTI3NWF6bGpBZXMzNzkzNE9PZV9fRXhBa21iRW5FM2hxSmdNU0dKRzBnX2g5dE1CT1lSYWcyRDIyREJUTnVRelJfNlB6dHFTVDRWY0NHYjlMM1E1S0wzN1VjNWIyWXNIRUxpaGRrd2JJRlY2RG9iNHl1TDZnbVJuODRySEpTbC1HWlFDV1ZYTnVvNWVPX1ZlWnVBdkhWc1RxUE4wSGRLbHNXV2tNbHFkQndaVVQxSDVpRk1FN1g2d3FBd1BhbUJDaWcxRFZES0lzbDByWnFPYVhmM2RnLVhyN19LRTNiR094QXVMQ3NrS0h4eXZYbzA0WjdDREhSUFIzVHdYa3hGaU9VbWJoNk95c3VsNXIyaXNsV212LURseGE3dElyMm45aDQ2dnh2cEMzaGJHNXZScG1mRTM0SWxDbkJSb24xZzBoTFVpSzhCaDFSQ3Z3SVNLYUdsRmNJOEZtdUwtNFdqZGticWt3MGYxdnlRbjJsMnRZOEhIWmhSdHlnN29WZGh6YUNPNVhEWHAzUG0xMUg3d1NTdzgxSnZjc2xJQXVmSEdjTVBkcFZWUjdpOFM1Zmp1V0hma05mUlBHdjcyOWJfY0JmRUlYdUJabWJZWkI1M1hqMmwtOUMzT21PR05Ebk1PdXNsbHhRUGxtVDZKb0F0VHRsRXpKR1JuOEZCbkdKcEpqcEozY2xpemc1am1rbWY2ZjVnSTdOYmhrOExhVzhn0gHPBEFVX3lxTE9RaUQ1RnMwMzZqdFhfeHF4NjJsQ3h1c0JtME9vVFpjTkkwVVFmenlScUp3cVNPdjRmcnhVN1UxY2pvR2tpRThSZTRVRVdTTUpXUG1NOEJwY2FJUU5XcTZvRWwtRWhaTnNrQ3FveHpWdF9MSGQ2Y2ctalQtNFZ1UW5UbnQzdm5fZmozaVJ3TE5Gb2c3S0xUaUs3Nmp2TmVDZGVyNWszNUtCeVpZaFdENTM3TEI2eWdRbUtGZjVQUkRVemMyenVuY3YwV3E4MmlvQk5iaWRaTDh3TEVYZU1NLVUxVmVMXzZhLVlXcUhpQ1QzWWVsRjdPTklzcVVpN1RRYm5NU1RqOWtRLXZyNWRmb2tpcWZCamp4OG8wb2hkZFVHWEM1Zk1Fa3QyNkNxaTI1YTcyazB5Uk9aRU82VVU5ckRJTmplaVdWbGFrR0IwQjBwU0xwVWpaNUl5RnE2a01BRkdiUk96aGFhRnJUYXlEb2kyMzRGcUN0YlpURWN5WXNyYTJWUk5jeDVqT3dWYU9YTEhWbURkQThtZlNLN2UxZkR0YVJIcEZObVdlM1lEYUNFWFNNSUxFUTdmRGZrQXh1d1pNTFlCczhQczFNQkxzNXpXLU80V1duVi1Qdm0zR2N0YjNMbVBxNHNGenI3MzRoREd0UjJaeExsamhjaXhhU1hSVklSX2hobEstamJUcW9wME5UY2l0cjRRcVc0dFNIWkVYMXlsRzduckhpTjlJYTVWTElDaHBzT2otSzE0Nnp0UzJ4M0hScHl4WXdscnAySQ?oc=5"
-  },
-  {
-   "paper": "সমকাল",
-   "title": "জলবায়ু অভিঘাতে ঝুঁকিতে নারী শ্রমিকের জীবন",
-   "topic": "পরিবেশ ও জলবায়ু",
-   "url": "https://news.google.com/rss/articles/CBMiiwRBVV95cUxPcVRnU0VOUWxvdjdkRWtCSVo0c09OdUlGc2M4VGhDNmRHLWFuclBEOEVhb1FXdGwxekFPMC0xQlZnYWcweWczZlVXU1pIN2t6UGFEZlBVOGlqV3BRWGZZVzhDTS1vc2N4dDhxMXh6TXd0dTBjMHVkbGllNGFDRlFuRUlrMkNZclk5UHBhUkcyOFYxVUd2WXp4WW5iaFZCR1hVanJtb2Rpam1fSHdld1hTaUp3MHd2Y3prZ19DUTU1cDJmU1N6bG0yUUpQRkg4X2ZBNTdtazJ0TGllajJJbXpJLUhicV9LbzF4OW1faktsSzJOM05IMndSeFZNTGI0Y0dGTlV2RTRiUmEyOGJJWnJaOUNFNzNiYThYdERfZDMza0ZUUWZHNFRraVNQV1JVaHYtWHU4LVdCeGM0b3RUZXVNTDB6NXVpQmIxNjcwM1Yxa2tSeUNzQkVJaHpGYUllbTBuTWZ3andyZHN5bkJkdmZrWWJtWm5wU19fa1MtY2xBcmstdVJaUWJOSnpKTU5DY0VwekY4dWpPOVpzUkdPMTlNRTgtYlVoZVJxZ0tIUE9uZlgzaDFCNm5nRnZVRkhBM0d3Z1ZjbDFUTnlCeEtfcnEtN2FJa01jQzRJRHJCVFhLN0NETFZxaVNSQy1HdXJmSmo5TUVpaklvdzlxbUtHYXJKcjhsQkt6MmtMcmxN?oc=5"
-  },
-  {
-   "paper": "The Daily Star",
-   "title": "Violence won’t topple govt",
-   "topic": null,
-   "url": "https://www.thedailystar.net/news/bangladesh/news/violence-wont-topple-govt-4370626"
-  }
- ],
+ {
+  "paper": "প্রথম আলো",
+  "title": "২০২৭ সালে কত বিদেশি শিক্ষার্থী নেবে, জানাল অস্ট্রেলিয়া",
+  "topic": "শিক্ষা",
+  "url": "https://www.prothomalo.com/education/higher-education/av64emz6ys",
+  "kind": "bcs"
+ },
+ {
+  "paper": "যুগান্তর",
+  "title": "প্রধানমন্ত্রীর ভারত সফর অনেকটাই চূড়ান্ত",
+  "topic": "বাংলাদেশ বিষয়াবলি",
+  "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBCSE1VTHBYTGZmb3JqU2lRZXBFTVRTb3UyWVVvVHJYSGVmUEZUNkdNT2MwWXhxb1RhZmszb29lWTlqb3RfMi1EaTdRSkN4TldoTXZCVElDWk4?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "দৈনিক ইত্তেফাক",
+  "title": "কিংবদন্তি কণ্ঠশিল্পী রুনা লায়লা ও সাবিনা ইয়াসমিনের সঙ্গে প্রধানমন্ত্রীর কুশল বিনিময়",
+  "topic": "হালকা খবর · বিনোদন",
+  "url": "https://news.google.com/rss/articles/CBMi4gRBVV95cUxPZFAzYXplWk5wRUJOTmFTY2RoaG04c1hJLXg3MU9lRHpJbVNuZ0FxR3ZMdFEyb0FOWWw3b0ZNQ1pWZVNJaDdQVnRjWXNuekt4bk5rVWhzQnozMkoxQ29JNXN4UWwtN2VfUlBtUzhOZ2k3YUgwZ3B0cERjZmpLNVZzc1R4TnVlZWNKYmVlV2JYZXFEVjJGUXplQTZIMER4MXJYWnFRLW9hV2NvYl9NbkctU2lzMTYxS09vaEdEbm94eEV0MVpuTDBHeURHZDJJdUFsdUtmcW1pSlBpTjlxSmR4dGtYVFZGNVlGUEMtd1doVmVWalRzN19HRlFMcEhXdlYxUUxlS2Zrdm4ybDNWU1RjcUNRRFRBUkZ3WFFHYi1CNGl2azd3a3RVbDk3SUl0bWdtTmtEOGZwbDNNMUF1Rk4zcmlGOUN0RnVoNzVUbnlUR3FfNHQ1LUJfaEF3Vk52VUsta181bTgwOThTcjMwTjJsUDUycXpkSVREOFhTVVV5c1A2Z2tnWFNpWV9Dblk3anlSTjRzN1FWU2ZSQWwtUkRDR0VxS0ExNi1SeEZRM2RSakZ2TGw1TmU3b2xWSlFoN1FBSFZzc0hkX2NXYnktNm9WZnJ5UzNtUERINXBBRS13LXNmSWFYSGRvd2pVSURNa2FOeVhWeUlYYXhUaTAwRTdUQ25tOVRQa1hoVUVFUlhEcVo4MExGMVphaEpMZWRXOHltNFlDVGJNckVlenBOd3ZUZzJTajFMT0lsbFp2ckZ3RVBLandlWmJCaVdMTWJqTk04cWhyUlR0NF83YVlpRU9zWkZn0gHnBEFVX3lxTFB6SHFURjZBbjFpcGNkd1ZpYUduM3JkbFFCVktRTHVINExNWTJpdmNtaXBIdkxidEtvYkFlUWUyV2ZLaGlZby15LXZid3BoY3NNZVo4c2ZNcnF1VnNjNHlmRmFLTzFsOHlFVDF4WWNBT3pGYk50cVo3MzBpOExBanV3Vmlrdnp0SHBmbTZKQ0hCNEQxRXN2Y3RTVzc0SjBuTnJRYTNaQ0J5OG1BSk9ILUtRMGlhMjVQRWJfbXpuLWo2WXY4dnBqeW5hdVZmMmxZMTZjTV9KRlEwejYtbVhmUE9FMFhwVE03OVo0NEJYblhOWVVRT3p2bjB0ZUlXOXZISVhfZDZmZktPc1pfb0tTcVE4TTNWY25peUt4MWwySmRDSE93RnBGbUttV0ZrT3JoZkRHUTVxSklUSkJtYlA1OUhySFd4SE1pWS1FZjFKdVBtZ0VyeGR5cUlJRkZJUE9tUWtDVTIwVTgxWExyQTJ1NkpDNEQzSEVCdkRzZVI4WHltWGo0eC1acmd4SldMVDlMbTJtQk1lMmRkakpZaUxJUzlaQ01oaFJyd2VyY1NwbF93VDVJWkt3WVB1eXk4RmM5NXQ1NElBejFva3lZajd0WnpCQ2pQX1ljNFgteE1uc19BS0U2dG1BVUh3OUpEYl9UOUdZRy1Pbk9xelJOQ2xwQmNGX2h5MGEtWGlCTmdHcV9lX2VfU0hDajVkYU5ad1N5WVFOdENIZUktTEZybFBTQkJrRnhjcExvbDB4X2JIcHJuSWo5VmxfM2Eza2V4MnZkUXJuaEwycXQ1M1JoalpIQ29ZQ1dFYWN1TQ?oc=5",
+  "kind": "light"
+ },
+ {
+  "paper": "দৈনিক ইত্তেফাক",
+  "title": "সরকারি কর্মচারীদের সন্তানদের শিক্ষাবৃত্তির আবেদন শুরু",
+  "topic": "শিক্ষা",
+  "url": "https://news.google.com/rss/articles/CBMi3wRBVV95cUxPYkpsNUFjZ3Q4bTFEcXRWTUVhb1VLSDd3WFlpS0hzODBKRXB4X04zVjJGVWJCR3Y1SFNfdmY5b0ZjNV9vNGxLbTdqZ0wybElzNDNGWnZFN3AwbTZmTVk3bEd1bkJ6ZXZrWnlwZzNrOG5wcE5pM3ZwQTI5aGpGMTBTakVVbTlPZ1ZoTzlOeWhPbktNNlFSWFRTd25nRFhZM0JYSjhHMGF4U3h3QUJ1X3NyNUg3YVFmVG9Rcy0xdXFtQkFRN3pLdlBobVJ5VElYazlmMWlVVnBYQjJjeVp5R000Z0ViTkFWUy1URzJ6OERjWmFONC1zdDRGaWRMM1hEZUhxUFpGTGdudjhzOWZwT1F4LThGVVVlWkRCdHk5S3BDS3plSVlSUzVCT2dmWTBLV0ZrSkE1Tkhqc0Jjd0F6dDh2Q2YtdURYSDF0VENhNGdaemt4b2o3TnV5azhuS01RdHc0RG9xb2lhX1pYSnJGbU0xaWhOUV8tek9hTmJsYkhSQ0o1YllUX3JrNGljc3JWcDI5SEEzTm04em9SbS1fS3dVRUJlU1F3QnpBMEMyRUJYZk5sSF9SWTlHSGR0emtoMURFcFFySlRVOHFzMWtGVElhd1ZQSVRKNTZJTUFnd1o4RDVOT244ZmlyXzdJem12bkh0VGc5eDNDTF9lN2tEV2RZalRybGFSM3BPRFRPMkxDSmRoQzE3a1c0NHF4ZVBaSW5vQ0I1QWoyX1hlUXRtNkNqTXJmaW54bm1YVFk1YS11cVVxTUdpdWtSNEhucWYwRURlLVJrYXBKLWxsM2w3NDJF0gHkBEFVX3lxTE5tdkVqREhXMlE5a3g1ZEh3NVBzaHctVjB2enR6YjBpS3JnN0kwWXVyUW5NbjROWFJoeTJjc3hZMTM2VkVTX0dXWnhMbE9RZUhQbGpPbEw1WVJBbll0NEFlcXRpU3Nhcmx4cVVkVU1nekdLNkRVNDJfSmhybktqVU9lNmtEQUxuOHNLSnlCbGdFS2RDMF9FUVZ4VjlOZmFYblNoZTgzT202ZHVFR0JndTctbmgxZWlnbEl4cWlxUWJBWW9FV1VqMjU3ZDZ6NUphYmw5NGc5UzZvWVF3M3hDS3pmREJrMHNwWVF0U3FDTzBHMkIxbnlRbEpkWnBmbHVIVnFKbGNvWEJ0SllRNjFQZkZ0eE0zeFRpalFVc3phR0N3VS1LelJ1QjNNR1UzN0RHRU5FSjI0Ti1GX1ZSU1J1dGxES3JaQWFVYUtiMzVDREV4VWs3VTM2ZXJOUW03TUJLUF9SMzlOdHdSaVk3VEFsdVJ6OE5pZmtfUnFDRXNxRGRXUTVLRlEwTDNZMnl1QnJPaWtqNGNZNzBWNmYxaS1haERibndmdENWb0VwQWl3U3JkaTNBXzNTU3F0V0lsaTg4UnpkblVtbm5faXlzNENnYURQRGM1R2kzUGtUeUMydDY2QkJabWtoX3ZBcFdBZjFmUEozTTdUWFVtay03Z2RZOG50cFpNekMwcVdIdmd6cWJudTZ6YkJhcDQzQXcybVZRSUFmR3ZUcU9LSXpZcE9Md2hmckpwMXNxN0EzSjZBaDdpLXktS1RKc3dzMnBJNTh6MVhsNGpKLWU3Q1h3VWF0VXhmNmt4SQ?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "সমকাল",
+  "title": "পাটগ্রাম সীমান্তে ড্রোন ফেলে পালালেন ভারতীয় নাগরিক, উদ্ধার বিজিবির",
+  "topic": "আন্তর্জাতিক বিষয়াবলি",
+  "url": "https://news.google.com/rss/articles/CBMilAZBVV95cUxPa2NPQ1F2MHNfY2dzS0wtZ05VcHVwSElYWlNJajhMdEFObWV3V1pCRGVtVmJDdmxXZXpuZ1RaLTdzYWZoczU2YmRISlM0dG1TQTZHa0EteWVGOS1NNmFkUjh5TDF4eTdFUGZiZllWaERIQ0EtLW9JODBzRjdLOVJCMTg3bGZrUTFPSkZ5YTU4TVdMaXNRend6WnJwdTUzRUJ0S2Eta0dDVGRIeG03V3BzeVgwQWN0bTZLRmUzM1ZrWi1zbV8wOHE4cDU4ZGdrU1BQZ21waHJOaFBDQk9jQmxHd0dUQTZUU0U4NjlrQm1PcUpZemdFakdtRnpOY3JHRnJjTUYzaWM4WS14YV9KTzMtenJBVFpJeWt5WHRJNFBiYVVQOEJLSFdBRWg4NDJia21OSjhKNGVkVWQ5U0Vha3ZXWkk3bk5LTUFEMGNVUUlkWXI0Q1d1MkFwNnUtTDVuTWhGMUVRLTBvZTRxTHN0U21QUUNib2I5NWk3MndpWVlOVjJCQkxuTGJSVFgwS0NXY2ZFOFg0XzJfaXRqVmhIbUFiWVZyUEJINGszMkI1ckNIVXdEOHNlV3lkM2VOSVBTTG9BVUJhUlZRWlZERlVIdnBlbEdUOFdTelU1cEw3ZVBWQ2RIaWVydzJvQ2pBRXktSFRCLXpwTURuTkQ1T1RHbWlQYk9QTXJ1V19sczV3TDBnRWJoTENhQ2doeEFka2ZOMjROZWdWbjVMQURSUXM0MWJ4QkpMM0huRlJaS09hZms5MzhUaHI3WXJuZllZRm9ic2pHZ2VGc3dYTndNbllDUC12OER1VEpBWWRUdWtMbFNpaW54UXhEeUQwMUU5YU01V2dCVTVaNE9lZ3NPQUFqY1RHeGE3NVJLSFQ2YlJnY3U0YjFRcG1yNXJTa0ttRzA0all6cGxaTHNMdkpzTm1HNFlNbU5nN3piY0x0M2ozcW5EeFotaV9DZ0x3ME1OaF9iSkVOSG1icXVkNFh0b2VRdTdxWVBvNU81b056VUZBbmt6SW1NT056Y0NfSGo2eFB6VEhlY241Zw?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "প্রথম আলো",
+  "title": "‘দোষের বেলায় কও, চাঁদেরও কলঙ্ক আছে। নিজের কলঙ্ক ঢাকতে ফিল্টার মারো’ — কোল্ড সুপারমুন",
+  "topic": "হালকা খবর · জীবনযাপন",
+  "url": "https://www.prothomalo.com/fun/rgmi2jzmyl",
+  "kind": "light"
+ },
+ {
+  "paper": "প্রথম আলো",
+  "title": "ভিনগ্রহ থেকে প্রথম বেতারসংকেত শনাক্ত করলেন বিজ্ঞানীরা",
+  "topic": "বিজ্ঞান ও প্রযুক্তি",
+  "url": "https://www.prothomalo.com/technology/science/g0q4n8dlxr",
+  "kind": "bcs"
+ },
+ {
+  "paper": "যুগান্তর",
+  "title": "বন ও পরিবেশ খাতে যোগ্যদের নিয়োগ নিশ্চিতে কাজ করব: পরিবেশমন্ত্রী",
+  "topic": "বাংলাদেশ বিষয়াবলি",
+  "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB1NHl4ODNFeFljZjRIcUhFMXlQNWQzc3dJaGQ0TTA2Q3V4dEtGelk1R2NTYjQ5TnFlYU5oQ1NrQjIzcGE5MzdYNjFLZHgxY3RRVi1r?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "প্রথম আলো",
+  "title": "শীতের সন্ধ্যায় গরম নিহারির টানে মানুষ ছোটেন ইয়ারুলের হোটেলে",
+  "topic": "হালকা খবর · জীবনযাপন",
+  "url": "https://www.prothomalo.com/bangladesh/district/inatvahjxs",
+  "kind": "light"
+ },
+ {
+  "paper": "The Daily Star",
+  "title": "Wave of US military aircraft positioning near Cuba: AFP analysis",
+  "topic": "বাংলাদেশ বিষয়াবলি",
+  "url": "https://www.thedailystar.net/news/world/news/wave-us-military-aircraft-positioning-near-cuba-afp-analysis-4370661",
+  "kind": "bcs"
+ },
+ {
+  "paper": "যুগান্তর",
+  "title": "সংসদে আ স ম রবের দ্বিতীয় জানাজা, অংশ নিলেন রাষ্ট্রপতি ও প্রধানমন্ত্রী",
+  "topic": "বাংলাদেশ বিষয়াবলি",
+  "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1OSkFnN0pwVllKSFAxNFd3Y3N0amJid3gtN0RmQnBOOU4tUzdha0ZVWGxCdjVFV2hZS25JaGJuamFUY24teFpJV2JRWFFhT0kzRzdV?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "The Daily Star",
+  "title": "Rana returns to competitive cricket after more than five months",
+  "topic": "হালকা খবর · খেলা",
+  "url": "https://www.thedailystar.net/sports/cricket/news/rana-returns-competitive-cricket-after-more-five-months-4370151",
+  "kind": "light"
+ },
+ {
+  "paper": "দৈনিক ইত্তেফাক",
+  "title": "বিটিভিকে হতে হবে জনগণের মুখপাত্র: প্রধানমন্ত্রী",
+  "topic": "বাংলাদেশ বিষয়াবলি",
+  "url": "https://news.google.com/rss/articles/CBMivARBVV95cUxPdDNHQ1NFcUczejhqbzZEQlZyNEY4OUQzVTU1bF9KZWpCYzZGeFg3bDdRRVlUcTZEd1BBeGl3SnJHV1F0UXdmck9KOG1NR1NZbnMxbGM0YTFERi1Ic1djTTRuRVJBNFdrWnRObkl1aXlmU2hYMVR0TlIxcGRiWkZXOEZ6dkFxRHBSUUtyek5YSjRjeGZOODZRV0R0b2pkMm5PTU1uR3czbzBYcm84RUJ4RGpPM0lsN21UVEotNE9OVlFfVHJTR2E4Y0ltX2l3WFA1MmRBOTJfay1hNHoyd2dDYm8yLWgxcklxZDNsQTlWUzZsbjRpZ0JXNUtpdUIybFpJS2p5cXAxVU1ZMFFmRnNTeEktRlZScFViX0g4d1VuaDAtM0VyMW5TQl9ETkRRT2hqMGZsYl9PYTB3U3NYTlZ5elQ3RVVjYktzUV9GV1kwZm5OWkdRY05EVGFwaDhraTNyYkhLUXctbDFmNTlFVHJnejVXM21hRFhJNFRHaXU1YThSRnhQRW1WczM1QXluNFVPdV80QVZCNzNnRmhsai1qeHNhakVFaFdJOEVaaU5HX0pBR0NrRWRhTmk3cDFFSEtZU0tZMFNtRUNXTTZsOVlhWEJGNFVWZ3N5ODZldVdWNmpxR0tNQXB2X1Z6c2tsR2gxakpTZmVBNm95ZHVPM0k4QlZDMXd6bEtNeGx2NnFPdnoydHZ1ekdWNXV1bVlGN1p4OFRiWXFScW1FQ1NrUS1CRW5Oc1llOGg5TVYtUdIBwgRBVV95cUxNS0tRZG80NTA0ejBjVG1JVlhQQmlDNlZvdjZhMl9GblJzYWdpeEdKNHVPdkYwd1ExQWpWYjcwOHZDZzRIM2tNUUZBNng3YWtjbU53ZDc0dzdyQzJlaW1GdERrOUFHQmNDU2VjeExmRk1pb1d4SkNYM2x4SUlfOTlWMV9RZFFwOTRBVnRNZDIzanJ5OE90ZDRsMjN2dmI0YnBZYWpQRDY2bmdLN1NBMXJIUXQ0dlNsWDZ0WGUydGpEc3FzTHh5d3RYQW5pRUJBMnR5bUtyU3JYMHhhRDA2ZXpTaXlhZXU5S19Ub3dSbm1zOVlqRkhpejhZRjdKSUlhNVNrM0NCM1VhU1dyLWhZNktTSlZOU0NUZTBoUTZOZERURVlycmlIMmtudC1uTWhqbnotdmt5V213V0cxRHUtY0xFaUs5NVh5RllBQ2RpUGpUbDBGWVBHdkE0NEZDOHMyWVVTRno1Y0RZal9kclkxT2lJTDFOdmFUQjZfMDBqb2pSQ2duVmp5SThqbmxGS3FCb3hxcVp3VDRQbnJmZ0pHNUJYWl9vbjYxR01iVFRKT0dFYlRvQ2Vld1NnbEI4S1FIOHlGTU1LUDlLS1VoeWxsNnYtY05weGY5ODBFTFdkUWpiUmdWX2Y1YWd6cmpDeE1xMW1yMHd1Z05PazJGajRIbjZ6NUFjNTQzWXhQZHFQUzd3MGpsbXpFM3Y0UEFWMGQxQ2V2TXVPcHdfcmtGY3RBb0tjcUJMMXZFVkYyN0Rwelh3T3dhQQ?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "The Daily Star",
+  "title": "Be honest and skilled citizens",
+  "topic": "বাংলাদেশ বিষয়াবলি",
+  "url": "https://www.thedailystar.net/news/bangladesh/news/be-honest-and-skilled-citizens-4370651",
+  "kind": "bcs"
+ },
+ {
+  "paper": "The Daily Star",
+  "title": "City Club stun Abahani for first big win",
+  "topic": "হালকা খবর · খেলা",
+  "url": "https://www.thedailystar.net/sports/football/news/city-club-stun-abahani-first-big-win-4370161",
+  "kind": "light"
+ },
+ {
+  "paper": "প্রথম আলো",
+  "title": "ভূমি মন্ত্রণালয়ে ৩০২ পদে চাকরি, জেনে নিন আবেদনের পূর্ণাঙ্গ নিয়ম",
+  "topic": "বাংলাদেশ বিষয়াবলি",
+  "url": "https://www.prothomalo.com/chakri/chakri-suggestion/eke8u2w4j9",
+  "kind": "bcs"
+ },
+ {
+  "paper": "যুগান্তর",
+  "title": "যশোর সীমান্তে কঠোর নিরাপত্তা, বিজিবির সঙ্গে পাহারায় বিএনপি-জামায়াত",
+  "topic": "বাংলাদেশ বিষয়াবলি",
+  "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1pc0FiZTMyeU1ES01TS3VDUkJuRjMxVU9PMlAwUy1aSW1XdlpqR1ZWX3l0N3FnNVlUZDlXV1VJVlBIQnZZNDFrV0RUWHB6TE1makIzd0hmaTA?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "The Daily Star",
+  "title": "Bangladesh to host Sri Lanka in U-19 women’s T20 series",
+  "topic": "হালকা খবর · খেলা",
+  "url": "https://www.thedailystar.net/sports/cricket/news/bangladesh-host-sri-lanka-u-19-womens-t20-series-4369991",
+  "kind": "light"
+ },
+ {
+  "paper": "দৈনিক ইত্তেফাক",
+  "title": "আল-জাজিরার কার্যালয় বন্ধ করল পাকিস্তান সরকার",
+  "topic": "বাংলাদেশ বিষয়াবলি",
+  "url": "https://news.google.com/rss/articles/CBMimgRBVV95cUxQWXRYdjltRE5LMGNmejNfc0pEbWhHY1N0Y2k2T0xNeXpCX0pzNjNFel9RaGNJWEcwMDBabnJRcTZ2N09LSzBfbm9FX2ttRC1CZENxVS1rU0U1dWhjd0l0aUxJNEhDZ1N2dDlpMGlRQlhqS0hRR1VNb2N5WktZc2VWSG1HaXBZVFZNOGRaVllMQ0pibVFfazYyVl82SjlZX0ZKLU5xV2dFckJMa3dHOW1XNFhFLTRwZXphdnNuSVpfUUVmekRueEFSbG1mdjZOMFR6VUd4QTQ4bVU5RzhDNEd1SHlFQUs0T2JzVmpyNjQ4V20wTFg5d2tUdUZLaEtka05MUm85TzJHWkdNSTlBSUM3dWNKRjZCMFBWMWgwMUZLbFhWYlVKdGpPTW1wWGFkck5aWEhUSk5ZWjlMMEdqQ0JBSW9NQlRCTmdneFBSRXYwWkZKMWtuQWFkcF9MZnhYQWFNLVJ4T3RUeTRWYnVncXNXdXVPY2QzaXhkeFhXbXVERFhzcWl6OWhMTFhwV0l3VlBqZl9Bd0FPcE5kaWJjXzFQaEtFWTZPR0lYS293bWhvOE5GWGlWT0ZQXzV1QjQwNnA5eVZMMDBZMC01b1E3VTVmdDNvb1A0RDREaVZwS29laXp6dUtfSkJzMndkTUEwWXNkb3kzejBZbXRjYURCdE4wZVJkNkdxZHZ3U3RIY29BMWpsN3BEdGM3MmFR0gGfBEFVX3lxTE9JeGN2d0VSbEpqaWpPbFB5eXpuVWdMbi1rTXBrWEs3OElfV3ItYTgwYXZ6UGljVm9ocXg0M05rOTB1OGdTZi1jcC1mS0MwbDhBdDUyeVBpQV9PQjdVQmI5TVlLNzdTdUc2ZjlrQjBLcXhNbHNIaGpScGxXczlNZnFoblp4ZDExY0FZb0IyV3ZXbjRvTk1lUGNxZ1dNbHVmWXBBTjJza0xBSnB2eUd6TjlCY2RrRUNHMWtqYmFVdk94WU56RXQ4eEtPX1NlUFg2SDd4RWgycjZuRUhSZlpOSjh2eS05TDFTdFFhbE94a3BVektyakVmZ2E3M2taWkpLUzRaQlVjbnBfNmc2Rm1tbjZ1ZkdkaG5hUUtkdEJoRFFlaG5uUFRCYUhaMUlxMjNLRlVNVDRGYWpsdTljOTB4RXRjLVNPM3hCa0x3ei0zRzEwVXpYeGpyRXE1N2tWbHJURnRkX3J3WjRwM25za21PSElUdEtwbDRVOGRoWXVOMkNPcnpmemVqZGVlR3BfOU1yczJMTnZqdnRLaktBZjA5bDNudlBXUzhtbHhjcnN5ekJzb0FicXZoZG1QLVM5N2M1NWEwTV9rSUl1d2VwZVdBUlJBNlVXV1ZId24tMElDWERQcGlzZDJSbjJWVjFWbGsybjRYcTNTemR0aW01dVE5MFlKNTE3dlNDYWRaRHBMOERhUGt5UWplbDFUcE1KdFI0UQ?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "The Daily Star",
+  "title": "Govt to expand village-based family welfare centres",
+  "topic": "বাংলাদেশ বিষয়াবলি",
+  "url": "https://www.thedailystar.net/news/bangladesh/news/govt-expand-village-based-family-welfare-centres-4370641",
+  "kind": "bcs"
+ },
+ {
+  "paper": "The Daily Star",
+  "title": "What to watch on TV today (27 Dec, 2026)",
+  "topic": "হালকা খবর · খেলা",
+  "url": "https://www.thedailystar.net/sports/more-sports/news/what-watch-tv-today-27-dec-2026-4370721",
+  "kind": "light"
+ },
+ {
+  "paper": "যুগান্তর",
+  "title": "মার্কিন সেনাদের জন্য পাঁচ বছরের খরচ রেকর্ড ১০.২৫ বিলিয়ন ডলারে তুলছে জাপান",
+  "topic": "অর্থনীতি ও ব্যাংকিং",
+  "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pNUd4VXBDSlpYZkhxdFlCTzhzNkRMSDl3dGJDTjdRWldSTEZEQ2NxbzdXUll3SlREdllRbkJaanNpd0ZiSTZ4V0pQa3J3RnRjRFAtWnlkdTd3dw?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "সমকাল",
+  "title": "শেখ হাসিনার দেশে ফেরার গুঞ্জন, বাংলাবান্ধা বন্দরসহ সীমান্তে ৩ স্তরের নিরাপত্তা",
+  "topic": "আন্তর্জাতিক বিষয়াবলি",
+  "url": "https://news.google.com/rss/articles/CBMijwdBVV95cUxQT3lqUEdkenN2MF9MUnhRRWNILVJ2aE1DYmRTUmlvVkdFbmd4LWlydE95aFZwVGlsOWJXNEJ0bW1uRTNBc3dUOVBadkp2ZVMyUDRHdHJ4dzBJNmpLekJHaWFwaUgxZHF5SEFqc1hGUl9LOFV0UklhTldiZ0hYcnVwTVhDM2liTDZxa3UyMy1QY2dERmMtc0QxaUJrbVduQ2FWMXg5TnJlLVotU1prUVR0UXZCTTBFRVF2d3JBMl9PM1hmLVY4TUdZWWcwa3pDckc1REllU0JmS2JtdnFCbllQOThBTjB1MGVydHVhUWFzQUVuSVlrYXd6RGR6UEtZbDZ5WHNsZXYwTGhNYWJTcHM3QXROcjNXS08xVG9LME8xZk1VNThVaU5iUXQyaWp4RzlVcjktZVk2MTFHWGN3RW1zMnRYUHFnRUp2a2RKYUZYekRMNXJlWTl2OTNyNWtRY0lOcGlaOEpmUDZKdlo5X1AxV05GY3VSOFdaLTdxLXBUVnBMLVpjV1VYLXY3RWFqYmRheE5tSG5RX002eXhaV3NLamwwb1o3RzV1UVBGN2NyeW92Ym5CM281ZGpDQTU3aGNoTC11MnpxTDJiSXdTaV9nbjBlMnZUYklsVmcya3NqaHJJaGxCcjJiUTJwZGhadV96bi11M3lmbE9YUUZGR242V010NVlyXzZMaTJOZVBEQkptVGxONW8zeUVIVmhJQWVoSzdHYl92N01WaDF6U3o1akV2N0IySkVsTkFwcGFIQ3N6UnpCZXBscGtDMzgzNXM3RzlTRHlUVGJIUzZKazVIZ0tCWnltYkJaNmc5RG9HX0QzTHNDU1N5d3Y5TFJhbUxlb2RudjZuYkEyQ0p0SmdpM3U3T0FlNThiZ1czZkZXOVFVMEk2cjdoNGJ1VTdYS1RvUzA5NzQ4X09GbWVwbk1mYXVDYWNkZi1HQXJ2Z0J1NnpCdDZqbF8zVEZveGxUX1lia2hjdTVDcEhuNVl5c0YzNzkxMTU2eE1tZFZpNmpWUFM5MVlBUmdCb25kUXoweDduUzQtQ1hTSTJLM2g5STZXS3B2OFpOUlhwZXFQLTdIaWlvWjYyOTRtek1ZRzljcTlzVEgyS0I4SDRBMFRYdXhVNVZMVXRSRUd5dFcyaURiY3pYNkdhMEhadDVsTnR2ZEdXc21NNzRKRDg0X0xOUmlQYU9mS2tvaVRwRnJfcHY5aw?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "The Daily Star",
+  "title": "D3 T20 Trophy: Mirpur Run Drought Raises Pitch Questions",
+  "topic": "হালকা খবর · খেলা",
+  "url": "https://www.thedailystar.net/sports/cricket/news/where-have-the-runs-gone-d3-t20-4370266",
+  "kind": "light"
+ },
+ {
+  "paper": "প্রথম আলো",
+  "title": "আজ থেকে ৩০ কোম্পানির শেয়ারে স্ক্রিপ নেটিং, কী সুবিধা, কার লাভ তাতে",
+  "topic": "বাংলাদেশ বিষয়াবলি",
+  "url": "https://www.prothomalo.com/business/market/wle6itzde8",
+  "kind": "bcs"
+ },
+ {
+  "paper": "যুগান্তর",
+  "title": "শীত ও তাপমাত্রা নিয়ে আবহাওয়া অফিসের নতুন বার্তা",
+  "topic": "পরিবেশ ও জলবায়ু",
+  "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5FZHNCSi1wdC02TlV6SlJyUWlsVXhCU3I5X2V4dXNhV0xIaER3WUxsX3VfOEc2TjJCbUp6MW1kbkVlemxkbnl1NVQ5OGlmREZPTGRfblFRWW5ianYz?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "প্রথম আলো",
+  "title": "Nusrat Faria opens up about the airport 'offload' rumors and her Bangkok trip",
+  "topic": "হালকা খবর · বিনোদন",
+  "url": "https://en.prothomalo.com/entertainment/wku9soifr0",
+  "kind": "light"
+ },
+ {
+  "paper": "দৈনিক ইত্তেফাক",
+  "title": "চোখ রাঙানি দিয়ে বাংলাদেশের মানুষকে ভীত-সন্ত্রস্ত করা যাবে না: সমাজকল্যাণমন্ত্রী",
+  "topic": "বাংলাদেশ বিষয়াবলি",
+  "url": "https://news.google.com/rss/articles/CBMiygRBVV95cUxQOC1VWnBzSjhOZUkwbHYtUm5VNW9iZDUxX2t2b2ZvUFV2bEc5LTI3NWF6bGpBZXMzNzkzNE9PZV9fRXhBa21iRW5FM2hxSmdNU0dKRzBnX2g5dE1CT1lSYWcyRDIyREJUTnVRelJfNlB6dHFTVDRWY0NHYjlMM1E1S0wzN1VjNWIyWXNIRUxpaGRrd2JJRlY2RG9iNHl1TDZnbVJuODRySEpTbC1HWlFDV1ZYTnVvNWVPX1ZlWnVBdkhWc1RxUE4wSGRLbHNXV2tNbHFkQndaVVQxSDVpRk1FN1g2d3FBd1BhbUJDaWcxRFZES0lzbDByWnFPYVhmM2RnLVhyN19LRTNiR094QXVMQ3NrS0h4eXZYbzA0WjdDREhSUFIzVHdYa3hGaU9VbWJoNk95c3VsNXIyaXNsV212LURseGE3dElyMm45aDQ2dnh2cEMzaGJHNXZScG1mRTM0SWxDbkJSb24xZzBoTFVpSzhCaDFSQ3Z3SVNLYUdsRmNJOEZtdUwtNFdqZGticWt3MGYxdnlRbjJsMnRZOEhIWmhSdHlnN29WZGh6YUNPNVhEWHAzUG0xMUg3d1NTdzgxSnZjc2xJQXVmSEdjTVBkcFZWUjdpOFM1Zmp1V0hma05mUlBHdjcyOWJfY0JmRUlYdUJabWJZWkI1M1hqMmwtOUMzT21PR05Ebk1PdXNsbHhRUGxtVDZKb0F0VHRsRXpKR1JuOEZCbkdKcEpqcEozY2xpemc1am1rbWY2ZjVnSTdOYmhrOExhVzhn0gHPBEFVX3lxTE9RaUQ1RnMwMzZqdFhfeHF4NjJsQ3h1c0JtME9vVFpjTkkwVVFmenlScUp3cVNPdjRmcnhVN1UxY2pvR2tpRThSZTRVRVdTTUpXUG1NOEJwY2FJUU5XcTZvRWwtRWhaTnNrQ3FveHpWdF9MSGQ2Y2ctalQtNFZ1UW5UbnQzdm5fZmozaVJ3TE5Gb2c3S0xUaUs3Nmp2TmVDZGVyNWszNUtCeVpZaFdENTM3TEI2eWdRbUtGZjVQUkRVemMyenVuY3YwV3E4MmlvQk5iaWRaTDh3TEVYZU1NLVUxVmVMXzZhLVlXcUhpQ1QzWWVsRjdPTklzcVVpN1RRYm5NU1RqOWtRLXZyNWRmb2tpcWZCamp4OG8wb2hkZFVHWEM1Zk1Fa3QyNkNxaTI1YTcyazB5Uk9aRU82VVU5ckRJTmplaVdWbGFrR0IwQjBwU0xwVWpaNUl5RnE2a01BRkdiUk96aGFhRnJUYXlEb2kyMzRGcUN0YlpURWN5WXNyYTJWUk5jeDVqT3dWYU9YTEhWbURkQThtZlNLN2UxZkR0YVJIcEZObVdlM1lEYUNFWFNNSUxFUTdmRGZrQXh1d1pNTFlCczhQczFNQkxzNXpXLU80V1duVi1Qdm0zR2N0YjNMbVBxNHNGenI3MzRoREd0UjJaeExsamhjaXhhU1hSVklSX2hobEstamJUcW9wME5UY2l0cjRRcVc0dFNIWkVYMXlsRzduckhpTjlJYTVWTElDaHBzT2otSzE0Nnp0UzJ4M0hScHl4WXdscnAySQ?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "সমকাল",
+  "title": "জলবায়ু অভিঘাতে ঝুঁকিতে নারী শ্রমিকের জীবন",
+  "topic": "পরিবেশ ও জলবায়ু",
+  "url": "https://news.google.com/rss/articles/CBMiiwRBVV95cUxPcVRnU0VOUWxvdjdkRWtCSVo0c09OdUlGc2M4VGhDNmRHLWFuclBEOEVhb1FXdGwxekFPMC0xQlZnYWcweWczZlVXU1pIN2t6UGFEZlBVOGlqV3BRWGZZVzhDTS1vc2N4dDhxMXh6TXd0dTBjMHVkbGllNGFDRlFuRUlrMkNZclk5UHBhUkcyOFYxVUd2WXp4WW5iaFZCR1hVanJtb2Rpam1fSHdld1hTaUp3MHd2Y3prZ19DUTU1cDJmU1N6bG0yUUpQRkg4X2ZBNTdtazJ0TGllajJJbXpJLUhicV9LbzF4OW1faktsSzJOM05IMndSeFZNTGI0Y0dGTlV2RTRiUmEyOGJJWnJaOUNFNzNiYThYdERfZDMza0ZUUWZHNFRraVNQV1JVaHYtWHU4LVdCeGM0b3RUZXVNTDB6NXVpQmIxNjcwM1Yxa2tSeUNzQkVJaHpGYUllbTBuTWZ3andyZHN5bkJkdmZrWWJtWm5wU19fa1MtY2xBcmstdVJaUWJOSnpKTU5DY0VwekY4dWpPOVpzUkdPMTlNRTgtYlVoZVJxZ0tIUE9uZlgzaDFCNm5nRnZVRkhBM0d3Z1ZjbDFUTnlCeEtfcnEtN2FJa01jQzRJRHJCVFhLN0NETFZxaVNSQy1HdXJmSmo5TUVpaklvdzlxbUtHYXJKcjhsQkt6MmtMcmxN?oc=5",
+  "kind": "bcs"
+ },
+ {
+  "paper": "প্রথম আলো",
+  "title": "Why Jonathan Trott became Bangladesh's head coach?",
+  "topic": "হালকা খবর · খেলা",
+  "url": "https://en.prothomalo.com/sports/cricket/8y93kznlmn",
+  "kind": "light"
+ }
+],
  "updatedAt": "2026-12-27"
 };
 const cats={government:'সরকারি',bank:'ব্যাংক',private:'বেসরকারি',ngo:'এনজিও',international:'আন্তর্জাতিক'};
@@ -680,7 +711,7 @@ function fmt(d){if(!d)return'—';return new Date(d+'T00:00:00').toLocaleDateStr
 document.getElementById('datePill').textContent='📅 '+new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const upd=new Date((DATA.updatedAt||'2026-12-27')+'T08:36:00');
 document.getElementById('updated').textContent='সর্বশেষ হালনাগাদ: '+upd.toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'})+', '+bn('8:36')+' AM';
-document.getElementById('hlNote').textContent='হেডলাইন হালনাগাদ: '+upd.toLocaleDateString('bn-BD',{day:'numeric',month:'long'})+' সকাল '+bn('8:36')+' AM · বিসিএস ও প্রতিযোগিতামূলক পরীক্ষায় আসার মতো হেডলাইন আগে সাজানো হয় · হেডলাইনে চাপ দিলে মূল খবর খুলবে';
+document.getElementById('hlNote').textContent='হেডলাইন হালনাগাদ: '+upd.toLocaleDateString('bn-BD',{day:'numeric',month:'long'})+' সকাল '+bn('8:36')+' AM · প্রতি ৩টি হেডলাইনে ২টি বিসিএস ও ১টি হালকা খবর সাজানো হয় · হেডলাইনে চাপ দিলে মূল খবর খুলবে';
 
 let view='home',saved=JSON.parse(localStorage.getItem('savedJobs')||'[]'),tracker=JSON.parse(localStorage.getItem('trackerJobs')||'{}');
 const active=j=>new Date(j.deadline+'T00:00:00')>=today;
@@ -734,7 +765,7 @@ let hi=0,paused=false;
 function showHl(){const h=DATA.headlines[hi];if(!h)return;
  document.getElementById('hlCounter').textContent=bn(hi+1)+' / '+bn(DATA.headlines.length);
  document.getElementById('hlPaper').textContent=h.paper||'';
- const t=document.getElementById('hlTopic');t.textContent=h.topic||'';t.style.display=h.topic?'':'none';
+ const t=document.getElementById('hlTopic');t.textContent=h.topic||'';t.className='topic'+(h.kind=='light'?' light':'');t.style.display=h.topic?'':'none';
  const a=document.getElementById('hlTitle');a.textContent=h.title;a.href=h.url||'#';
  document.getElementById('hlBar').style.width=((hi+1)/DATA.headlines.length*100)+'%';}
 document.getElementById('next').onclick=()=>{hi=(hi+1)%DATA.headlines.length;showHl()};
