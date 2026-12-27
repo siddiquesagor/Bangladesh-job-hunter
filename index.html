@@ -1,37 +1,81 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>বাংলাদেশের চাকরির খবর</title>
-<meta name="description" content="সরকারি, ব্যাংক, বেসরকারি, NGO ও আন্তর্জাতিক চাকরির খবর — অনার্স ও ফ্রেশ গ্র্যাজুয়েটদের জন্য।">
+<meta name="description" content="সরকারি, ব্যাংক, বেসরকারি, এনজিও ও আন্তর্জাতিক সংস্থা — সব চলমান সার্কুলার এক জায়গায়।">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#14586b,transparent),linear-gradient(160deg,#04181f,#0f4454 55%,#06222b);color:#f3e9df;min-height:100vh}
-header{padding:38px 20px 18px;text-align:center}h1{margin:0;font-size:clamp(28px,5vw,46px);color:#cab5a7}header p{color:#d8c9b8}
-.wrap{max-width:1100px;margin:auto;padding:16px}
-.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.stat{background:rgba(255,255,255,.06);border:1px solid rgba(202,181,167,.35);backdrop-filter:blur(8px);border-radius:16px;padding:12px 20px;text-align:center}.stat b{font-size:24px;color:#e8cf9f;display:block}
-input,select{background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(202,181,167,.5);border-radius:12px;padding:12px;width:100%}
-.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:18px 0}@media(max-width:700px){.controls{grid-template-columns:1fr}}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tab{border:1px solid rgba(202,181,167,.5);background:rgba(255,255,255,.05);color:#f3e9df;padding:9px 16px;border-radius:999px;cursor:pointer}.tab.on{background:#cab5a7;color:#0f4454;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.card{background:linear-gradient(150deg,rgba(202,181,167,.14),rgba(15,68,84,.55));border:1px solid rgba(202,181,167,.35);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.card.exp{opacity:.55}.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;background:#cab5a7;color:#0f4454;font-weight:700}
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,'Noto Sans Bengali',sans-serif;background:radial-gradient(900px 480px at 85% -10%,rgba(20,88,107,.55),transparent),linear-gradient(165deg,#03141a,#07242e 55%,#041a21);color:#f3e9df;min-height:100vh}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 40px}
+.hero{background:linear-gradient(120deg,rgba(23,92,110,.85),rgba(10,52,66,.92) 60%,rgba(6,36,46,.95));border:1px solid rgba(202,181,167,.45);border-radius:22px;padding:34px 38px;box-shadow:0 18px 45px rgba(0,0,0,.4)}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(202,181,167,.55);border-radius:999px;padding:5px 14px;font-size:14px;color:#e9dccb}
+.pill.sand{background:#cab5a7;color:#12333d;font-weight:600;border-color:#cab5a7}
+h1{margin:0 0 12px;font-size:clamp(34px,5.2vw,56px);line-height:1.15;color:#fff;font-weight:700}
+.sub{font-size:clamp(16px,2vw,20px);color:#e6d9c8;max-width:820px;line-height:1.55;margin:0 0 26px}
+.heroBtns{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btnSand{background:#cab5a7;color:#12333d;border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.btnOutline{background:transparent;color:#f3e9df;border:1px solid rgba(202,181,167,.7);border-radius:999px;padding:11px 24px;font:inherit;font-size:17px;cursor:pointer;text-decoration:none}
+.updated{color:#d8c9b8;font-size:15px}
+.note{margin-top:22px;color:#cdbca7;font-size:15px;display:flex;gap:8px;align-items:center}
+.panel{margin-top:18px;background:linear-gradient(120deg,rgba(23,92,110,.8),rgba(8,44,56,.94));border:1px solid rgba(202,181,167,.45);border-radius:20px;padding:24px 30px;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.panelTop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.counter{color:#d8c9b8;font-size:16px;letter-spacing:1px}
+.paperRow{display:flex;gap:10px;align-items:center;margin:20px 0 6px;color:#e9dccb;font-weight:600}
+.topic{border:1px solid rgba(202,181,167,.6);border-radius:999px;padding:1px 12px;font-size:13px;font-weight:500}
+.hlTitle{display:block;color:#fff;text-decoration:none;font-size:clamp(22px,3.4vw,34px);font-weight:700;line-height:1.35;min-height:2.7em}
+.hlTitle:hover{text-decoration:underline}
+.progressRow{display:flex;align-items:center;gap:22px;margin-top:14px}
+.progress{flex:1;height:5px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:#cab5a7;border-radius:99px;transition:width .4s}
+.hlBtns{display:flex;gap:10px}
+.hlBtns button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(202,181,167,.65);background:transparent;color:#f3e9df;font-size:17px;cursor:pointer}
+.hlBtns button:hover{background:rgba(202,181,167,.18)}
+.hlNote{text-align:center;color:#b9a892;font-size:13.5px;margin:12px 8px 0}
+.nav{margin-top:16px;background:rgba(6,34,44,.75);border:1px solid rgba(202,181,167,.4);border-radius:18px;padding:14px;display:flex;flex-wrap:wrap;gap:8px}
+.nav button{border:1px solid transparent;background:transparent;color:#e9dccb;font:inherit;font-size:16px;padding:8px 16px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.nav button:hover{border-color:rgba(202,181,167,.5)}
+.nav button.on{background:#cab5a7;color:#12333d;font-weight:700}
+.nav .cnt{font-weight:700}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:22px 0 6px}@media(max-width:700px){.controls{grid-template-columns:1fr}.hero{padding:26px 22px}.panel{padding:20px}}
+input,select{background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(202,181,167,.5);border-radius:12px;padding:12px;width:100%;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:16px}
+.card{background:linear-gradient(150deg,rgba(202,181,167,.13),rgba(15,68,84,.55));border:1px solid rgba(202,181,167,.35);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card.exp{opacity:.55}.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;background:#cab5a7;color:#0f4454;font-weight:700;margin-right:6px}
 .badge.exp{background:#8b2e2e;color:#fff}.badge.soon{background:#d99a2b;color:#201400}
-h3{margin:10px 0 4px}.org{color:#e8cf9f;font-weight:600}.meta{color:#d8c9b8;font-size:14px;line-height:1.6}
+h3{margin:10px 0 4px}.org{color:#e8cf9f;font-weight:600}.meta{color:#d8c9b8;font-size:14.5px;line-height:1.65}
 a.btn{display:inline-block;margin-top:10px;background:#cab5a7;color:#0f4454;padding:9px 16px;border-radius:10px;text-decoration:none;font-weight:700}
-button.save{margin-top:10px;margin-left:8px;background:transparent;border:1px solid #cab5a7;color:#cab5a7;padding:9px 14px;border-radius:10px;cursor:pointer}
+button.save,button.track{margin-top:10px;margin-left:8px;background:transparent;border:1px solid #cab5a7;color:#cab5a7;padding:9px 14px;border-radius:10px;cursor:pointer;font:inherit}
 section{margin:34px 0}h2{color:#cab5a7}.papers{display:flex;gap:10px;flex-wrap:wrap}.papers a{color:#f3e9df;border:1px solid rgba(202,181,167,.5);padding:12px 18px;border-radius:14px;text-decoration:none;background:rgba(255,255,255,.05)}
-#panel{position:fixed;right:16px;bottom:16px;width:min(340px,90vw);background:rgba(4,24,31,.92);border:1px solid #cab5a7;border-radius:16px;padding:14px;z-index:9;backdrop-filter:blur(10px)}
-#panel a{color:#fff;text-decoration:none}#panel .t{color:#e8cf9f;font-weight:700;margin-bottom:6px}#panel button{background:#cab5a7;border:0;border-radius:8px;padding:5px 10px;cursor:pointer;margin-right:6px}
-footer{text-align:center;color:#b9a892;padding:30px 16px 120px;font-size:14px}
-</style></head><body>
-<header><h1>বাংলাদেশের চাকরির খবর</h1><p>সরকারি • ব্যাংক • বেসরকারি • NGO • আন্তর্জাতিক — অনার্স ও ফ্রেশ গ্র্যাজুয়েটদের জন্য</p>
-<div class="stats" id="stats"></div></header>
-<div class="wrap">
+footer{text-align:center;color:#b9a892;padding:26px 16px;font-size:14px}
+.empty{color:#d8c9b8;padding:30px;text-align:center}
+</style></head><body><div class="wrap">
+<header class="hero">
+<div class="pills"><span class="pill sand">🎓 Honours পাস ও ফ্রেশারদের জন্য</span><span class="pill" id="datePill">📅</span></div>
+<h1>বাংলাদেশের চাকরির খবর</h1>
+<p class="sub">সরকারি, ব্যাংক, বেসরকারি, এনজিও ও আন্তর্জাতিক সংস্থা — সব চলমান সার্কুলার এক জায়গায়, শেষ তারিখ অনুযায়ী সাজানো।</p>
+<div class="heroBtns"><button class="btnSand" onclick="location.reload()">↻ আজকের খবর আনো</button>
+<a class="btnOutline" href="#papers">📰 নামকরা পত্রিকা পড়ো</a>
+<span class="updated" id="updated"></span></div>
+<div class="note">📋 প্রতিদিন সকালে নতুন সার্কুলার স্বয়ংক্রিয়ভাবে যোগ হয়, আর মেয়াদ শেষ হওয়াগুলো আলাদা করে চিহ্নিত থাকে।</div>
+</header>
+
+<div class="panel" aria-label="বিসিএস ও পরীক্ষার হেডলাইন">
+<div class="panelTop"><span class="pill sand">📰 বিসিএস ও পরীক্ষার হেডলাইন</span><span class="counter" id="hlCounter"></span></div>
+<div class="paperRow"><span id="hlPaper"></span><span class="topic" id="hlTopic"></span></div>
+<a class="hlTitle" id="hlTitle" target="_blank" rel="noopener"></a>
+<div class="progressRow"><div class="progress"><i id="hlBar"></i></div>
+<div class="hlBtns"><button id="prev" aria-label="আগের হেডলাইন">‹</button><button id="pause" aria-label="থামান/চালান">⏸</button><button id="next" aria-label="পরের হেডলাইন">›</button></div></div>
+</div>
+<p class="hlNote" id="hlNote"></p>
+
+<nav class="nav" id="nav"></nav>
+
 <div class="controls"><input id="q" placeholder="চাকরি খুঁজুন — প্রতিষ্ঠান বা পদের নাম…">
 <select id="fresh"><option value="">সব অভিজ্ঞতা</option><option value="1">ফ্রেশারদের জন্য</option></select>
 <select id="sort"><option value="deadline">ডেডলাইন অনুযায়ী</option><option value="new">নতুন আগে</option></select></div>
-<label><input type="checkbox" id="savedOnly" style="width:auto"> শুধু সেভ করা চাকরি</label>
-<div class="tabs" id="tabs"></div>
 <div class="grid" id="grid"></div>
-<section><h2>বাংলাদেশের নামকরা পত্রিকা</h2><div class="papers">
+
+<section id="papers"><h2>বাংলাদেশের নামকরা পত্রিকা</h2><div class="papers">
 <a href="https://www.prothomalo.com" target="_blank" rel="noopener">প্রথম আলো</a>
 <a href="https://www.jugantor.com" target="_blank" rel="noopener">যুগান্তর</a>
 <a href="https://www.ittefaq.com.bd" target="_blank" rel="noopener">দৈনিক ইত্তেফাক</a>
@@ -39,25 +83,841 @@ footer{text-align:center;color:#b9a892;padding:30px 16px 120px;font-size:14px}
 <a href="https://www.thedailystar.net" target="_blank" rel="noopener">The Daily Star</a>
 </div></section>
 </div>
-<div id="panel"><div class="t">বিসিএস ও পরীক্ষার হেডলাইন</div><div id="hl"></div>
-<div style="margin-top:10px"><button id="prev">◀</button><button id="pause">⏸</button><button id="next">▶</button></div></div>
 <footer>সূত্র যাচাই করে আবেদন করুন। মেয়াদোত্তীর্ণ চাকরি আলাদাভাবে চিহ্নিত করা আছে।</footer>
 <script>
-const DATA={"jobs": [{"id": 1, "category": "government", "organization": "BIAM Foundation", "position": "Assistant Teacher (Secondary), Assistant Teacher (Primary), Demonstrator (Chemistry), Assistant Librarian, Office Assistant cum Computer Operator", "eligibility": "Bachelor's degree with at least 2nd class in the relevant subject (teachers; B.Ed preferred/for higher grade); bachelor's + 6-month computer training (Office Assistant cum Computer Operator); bachelor's + library diploma (Assistant Librarian)", "salary": null, "deadline": "2026-12-24", "location": "Dhaka, Narsingdi, Bogura, Natore, Naogaon, Nilphamari, Gaibandha, Sunamganj, Habiganj, Brahmanbaria, Cox's Bazar, Khulna, Madaripur, Chapainawabganj", "vacancies": "65 total posts in circular", "sourceName": "bdgovernmentjobs.com", "sourceUrl": "https://bdgovernmentjobs.com/en/c/c0469-biam-foundation-school-and-college-job-circular-2026/", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 2, "category": "bank", "organization": "Shimanto Bank PLC", "position": "Trainee Assistant Officer (Contractual) - CDS Project, Cox's Bazar", "eligibility": "Bachelor/Honors; minimum Graduation in any discipline (preferably Business) from a reputed university; 3rd division/class discouraged; at least 1 year banking experience, freshers encouraged to apply", "salary": null, "deadline": "2026-12-24", "location": "Cox's Bazar, transferable anywhere in Bangladesh", "vacancies": null, "sourceName": "jobfeeds.online", "sourceUrl": "https://jobfeeds.online/jobs/bank-jobs/shimanto-bank-job-circular/", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 3, "category": "ngo", "organization": "BRAC", "position": "Project Officer (Rice Fortification), FSSL, Bhasan Char, HCMP", "eligibility": "Bachelor/Honors; Bachelor degree in any discipline from any UGC approved reputed institute; at least 2 years experience", "salary": null, "deadline": "2026-12-24", "location": "Noakhali (Hatiya)", "vacancies": null, "sourceName": "bdjobs.com", "sourceUrl": "https://bdjobs.com/h/details/1568216", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 4, "category": "ngo", "organization": "Handicap International-Humanity & Inclusion", "position": "Rehabilitation Officer/Rehabilitation Clinician", "eligibility": "Rehabilitation Officer: Bachelor's Degree in Occupational Therapy/Physiotherapy/Prosthetics and Orthotics/Speech and Language Therapy, Master's preferable; Rehabilitation Clinician: Diploma Degree in the same fields; at least 2 years of experience; only Bangladeshi nationals are eligible", "salary": null, "deadline": "2026-12-24", "location": "Ukhiya, Chattogram", "vacancies": "5", "sourceName": "www.linkedin.com", "sourceUrl": "https://www.linkedin.com/jobs/view/4503399694", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 5, "category": "international", "organization": "International Labour Organization (ILO)", "position": "Programme Officer", "eligibility": "First level university degree in economics, public policies", "salary": null, "deadline": "2026-12-24", "location": "Dhaka", "vacancies": null, "sourceName": "jobs.ilo.org", "sourceUrl": "https://jobs.ilo.org/job/Programme-Officer/14029-en_GB", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 6, "category": "private", "organization": "Nutrition Depot", "position": "Retail & Customer Service Executive", "eligibility": "Education: bachelor of science; Experience: 0-4 years", "salary": null, "deadline": "2026-12-25", "location": "Dhaka (Banani)", "vacancies": null, "sourceName": "www.linkedin.com", "sourceUrl": "https://www.linkedin.com/jobs/view/4493051502", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 18, "category": "bank", "organization": "City Bank PLC", "position": "Assistant Officer - Small and Microfinance Business", "eligibility": "Bachelor in any discipline; Fresher can apply, Junior Executive / Junior Officer level", "salary": "Negotiable", "deadline": "2026-12-25", "location": "Anywhere in Bangladesh", "vacancies": null, "sourceName": "www.linkedin.com", "sourceUrl": "https://www.linkedin.com/posts/careerfrequency_citybankplc-bankjobs-jobsinbangladesh-activity-7540652203712163840-bBD8", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 19, "category": "ngo", "organization": "BRAC", "position": "Project Officer, Field Supervision, FSSL, Bhasan Char, HCMP", "eligibility": "Bachelor degree any discipline, UGC approved; At least 2 years experience", "salary": null, "deadline": "2026-12-25", "location": "Noakhali, Hatiya", "vacancies": null, "sourceName": "www.linkedin.com", "sourceUrl": "https://www.linkedin.com/feed/update/urn:li:share:7539359744524832768", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 7, "category": "government", "organization": "Bangladesh Police", "position": "Cadet Sub Inspector of Police (Unarmed)", "eligibility": "At least a Bachelor's degree or equivalent qualification from an approved university, relevant computer proficiency, and the prescribed physical qualifications; unmarried male and female candidates from all districts of Bangladesh", "salary": null, "deadline": "2026-12-26", "location": null, "vacancies": null, "sourceName": "morejobsbd.com", "sourceUrl": "https://morejobsbd.com/government-jobs/2243/police-si-job-circular", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 8, "category": "private", "organization": "Savoy Ice Cream Factory Ltd", "position": "Trainee Executive, Production | Quality Control", "eligibility": "BSc in Food Science; 0-1 year experience, freshers can apply", "salary": null, "deadline": "2026-12-26", "location": "Dorikandi, Sonargaon, Narayanganj", "vacancies": null, "sourceName": "www.linkedin.com", "sourceUrl": "https://www.linkedin.com/posts/savoy-foodsciencejobs-jobsinbangladesh-activity-7538523784182616064-axqa", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 9, "category": "private", "organization": "Drug International Limited", "position": "Medical Promotion Officer", "eligibility": "Graduate / Master's in any discipline; Age limit: Below 32 years; Only fresh male candidates are eligible", "salary": null, "deadline": "2026-12-26", "location": "Anywhere in Bangladesh", "vacancies": "1", "sourceName": "students.bd", "sourceUrl": "https://students.bd/en/job/drug-international-medical-promotion-officer-walk-in-interview-2026", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 20, "category": "private", "organization": "Nagad Limited", "position": "Field Compliance Officer", "eligibility": "Bachelor/Honors, B.Sc in CSE/IT/EEE/ECE/ETE, or Bachelor's in Business, Finance, Accounting or related field (as stated for the circulars)", "salary": null, "deadline": "2026-12-26", "location": "Dhaka and anywhere in Bangladesh", "vacancies": null, "sourceName": "students.bd", "sourceUrl": "https://students.bd/en/job/nagad-limited-job-circular-2026?circular=application-security-engineer", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 21, "category": "private", "organization": "Nagad Limited", "position": "Officer - Nagad Sheba, Customer Service (Trainee)", "eligibility": "Minimum Bachelor's degree from any recognized public, private, or national university; Experience: NA", "salary": null, "deadline": "2026-12-26", "location": "Anywhere in Bangladesh", "vacancies": null, "sourceName": "bdjobs.com", "sourceUrl": "https://bdjobs.com/h/jobs/", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 23, "category": "private", "organization": "Crown Cement Concrete & Building Products Ltd.", "position": "Management Trainee Officer (MTO)", "eligibility": "B.Sc. in Civil Engineering from BUET, CUET, RUET, KUET, SUST, DUET, BRAC or NSU; Freshers can apply", "salary": null, "deadline": "2026-12-27", "location": "Dhaka & Chattogram", "vacancies": null, "sourceName": "thecvguy.net", "sourceUrl": "https://thecvguy.net/freshers-jobs/crown-cement-mto-2026/", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 24, "category": "private", "organization": "DBH Finance PLC", "position": "Sales Officer (Product Marketing Officer)", "eligibility": "Education: bachelor of science", "salary": null, "deadline": "2026-12-27", "location": "Dhaka", "vacancies": null, "sourceName": "www.linkedin.com", "sourceUrl": "https://www.linkedin.com/jobs/view/4493838936", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 31, "category": "private", "organization": "Crown Cement Concrete & Building Products Ltd.", "position": "Management Trainee Officer (MTO), Marketing & Sales", "eligibility": "B.Sc. in Civil Engineering from BUET, CUET, RUET, KUET, SUST, DUET, BRAC or NSU; freshers can apply", "salary": null, "deadline": "2026-12-27", "location": "Dhaka & Chattogram", "vacancies": null, "sourceName": "thecvguy.net", "sourceUrl": "https://thecvguy.net/freshers-jobs/crown-cement-mto-2026/", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 32, "category": "ngo", "organization": "SKS Foundation", "position": "Assistant Field Officer", "eligibility": "Minimum Bachelor degree/equivalent in any subject; 1-2 years field-level microcredit work in NGO/financial institution; motorcycle driving skill; relaxable for experienced; age max 35", "salary": "BDT 20,500-29,235 per month", "deadline": "2026-12-27", "location": "Anywhere in Bangladesh (Sirajganj, Rajshahi, Pabna, Tangail, Thakurgaon, Nilphamari, Panchagarh, Dhaka, Cox's Bazar and Chattogram)", "vacancies": "50", "sourceName": "jobkhobor.com", "sourceUrl": "https://jobkhobor.com/jobs/assistant-field-officer-wcvxxr", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 25, "category": "ngo", "organization": "ActionAid Bangladesh", "position": "IGNITE Grant and REBUILD Program Coordinator", "eligibility": "Bachelor's degree in Social Sciences, Development Studies, Community Development, International Relations, Public Administration, Project Management or related field (Master's/Postgraduate diploma desirable); at least 4-5 years of relevant experience", "salary": null, "deadline": "2026-12-28", "location": "Dhaka", "vacancies": "1", "sourceName": "students.bd", "sourceUrl": "https://students.bd/en/job/actionaid-bangladesh-job-circular-2026-ignite-grant-rebuild-coordinator", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 26, "category": "ngo", "organization": "Save the Children", "position": "Officer - Health Information System (HIS)", "eligibility": "Bachelor's degree in Public Health, Health Informatics, Statistics, Computer Science, or a related field; minimum 2-4 years of experience in Health Information Systems, MEAL, or data management in health programmes", "salary": null, "deadline": "2026-12-28", "location": "Cox's Bazar", "vacancies": null, "sourceName": "tbsgraduates.net", "sourceUrl": "https://tbsgraduates.net/job/officer-health-information-system-his-save-the-children/", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 27, "category": "private", "organization": "Nagad Limited", "position": "N-Risers Internship Program Spring 2027", "eligibility": "Bachelor/Honors with a minimum CGPA of 3.00; Fresh graduates aged 19-25", "salary": null, "deadline": "2026-12-28", "location": "Dhaka and anywhere in Bangladesh", "vacancies": null, "sourceName": "students.bd", "sourceUrl": "https://students.bd/en/job/nagad-limited-job-circular-2026?circular=application-security-engineer", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 33, "category": "private", "organization": "Advanced Chemical Industries PLC. (ACI)", "position": "Field Marketing Executive, Pharmaceuticals Division", "eligibility": "Masters or Graduate in any discipline with Science up to SSC; age below 32 years; ideal for dynamic fresh graduates and postgraduates", "salary": null, "deadline": "2026-12-28", "location": "Anywhere in Bangladesh", "vacancies": null, "sourceName": "students.bd", "sourceUrl": "https://students.bd/en/job/aci-plc-job-circular-2026-field-marketing-executive-walk-in-interview", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 34, "category": "private", "organization": "The White Horse Pharmaceuticals Limited", "position": "Executive - Business Development", "eligibility": "B.Pharm, M.Pharm (Pharmacy), MBBS, BDS, graduation or post graduation depending on the post; age limit 20 to 35 years; fresh graduates are encouraged to apply for the executive-level posts", "salary": null, "deadline": "2026-12-29", "location": null, "vacancies": null, "sourceName": "ezjobsbangla.com", "sourceUrl": "https://ezjobsbangla.com/job-circular/white-horse-pharma-job-circular", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 11, "category": "private", "organization": "Square Textiles Division", "position": "Executive - Bills Payable & Internal Control", "eligibility": "Master's degree in Accounting or Finance, with CA-CC or partly qualified from a reputed Chartered Accountancy firm; Fresh/1-2 years of relevant experience are preferred; age below 30 years; Experience: 0 to 2 years", "salary": null, "deadline": "2026-12-30", "location": "Head Office at Uttara, Dhaka", "vacancies": null, "sourceName": "www.linkedin.com", "sourceUrl": "https://www.linkedin.com/jobs/view/executive-bills-payable-internal-control-at-nextjobz-4503185192", "fresherFriendly": true, "honoursEligible": false, "note": null}, {"id": 12, "category": "private", "organization": "Square Textiles Division", "position": "Executive - Costing, Budgetary Control & MIS", "eligibility": "Master's degree with CMA partly qualified (1200-1600 marks completed); Fresh/1-2 years of relevant experience in Costing & Budgetary control; maximum 30 years; Experience: 0 to 2 years", "salary": null, "deadline": "2026-12-30", "location": "Head Office, Uttara, Dhaka", "vacancies": null, "sourceName": "www.linkedin.com", "sourceUrl": "https://www.linkedin.com/jobs/view/4503183261", "fresherFriendly": true, "honoursEligible": false, "note": null}, {"id": 35, "category": "government", "organization": "Taxes Zone-8, Dhaka", "position": "Assistant (Prodhan Sohokari)", "eligibility": "Bachelor's or equivalent degree in any discipline", "salary": "BDT 24,000 - 58,000", "deadline": "2026-12-30", "location": "Dhaka", "vacancies": "08", "sourceName": "students.bd", "sourceUrl": "https://students.bd/en/job/taxes-zone-8-dhaka-job-circular-2026-apply-online-tax8-teletalk-com-bd", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 36, "category": "private", "organization": "The White Horse Pharmaceuticals Limited", "position": "Executive, PMD", "eligibility": "B.Pharm, M.Pharm (Pharmacy), MBBS, BDS, graduation or post graduation depending on the post; age limit 20 to 35 years; fresh graduates are encouraged to apply for the executive-level posts", "salary": null, "deadline": "2026-12-30", "location": null, "vacancies": null, "sourceName": "ezjobsbangla.com", "sourceUrl": "https://ezjobsbangla.com/job-circular/white-horse-pharma-job-circular", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 13, "category": "government", "organization": "Bangladesh Bureau of Statistics (BBS)", "position": "Graduate-level posts among 17 post categories (circular includes Statistical Assistant and Junior Statistical Assistant)", "eligibility": "Qualifications range from the 8th class to a bachelor's degree (post-wise): 8th class, SSC, HSC, Diploma and graduate pass", "salary": "Tk 20,000-58,000", "deadline": "2026-12-31", "location": null, "vacancies": "196 total posts in circular", "sourceName": "ezjobsbangla.com", "sourceUrl": "https://ezjobsbangla.com/job-circular/bbs-job-circular", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 14, "category": "government", "organization": "Health Engineering Department (HED)", "position": "Graduate-level posts among 6 post categories (circular includes Stenographer)", "eligibility": "Class 8/JSC, SSC, HSC and graduation (post-wise); age must not exceed 32 years as on 01 December 2026", "salary": "Tk 20,000-58,000", "deadline": "2026-12-31", "location": null, "vacancies": "112 total posts in circular", "sourceName": "ezjobsbangla.com", "sourceUrl": "https://ezjobsbangla.com/job-circular/hed-job-circular", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 15, "category": "government", "organization": "Civil Surgeon Office, Jashore", "position": "Computer Operator and other graduate-level posts among 9 post categories", "eligibility": "Class 8, HSC and graduation (post-wise); Computer Operator: a graduation (honours) degree in Science, or an equivalent degree; only permanent residents of Jashore district may apply", "salary": "Tk 24,000-58,000 (13th grade, Computer Operator)", "deadline": "2026-12-31", "location": "Jashore", "vacancies": "199 total posts in circular", "sourceName": "ezjobsbangla.com", "sourceUrl": "http://ezjobsbangla.com/job-circular/cs-jashore-job-circular", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 16, "category": "government", "organization": "Directorate of Madrasah Education (DME)", "position": "Administrative Officer, Upper Division Assistant, Computer Operator cum Lab Assistant", "eligibility": "Administrative Officer and Upper Division Assistant: Master's degree or equivalent with at least 2nd class/CGPA, or 4-year Honours degree or equivalent; Computer Operator cum Lab Assistant: Bachelor's degree or equivalent with at least 2nd class/CGPA", "salary": null, "deadline": "2026-12-31", "location": null, "vacancies": "6 (total for circular)", "sourceName": "students.bd", "sourceUrl": "https://students.bd/en/job/directorate-of-madrasah-education-dme-job-circular-2026", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 17, "category": "private", "organization": "Paperfly Private Ltd.", "position": "Executive - Sales", "eligibility": "Fresh graduates with a Bachelor's degree in Business Administration, Marketing, Economics, or a related discipline from a reputed top tier university; prior internship, club leadership, or 0-1 year of experience is a plus, though not mandatory (also lists Experience: 1 to 3 years)", "salary": null, "deadline": "2026-12-31", "location": "Dhaka", "vacancies": null, "sourceName": "www.linkedin.com", "sourceUrl": "https://www.linkedin.com/jobs/view/excutive-sales-at-nextjobz-4488532467", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 28, "category": "government", "organization": "Bangladesh Bureau of Statistics (BBS)", "position": "Statistical Assistant, Junior Statistical Assistant, Editing and Coding Assistant, Computer Operator", "eligibility": "Bachelor's (grade 13/14 posts); Aged 18-32 on 1 December 2026", "salary": "Tk 20,000-24,000 starting basic, grade 13-20 (9th pay scale)", "deadline": "2026-12-31", "location": "Applicants apply from their own district", "vacancies": "196 vacancies in 17 posts (total circular)", "sourceName": "bdgovernmentjobs.com", "sourceUrl": "https://bdgovernmentjobs.com/en/c/c0453-bangladesh-bureau-of-statistics-job-circular-2026/", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 29, "category": "private", "organization": "Midasia Group", "position": "Officer - Payroll", "eligibility": "Bachelor of Business Administration (BBA) in Human Resource Management", "salary": null, "deadline": "2026-12-31", "location": "Mirpur 14", "vacancies": null, "sourceName": "bdjobs.com", "sourceUrl": "https://bdjobs.com/h/jobs/", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 37, "category": "bank", "organization": "Southeast Bank PLC", "position": "Trainee Assistant Officer (Cash)", "eligibility": null, "salary": "Tk 26,000 per month in the first year and Tk 30,000 in the second year during two-year probation", "deadline": "2026-12-31", "location": null, "vacancies": null, "sourceName": "www.voiceofstartup.bd", "sourceUrl": "https://www.voiceofstartup.bd/en/read/southeast-bank-is-giving-career-opportunities-to-newcomers", "fresherFriendly": true, "honoursEligible": false, "note": null}, {"id": 38, "category": "ngo", "organization": "ActionAid Bangladesh", "position": "Associate Programme Officer - Learning Sharing, Documentation & Communication", "eligibility": "Bachelor's degree in Mass Communication, Journalism, Development Studies, Sociology, Social Sciences, English or any other relevant discipline (Master's degree will be an added advantage); minimum 2-3 years of relevant professional experience", "salary": null, "deadline": "2026-12-31", "location": "Dhaka", "vacancies": null, "sourceName": "devlensbd.org", "sourceUrl": "https://devlensbd.org/jobs/associate-programme-officer-learning-sharing-documentation-and-communi-caan0/", "fresherFriendly": false, "honoursEligible": true, "note": null}, {"id": 39, "category": "bank", "organization": "Bangladesh Bank", "position": "Assistant Director (General)", "eligibility": "HSC/equivalent, then a 4-year Honours degree, OR a Master's degree in any subject with Honours (combined Honours + Master's duration at least 4 years); at least 2 First Divisions/Classes across SSC and higher-level exams; no 3rd Division/Class at any stage; results published by 27/12/2026", "salary": "Tk 44,000-105,900 plus allowances", "deadline": "2027-01-11", "location": null, "vacancies": "150", "sourceName": "jobkhobor.com", "sourceUrl": "https://jobkhobor.com/jobs/bangladesh-bank-assistant-director-general-job-circular-2026-l75l5q", "fresherFriendly": false, "honoursEligible": true, "note": "আবেদনের শেষ তারিখ বাড়ানো হয়েছে: ১১ জানুয়ারি ২০২৭। ফি/পেমেন্ট যাচাই: ১৪ জানুয়ারি ২০২৭।"}, {"id": 30, "category": "bank", "organization": "Bangladesh Bank", "position": "Assistant Director (Research)", "eligibility": "4-year Bachelor's (Honors) degree in Economics from a recognized university after passing HSC/equivalent; minimum 2 First Divisions/Classes in SSC and above examinations; no 3rd Division/Class at any level; research experience will be considered as an additional qualification", "salary": null, "deadline": "2027-01-17", "location": null, "vacancies": "18", "sourceName": "students.bd", "sourceUrl": "https://students.bd/en/job/bangladesh-bank-job-circular-2026-assistant-director-2?circular=ad-general-90-2026", "fresherFriendly": true, "honoursEligible": true, "note": null}, {"id": 40, "category": "government", "organization": "Bangladesh Inland Water Transport Authority (BIWTA)", "position": "Assistant Director (HR) / সহকারী পরিচালক (মানব সম্পদ), সহকারী বন্দর ও পরিবহন কর্মকর্তা, সহকারী পরিচালক (নৌনিরাপত্তা ও ট্রাফিক)/তৎসম", "eligibility": "2nd class Honours with 2nd class Master's, or 1st class Master's (any subject); age 21-32 years as on 1 December 2026; experience not required, fresh graduates may apply", "salary": null, "deadline": "2027-01-20", "location": null, "vacancies": "6", "sourceName": "thedailyjobs.com", "sourceUrl": "https://thedailyjobs.com/job/assistant-director-hr-bangladesh-inland-water-transport-authority-biwta/", "fresherFriendly": true, "honoursEligible": false, "note": null}], "headlines": [{"paper": "প্রথম আলো", "title": "২০২৭ সালে কত বিদেশি শিক্ষার্থী নেবে, জানাল অস্ট্রেলিয়া", "topic": "শিক্ষা", "url": "https://www.prothomalo.com/education/higher-education/av64emz6ys"}, {"paper": "যুগান্তর", "title": "প্রধানমন্ত্রীর ভারত সফর অনেকটাই চূড়ান্ত", "topic": "বাংলাদেশ বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBCSE1VTHBYTGZmb3JqU2lRZXBFTVRTb3UyWVVvVHJYSGVmUEZUNkdNT2MwWXhxb1RhZmszb29lWTlqb3RfMi1EaTdRSkN4TldoTXZCVElDWk4?oc=5"}, {"paper": "দৈনিক ইত্তেফাক", "title": "সরকারি কর্মচারীদের সন্তানদের শিক্ষাবৃত্তির আবেদন শুরু", "topic": "শিক্ষা", "url": "https://news.google.com/rss/articles/CBMi3wRBVV95cUxPYkpsNUFjZ3Q4bTFEcXRWTUVhb1VLSDd3WFlpS0hzODBKRXB4X04zVjJGVWJCR3Y1SFNfdmY5b0ZjNV9vNGxLbTdqZ0wybElzNDNGWnZFN3AwbTZmTVk3bEd1bkJ6ZXZrWnlwZzNrOG5wcE5pM3ZwQTI5aGpGMTBTakVVbTlPZ1ZoTzlOeWhPbktNNlFSWFRTd25nRFhZM0JYSjhHMGF4U3h3QUJ1X3NyNUg3YVFmVG9Rcy0xdXFtQkFRN3pLdlBobVJ5VElYazlmMWlVVnBYQjJjeVp5R000Z0ViTkFWUy1URzJ6OERjWmFONC1zdDRGaWRMM1hEZUhxUFpGTGdudjhzOWZwT1F4LThGVVVlWkRCdHk5S3BDS3plSVlSUzVCT2dmWTBLV0ZrSkE1Tkhqc0Jjd0F6dDh2Q2YtdURYSDF0VENhNGdaemt4b2o3TnV5azhuS01RdHc0RG9xb2lhX1pYSnJGbU0xaWhOUV8tek9hTmJsYkhSQ0o1YllUX3JrNGljc3JWcDI5SEEzTm04em9SbS1fS3dVRUJlU1F3QnpBMEMyRUJYZk5sSF9SWTlHSGR0emtoMURFcFFySlRVOHFzMWtGVElhd1ZQSVRKNTZJTUFnd1o4RDVOT244ZmlyXzdJem12bkh0VGc5eDNDTF9lN2tEV2RZalRybGFSM3BPRFRPMkxDSmRoQzE3a1c0NHF4ZVBaSW5vQ0I1QWoyX1hlUXRtNkNqTXJmaW54bm1YVFk1YS11cVVxTUdpdWtSNEhucWYwRURlLVJrYXBKLWxsM2w3NDJF0gHkBEFVX3lxTE5tdkVqREhXMlE5a3g1ZEh3NVBzaHctVjB2enR6YjBpS3JnN0kwWXVyUW5NbjROWFJoeTJjc3hZMTM2VkVTX0dXWnhMbE9RZUhQbGpPbEw1WVJBbll0NEFlcXRpU3Nhcmx4cVVkVU1nekdLNkRVNDJfSmhybktqVU9lNmtEQUxuOHNLSnlCbGdFS2RDMF9FUVZ4VjlOZmFYblNoZTgzT202ZHVFR0JndTctbmgxZWlnbEl4cWlxUWJBWW9FV1VqMjU3ZDZ6NUphYmw5NGc5UzZvWVF3M3hDS3pmREJrMHNwWVF0U3FDTzBHMkIxbnlRbEpkWnBmbHVIVnFKbGNvWEJ0SllRNjFQZkZ0eE0zeFRpalFVc3phR0N3VS1LelJ1QjNNR1UzN0RHRU5FSjI0Ti1GX1ZSU1J1dGxES3JaQWFVYUtiMzVDREV4VWs3VTM2ZXJOUW03TUJLUF9SMzlOdHdSaVk3VEFsdVJ6OE5pZmtfUnFDRXNxRGRXUTVLRlEwTDNZMnl1QnJPaWtqNGNZNzBWNmYxaS1haERibndmdENWb0VwQWl3U3JkaTNBXzNTU3F0V0lsaTg4UnpkblVtbm5faXlzNENnYURQRGM1R2kzUGtUeUMydDY2QkJabWtoX3ZBcFdBZjFmUEozTTdUWFVtay03Z2RZOG50cFpNekMwcVdIdmd6cWJudTZ6YkJhcDQzQXcybVZRSUFmR3ZUcU9LSXpZcE9Md2hmckpwMXNxN0EzSjZBaDdpLXktS1RKc3dzMnBJNTh6MVhsNGpKLWU3Q1h3VWF0VXhmNmt4SQ?oc=5"}, {"paper": "সমকাল", "title": "পাটগ্রাম সীমান্তে ড্রোন ফেলে পালালেন ভারতীয় নাগরিক, উদ্ধার বিজিবির", "topic": "আন্তর্জাতিক বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMilAZBVV95cUxPa2NPQ1F2MHNfY2dzS0wtZ05VcHVwSElYWlNJajhMdEFObWV3V1pCRGVtVmJDdmxXZXpuZ1RaLTdzYWZoczU2YmRISlM0dG1TQTZHa0EteWVGOS1NNmFkUjh5TDF4eTdFUGZiZllWaERIQ0EtLW9JODBzRjdLOVJCMTg3bGZrUTFPSkZ5YTU4TVdMaXNRend6WnJwdTUzRUJ0S2Eta0dDVGRIeG03V3BzeVgwQWN0bTZLRmUzM1ZrWi1zbV8wOHE4cDU4ZGdrU1BQZ21waHJOaFBDQk9jQmxHd0dUQTZUU0U4NjlrQm1PcUpZemdFakdtRnpOY3JHRnJjTUYzaWM4WS14YV9KTzMtenJBVFpJeWt5WHRJNFBiYVVQOEJLSFdBRWg4NDJia21OSjhKNGVkVWQ5U0Vha3ZXWkk3bk5LTUFEMGNVUUlkWXI0Q1d1MkFwNnUtTDVuTWhGMUVRLTBvZTRxTHN0U21QUUNib2I5NWk3MndpWVlOVjJCQkxuTGJSVFgwS0NXY2ZFOFg0XzJfaXRqVmhIbUFiWVZyUEJINGszMkI1ckNIVXdEOHNlV3lkM2VOSVBTTG9BVUJhUlZRWlZERlVIdnBlbEdUOFdTelU1cEw3ZVBWQ2RIaWVydzJvQ2pBRXktSFRCLXpwTURuTkQ1T1RHbWlQYk9QTXJ1V19sczV3TDBnRWJoTENhQ2doeEFka2ZOMjROZWdWbjVMQURSUXM0MWJ4QkpMM0huRlJaS09hZms5MzhUaHI3WXJuZllZRm9ic2pHZ2VGc3dYTndNbllDUC12OER1VEpBWWRUdWtMbFNpaW54UXhEeUQwMUU5YU01V2dCVTVaNE9lZ3NPQUFqY1RHeGE3NVJLSFQ2YlJnY3U0YjFRcG1yNXJTa0ttRzA0all6cGxaTHNMdkpzTm1HNFlNbU5nN3piY0x0M2ozcW5EeFotaV9DZ0x3ME1OaF9iSkVOSG1icXVkNFh0b2VRdTdxWVBvNU81b056VUZBbmt6SW1NT056Y0NfSGo2eFB6VEhlY241Zw?oc=5"}, {"paper": "The Daily Star", "title": "Faisal Taher re-elected Uttara Club president", "topic": "বাংলাদেশ বিষয়াবলি", "url": "https://www.thedailystar.net/news/bangladesh/news/faisal-taher-re-elected-uttara-club-president-4370646"}, {"paper": "প্রথম আলো", "title": "ভিনগ্রহ থেকে প্রথম বেতারসংকেত শনাক্ত করলেন বিজ্ঞানীরা", "topic": "বিজ্ঞান ও প্রযুক্তি", "url": "https://www.prothomalo.com/technology/science/g0q4n8dlxr"}, {"paper": "যুগান্তর", "title": "বন ও পরিবেশ খাতে যোগ্যদের নিয়োগ নিশ্চিতে কাজ করব: পরিবেশমন্ত্রী", "topic": "বাংলাদেশ বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB1NHl4ODNFeFljZjRIcUhFMXlQNWQzc3dJaGQ0TTA2Q3V4dEtGelk1R2NTYjQ5TnFlYU5oQ1NrQjIzcGE5MzdYNjFLZHgxY3RRVi1r?oc=5"}, {"paper": "দৈনিক ইত্তেফাক", "title": "কিংবদন্তি কণ্ঠশিল্পী রুনা লায়লা ও সাবিনা ইয়াসমিনের সঙ্গে প্রধানমন্ত্রীর কুশল বিনিময়", "topic": "বাংলাদেশ বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMi4gRBVV95cUxPZFAzYXplWk5wRUJOTmFTY2RoaG04c1hJLXg3MU9lRHpJbVNuZ0FxR3ZMdFEyb0FOWWw3b0ZNQ1pWZVNJaDdQVnRjWXNuekt4bk5rVWhzQnozMkoxQ29JNXN4UWwtN2VfUlBtUzhOZ2k3YUgwZ3B0cERjZmpLNVZzc1R4TnVlZWNKYmVlV2JYZXFEVjJGUXplQTZIMER4MXJYWnFRLW9hV2NvYl9NbkctU2lzMTYxS09vaEdEbm94eEV0MVpuTDBHeURHZDJJdUFsdUtmcW1pSlBpTjlxSmR4dGtYVFZGNVlGUEMtd1doVmVWalRzN19HRlFMcEhXdlYxUUxlS2Zrdm4ybDNWU1RjcUNRRFRBUkZ3WFFHYi1CNGl2azd3a3RVbDk3SUl0bWdtTmtEOGZwbDNNMUF1Rk4zcmlGOUN0RnVoNzVUbnlUR3FfNHQ1LUJfaEF3Vk52VUsta181bTgwOThTcjMwTjJsUDUycXpkSVREOFhTVVV5c1A2Z2tnWFNpWV9Dblk3anlSTjRzN1FWU2ZSQWwtUkRDR0VxS0ExNi1SeEZRM2RSakZ2TGw1TmU3b2xWSlFoN1FBSFZzc0hkX2NXYnktNm9WZnJ5UzNtUERINXBBRS13LXNmSWFYSGRvd2pVSURNa2FOeVhWeUlYYXhUaTAwRTdUQ25tOVRQa1hoVUVFUlhEcVo4MExGMVphaEpMZWRXOHltNFlDVGJNckVlenBOd3ZUZzJTajFMT0lsbFp2ckZ3RVBLandlWmJCaVdMTWJqTk04cWhyUlR0NF83YVlpRU9zWkZn0gHnBEFVX3lxTFB6SHFURjZBbjFpcGNkd1ZpYUduM3JkbFFCVktRTHVINExNWTJpdmNtaXBIdkxidEtvYkFlUWUyV2ZLaGlZby15LXZid3BoY3NNZVo4c2ZNcnF1VnNjNHlmRmFLTzFsOHlFVDF4WWNBT3pGYk50cVo3MzBpOExBanV3Vmlrdnp0SHBmbTZKQ0hCNEQxRXN2Y3RTVzc0SjBuTnJRYTNaQ0J5OG1BSk9ILUtRMGlhMjVQRWJfbXpuLWo2WXY4dnBqeW5hdVZmMmxZMTZjTV9KRlEwejYtbVhmUE9FMFhwVE03OVo0NEJYblhOWVVRT3p2bjB0ZUlXOXZISVhfZDZmZktPc1pfb0tTcVE4TTNWY25peUt4MWwySmRDSE93RnBGbUttV0ZrT3JoZkRHUTVxSklUSkJtYlA1OUhySFd4SE1pWS1FZjFKdVBtZ0VyeGR5cUlJRkZJUE9tUWtDVTIwVTgxWExyQTJ1NkpDNEQzSEVCdkRzZVI4WHltWGo0eC1acmd4SldMVDlMbTJtQk1lMmRkakpZaUxJUzlaQ01oaFJyd2VyY1NwbF93VDVJWkt3WVB1eXk4RmM5NXQ1NElBejFva3lZajd0WnpCQ2pQX1ljNFgteE1uc19BS0U2dG1BVUh3OUpEYl9UOUdZRy1Pbk9xelJOQ2xwQmNGX2h5MGEtWGlCTmdHcV9lX2VfU0hDajVkYU5ad1N5WVFOdENIZUktTEZybFBTQkJrRnhjcExvbDB4X2JIcHJuSWo5VmxfM2Eza2V4MnZkUXJuaEwycXQ1M1JoalpIQ29ZQ1dFYWN1TQ?oc=5"}, {"paper": "সমকাল", "title": "বাংলাদেশ ব্যাংকের পাশে ককটেল বিস্ফোরণ, আটক ৩", "topic": "অর্থনীতি ও ব্যাংকিং", "url": "https://news.google.com/rss/articles/CBMingRBVV95cUxOZXp5T0g2dmlpTlFPYzhLVmZlQUdibU5SYWdwbGxINElmVlQzNlZHbzVVMUlvZl9tRVdXeFpLUXphTHFPRllHQ1BKZXdrV3BRWnFBWWppZ2I4YnVMZEx3RmxYYXNBbnh4Mkt3TTMzR3RGVDM0ZHV0NFNfVlp4VGtvMl9zU2dsYzRsYlYtX0UtVzBsdk8yTDhuVTk5RTN2UjNsYVlMWjE1SzdkdnFCb1R3MGh2aGNjNVFtWWk3UllnM1dFYWc5RjlrRnJJWHZ2YUlDb3BWTVZ0YnpNLUVFcjBMbHN5NHJTRDVnTVpKeWkyQWw1VVB1MldSVGxGN0Jibnc3cndkUUhTNTFwYndSTGtwbXdRRm9BUmFQVE53eWl3WUJ6UWtFVW9XcGgwUjhDMVppUzJXZ0tlVDY5MTA0OTAzY1c0VWFSQ3M5Z2FXcVg4dGZ0OWZyR3FNZW4xS1dCMUM0djV4MXpUeGFHZHczNzJzeHdQXzNkWERQVXVpYTFWbUx5RURTQkZQbnRPekFpeE1KS21iU09JQVNmUjU4a0pnU2FvVjBBanlReElnX25KMWZfX25FSjc1RE53YUJVUTloSHljeF96TVVvQUZ1RTlmcVhUVGxHekN3UnZZUW5lNnZFdFdsV3FxRVFZOUY3UGdwUVhSU2R1MGlZRXFiUllaRnhWemp2ZkdxMHZzSGJmdFNwZ0pJSldmREpuNjQ0QQ?oc=5"}, {"paper": "The Daily Star", "title": "Wave of US military aircraft positioning near Cuba: AFP analysis", "topic": null, "url": "https://www.thedailystar.net/news/world/news/wave-us-military-aircraft-positioning-near-cuba-afp-analysis-4370661"}, {"paper": "প্রথম আলো", "title": "‘দোষের বেলায় কও, চাঁদেরও কলঙ্ক আছে। নিজের কলঙ্ক ঢাকতে ফিল্টার মারো’ — কোল্ড সুপারমুন", "topic": "বিজ্ঞান ও প্রযুক্তি", "url": "https://www.prothomalo.com/fun/rgmi2jzmyl"}, {"paper": "যুগান্তর", "title": "সংসদে আ স ম রবের দ্বিতীয় জানাজা, অংশ নিলেন রাষ্ট্রপতি ও প্রধানমন্ত্রী", "topic": "বাংলাদেশ বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1OSkFnN0pwVllKSFAxNFd3Y3N0amJid3gtN0RmQnBOOU4tUzdha0ZVWGxCdjVFV2hZS25JaGJuamFUY24teFpJV2JRWFFhT0kzRzdV?oc=5"}, {"paper": "দৈনিক ইত্তেফাক", "title": "বিটিভিকে হতে হবে জনগণের মুখপাত্র: প্রধানমন্ত্রী", "topic": "বাংলাদেশ বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMivARBVV95cUxPdDNHQ1NFcUczejhqbzZEQlZyNEY4OUQzVTU1bF9KZWpCYzZGeFg3bDdRRVlUcTZEd1BBeGl3SnJHV1F0UXdmck9KOG1NR1NZbnMxbGM0YTFERi1Ic1djTTRuRVJBNFdrWnRObkl1aXlmU2hYMVR0TlIxcGRiWkZXOEZ6dkFxRHBSUUtyek5YSjRjeGZOODZRV0R0b2pkMm5PTU1uR3czbzBYcm84RUJ4RGpPM0lsN21UVEotNE9OVlFfVHJTR2E4Y0ltX2l3WFA1MmRBOTJfay1hNHoyd2dDYm8yLWgxcklxZDNsQTlWUzZsbjRpZ0JXNUtpdUIybFpJS2p5cXAxVU1ZMFFmRnNTeEktRlZScFViX0g4d1VuaDAtM0VyMW5TQl9ETkRRT2hqMGZsYl9PYTB3U3NYTlZ5elQ3RVVjYktzUV9GV1kwZm5OWkdRY05EVGFwaDhraTNyYkhLUXctbDFmNTlFVHJnejVXM21hRFhJNFRHaXU1YThSRnhQRW1WczM1QXluNFVPdV80QVZCNzNnRmhsai1qeHNhakVFaFdJOEVaaU5HX0pBR0NrRWRhTmk3cDFFSEtZU0tZMFNtRUNXTTZsOVlhWEJGNFVWZ3N5ODZldVdWNmpxR0tNQXB2X1Z6c2tsR2gxakpTZmVBNm95ZHVPM0k4QlZDMXd6bEtNeGx2NnFPdnoydHZ1ekdWNXV1bVlGN1p4OFRiWXFScW1FQ1NrUS1CRW5Oc1llOGg5TVYtUdIBwgRBVV95cUxNS0tRZG80NTA0ejBjVG1JVlhQQmlDNlZvdjZhMl9GblJzYWdpeEdKNHVPdkYwd1ExQWpWYjcwOHZDZzRIM2tNUUZBNng3YWtjbU53ZDc0dzdyQzJlaW1GdERrOUFHQmNDU2VjeExmRk1pb1d4SkNYM2x4SUlfOTlWMV9RZFFwOTRBVnRNZDIzanJ5OE90ZDRsMjN2dmI0YnBZYWpQRDY2bmdLN1NBMXJIUXQ0dlNsWDZ0WGUydGpEc3FzTHh5d3RYQW5pRUJBMnR5bUtyU3JYMHhhRDA2ZXpTaXlhZXU5S19Ub3dSbm1zOVlqRkhpejhZRjdKSUlhNVNrM0NCM1VhU1dyLWhZNktTSlZOU0NUZTBoUTZOZERURVlycmlIMmtudC1uTWhqbnotdmt5V213V0cxRHUtY0xFaUs5NVh5RllBQ2RpUGpUbDBGWVBHdkE0NEZDOHMyWVVTRno1Y0RZal9kclkxT2lJTDFOdmFUQjZfMDBqb2pSQ2duVmp5SThqbmxGS3FCb3hxcVp3VDRQbnJmZ0pHNUJYWl9vbjYxR01iVFRKT0dFYlRvQ2Vld1NnbEI4S1FIOHlGTU1LUDlLS1VoeWxsNnYtY05weGY5ODBFTFdkUWpiUmdWX2Y1YWd6cmpDeE1xMW1yMHd1Z05PazJGajRIbjZ6NUFjNTQzWXhQZHFQUzd3MGpsbXpFM3Y0UEFWMGQxQ2V2TXVPcHdfcmtGY3RBb0tjcUJMMXZFVkYyN0Rwelh3T3dhQQ?oc=5"}, {"paper": "সমকাল", "title": "যারা এক কাপড়ে পালিয়ে যায় তারা আয়োজন করে ফেরে না: বিদ্যুৎ প্রতিমন্ত্রী", "topic": "বাংলাদেশ বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMimgZBVV95cUxOYmhianZuWk4yZDBLN2FFTGVMOENZVjJoTGV3dk9qQUQ0QlRDN3JxYlQ0ekd2T0Vpa0kyN3BISEpPM0cyZ0RvWk9fYzh6aEExMU1Fakd6RDJPMDdmZkIxdWRNY21iSEpjdUxielMzRlROOFFsRjM5RjE3MGp0NnZRRzBXX2RpR1Z1U09RZ2lHa1lOQVdMZ0hEbWxvQ3NzMmNrSkdZa1ZGSjRwdnBDaEhJdFpodlBRSEZiaVFtelBjTkFyWnlZaVhaQ0tKaTZBTkU1UlFXb19UNWlLUFNnQ2FXcThnUm83VzdWSFk2UTNXa2JBRWdnS2Y2bGVMNEpiUy1yd1o4OW9NVmNrdWlpa293Vmh1NERXcl9MYjk5TF9CS0ZiWmI5YnlBMC1jVldYTlpXM2p2cjlaVW0xYWFBS3lqekFjbUxIM1FtZWZIZjZhd1JMWlg4d1drVzBGUlkxdEhSWjlhMzdOLTRxcHYzanFzeEYteVAtZjNtYUZ2U2hCMXlOdHd6cHEySVNqbERaTWY0NUxtSG1vdFhBcW9maFozQ3pxczhwSlN1RDFMcnppMVBlX3M5RjZ1V2x1RnplU1JPblc5VDFZYnVuZW82MWh3dGJ5MF80c1VERWJzWTNtMFU0ODNrNDZoSzFBcmNpSlI0LVB4b2RDaVB3Wm9fVTJWNWRROFhLcDNIc2lWVWNFamJZSERxbnZMcENxa3lQZ1ZiVWtJT1RMR3VPWnJQZGhMRE9tZkdmUEZ3VUtRY09peFhDMGViRy01U0I3WFNEeXlKcFFVYnBnYnlBV2dZVk0yLUctNWxqb09VS2c4YTZWVG8wR19BV2F1cWotb1liRW0temFNWXZ1TVlaNFZXaWxUeXJlcDcwT1I5elJMN3E4NnA5ajZrTGZGUFVWeFJEdGpRdndtbjFSZUxZZ2MxT2tSLVdpcUJqbjdqQW92bU9zVVM4anhYOEVzczk0endyQ01ndFc5UzhEZE10T1A5MEJKYWNsck9TSmtnOFZBdW95b0t5Um05a1lEdnd2anA4eTNYbHlXR2ltWTc4Zw?oc=5"}, {"paper": "The Daily Star", "title": "Be honest and skilled citizens", "topic": null, "url": "https://www.thedailystar.net/news/bangladesh/news/be-honest-and-skilled-citizens-4370651"}, {"paper": "প্রথম আলো", "title": "ভূমি মন্ত্রণালয়ে ৩০২ পদে চাকরি, জেনে নিন আবেদনের পূর্ণাঙ্গ নিয়ম", "topic": null, "url": "https://www.prothomalo.com/chakri/chakri-suggestion/eke8u2w4j9"}, {"paper": "যুগান্তর", "title": "যশোর সীমান্তে কঠোর নিরাপত্তা, বিজিবির সঙ্গে পাহারায় বিএনপি-জামায়াত", "topic": "বাংলাদেশ বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1pc0FiZTMyeU1ES01TS3VDUkJuRjMxVU9PMlAwUy1aSW1XdlpqR1ZWX3l0N3FnNVlUZDlXV1VJVlBIQnZZNDFrV0RUWHB6TE1makIzd0hmaTA?oc=5"}, {"paper": "দৈনিক ইত্তেফাক", "title": "আল-জাজিরার কার্যালয় বন্ধ করল পাকিস্তান সরকার", "topic": "বাংলাদেশ বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMimgRBVV95cUxQWXRYdjltRE5LMGNmejNfc0pEbWhHY1N0Y2k2T0xNeXpCX0pzNjNFel9RaGNJWEcwMDBabnJRcTZ2N09LSzBfbm9FX2ttRC1CZENxVS1rU0U1dWhjd0l0aUxJNEhDZ1N2dDlpMGlRQlhqS0hRR1VNb2N5WktZc2VWSG1HaXBZVFZNOGRaVllMQ0pibVFfazYyVl82SjlZX0ZKLU5xV2dFckJMa3dHOW1XNFhFLTRwZXphdnNuSVpfUUVmekRueEFSbG1mdjZOMFR6VUd4QTQ4bVU5RzhDNEd1SHlFQUs0T2JzVmpyNjQ4V20wTFg5d2tUdUZLaEtka05MUm85TzJHWkdNSTlBSUM3dWNKRjZCMFBWMWgwMUZLbFhWYlVKdGpPTW1wWGFkck5aWEhUSk5ZWjlMMEdqQ0JBSW9NQlRCTmdneFBSRXYwWkZKMWtuQWFkcF9MZnhYQWFNLVJ4T3RUeTRWYnVncXNXdXVPY2QzaXhkeFhXbXVERFhzcWl6OWhMTFhwV0l3VlBqZl9Bd0FPcE5kaWJjXzFQaEtFWTZPR0lYS293bWhvOE5GWGlWT0ZQXzV1QjQwNnA5eVZMMDBZMC01b1E3VTVmdDNvb1A0RDREaVZwS29laXp6dUtfSkJzMndkTUEwWXNkb3kzejBZbXRjYURCdE4wZVJkNkdxZHZ3U3RIY29BMWpsN3BEdGM3MmFR0gGfBEFVX3lxTE9JeGN2d0VSbEpqaWpPbFB5eXpuVWdMbi1rTXBrWEs3OElfV3ItYTgwYXZ6UGljVm9ocXg0M05rOTB1OGdTZi1jcC1mS0MwbDhBdDUyeVBpQV9PQjdVQmI5TVlLNzdTdUc2ZjlrQjBLcXhNbHNIaGpScGxXczlNZnFoblp4ZDExY0FZb0IyV3ZXbjRvTk1lUGNxZ1dNbHVmWXBBTjJza0xBSnB2eUd6TjlCY2RrRUNHMWtqYmFVdk94WU56RXQ4eEtPX1NlUFg2SDd4RWgycjZuRUhSZlpOSjh2eS05TDFTdFFhbE94a3BVektyakVmZ2E3M2taWkpLUzRaQlVjbnBfNmc2Rm1tbjZ1ZkdkaG5hUUtkdEJoRFFlaG5uUFRCYUhaMUlxMjNLRlVNVDRGYWpsdTljOTB4RXRjLVNPM3hCa0x3ei0zRzEwVXpYeGpyRXE1N2tWbHJURnRkX3J3WjRwM25za21PSElUdEtwbDRVOGRoWXVOMkNPcnpmemVqZGVlR3BfOU1yczJMTnZqdnRLaktBZjA5bDNudlBXUzhtbHhjcnN5ekJzb0FicXZoZG1QLVM5N2M1NWEwTV9rSUl1d2VwZVdBUlJBNlVXV1ZId24tMElDWERQcGlzZDJSbjJWVjFWbGsybjRYcTNTemR0aW01dVE5MFlKNTE3dlNDYWRaRHBMOERhUGt5UWplbDFUcE1KdFI0UQ?oc=5"}, {"paper": "সমকাল", "title": "মন্ত্রীর বাসায় বিস্ফোরণ, সাবেক মেয়র-এমপিসহ ৫ জনের বিরুদ্ধে মামলা", "topic": "বাংলাদেশ বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMi8gVBVV95cUxNZ0VvWC1GWnNOaURiSEE2TVF6dWhmbkx2LUFCTk5mR01fT2JQMklzUVdnWmwwWEQ5c0txWnJWNXNfUGFoeGZ0STZJdF9PNGgyOURnZTlSaVNCckVWeEd2NVQ3ZVI2WVdBbGdxLXhwRGRLRkVYYzlLSHdKeGg0MUhOVkdkRHFmNVV0YWRqbUM0Rk40RkFEZ2xBMTdSTVQzejZ6bjh5RFFkendXQnVJNGhJcE02R2N2N1dqdWJiQ1Q4RDRpRHVfenREMDlCLWE5WGN3TU1Xc1FENl9xVTFaNl9BdU1BSWEyUVJLUHpQMEJkNFlpdlBvX3ZsOFJIb25GNTRKaDBCaEVJZVYyU2NyZWNuNHhuZEJOVkZCdElFRnQ2cnE0b3diekprT041NFc1R0ZRNk0tQ2EtdldoNl81WkVhdG9kcWQzS0RhcHZ1VTJYSUtGVU9vbjgzSmRkN3NDUUhRd1h5VjExQnlwUHluQk1Jemtwc21pbE55QnN6dHVEbjVmUnc1cHFCRU16dDRDYjFOc1ljanF0R2E2ak9ROXVNeXZmUWVIdk5wRllJQmFLRHRWXzhFZ1RJR1VfdTN1TlRISFJXQkl0TzlVWHNxOGk4TzY2cHRYNVBEVTJyS29iNFE1S0pOUUhaZEIwNkRqSzE2Y1BNMnBzaXdOclRGWF9zNm5qd3NhamkxVTZZdmMxSngtZDJXcjZMRHZLbGFCN1FYMXZJbEtjcmpOLWRPYlNHVnNDRTlyWWJTVHNGVFZUSFpOeU14bkJmdXZMX21KSlZsRjFsZEhBanEwX18wWHVsM0JGRnROeGpWVXdub3Z5M0M1RUQ5WkJLcmN4cUN6clhhd2VLRjZtcW9tRk5XY1REcldIa0hNNGR5Tm5maWJDOHNYMnpkZmxVdUZYV2FvcFRWRXFjV0NpR3RUX3JybWhmVDQ5UDNHWVYwelhXeUs0Z0EyNXZMM1hwb0FSVFg1VmNVQkxJRjdqQzR5ZzVldnhRTXZ3?oc=5"}, {"paper": "The Daily Star", "title": "Govt to expand village-based family welfare centres", "topic": null, "url": "https://www.thedailystar.net/news/bangladesh/news/govt-expand-village-based-family-welfare-centres-4370641"}, {"paper": "প্রথম আলো", "title": "শীতের সন্ধ্যায় গরম নিহারির টানে মানুষ ছোটেন ইয়ারুলের হোটেলে", "topic": null, "url": "https://www.prothomalo.com/bangladesh/district/inatvahjxs"}, {"paper": "যুগান্তর", "title": "মার্কিন সেনাদের জন্য পাঁচ বছরের খরচ রেকর্ড ১০.২৫ বিলিয়ন ডলারে তুলছে জাপান", "topic": "অর্থনীতি ও ব্যাংকিং", "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pNUd4VXBDSlpYZkhxdFlCTzhzNkRMSDl3dGJDTjdRWldSTEZEQ2NxbzdXUll3SlREdllRbkJaanNpd0ZiSTZ4V0pQa3J3RnRjRFAtWnlkdTd3dw?oc=5"}, {"paper": "দৈনিক ইত্তেফাক", "title": "দাউদ ইব্রাহিমের মুম্বাইয়ের বাসভবন ভেঙে ফেলার নির্দেশ হাইকোর্টের", "topic": "বাংলাদেশ বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMipARBVV95cUxPc0FocU5DcWFlUjktSzh6cms3QTNLZ2U5R1czWUQ0VUh3eFV3MXlFcDdSdjktZmxybGJoaHJXeDhpOVEtRDk4Y2hMWEJwUW9ncTYtQlkyV1M4OGp3My14RTY3M21GV0hsSk5kT0o1YXRfNVdYc0ZoTVA3SzI2VUpValFFa3d4Yk1Td0ViYlVrTlZrbGxjMTBRUzVPTUg5MkVCM0x1UG5xLWZScFNuay1SVmhQeEFoUmN3TktFd0V0TkFuQUxqRFQ2Ny1nVEVpaWFpMmVxWnhXOXZGSTgwR1k1OWl1WVEzaklyUjhxZGZFejN3WWxOYmF2eFZPM1I1bF94and5Rmszdk5jOV9jOU52SVBRU1dMMlllOENJYU5IbU4yOUloOTJ2UEVfZk1oNHM4TnFUQ2I5NHNOTlpQZlJhQjJqQlN4RVNYSHNfN2Z4UWNTczdhajBpaUhwdXB5Mk9saFNBZEJWMklLWk9QOGxucWYwVFJmS1NCZ1pPa3dFbnBuX1RKWFZuZk9fdy1CcUhXald0VENrVzl6eklUR2FwNWRSRkgwMFF5S2c3RmVLYmNsY3k1eUg1RWFaUFRnU2tRX0Y2M3JvdERvRjZua1hFT3FNS2VFaW11WE85WWx5WXZ3b3d2WEpiWFlRd0hGYXUwU2lXdmJuSlBteThMQ2ZlMHZyb0JnZXladGJNU1dqSzRFRzJwT3NjTnNnVHRoMWdTdV9kZNIBqgRBVV95cUxOTTVOS3pGNGx4Mjk4Y3d2NXNsUFJ3WHhHejRtZmJPN0xLSmtreXp2bVhzSlZxeFlvSGwtejVMbksxUTNwVmtFSDBkM2M1Y0FGeEpRZ29yYjV1YTBKWGNCVkV0bWdNaEkta1lPQVhWWENRNU5faGJQejNDdDZfMWtmUkpoTzE3V2lxanpZa0N3UHl2MS1KQmllNkhlTUF4ZFNzVkxybjdGRXNyRWtxM0dDVE5YZzhZcWtPSkZtdVVhWUpxaUFrLW1JblJydnlyaTJ0dE4yYXhua19fLXJPNmNuc0dEamhFSmNNeUVFNmZ6VTdxamhRcTRLTEs5bG9xXzNJMVFaR0Rha0VuNzMyLVBIbFhyNzR5d2trTzlwUDJOaHR1M3JXaE1DcUVHMVlIRFhpa1JqaTVXZGlobXlDTG10UGJ2LXN4RkxhMDRUVmo0VXFyNnpwUDdCM1RFcEVmUkRWcUxLQi1Dd2ZYM0dzTUFmbWlXc1lsS3N5VkxySDUyY2t5NlB0eUg1LWdYTFp3cU9FWnZJc0lWYTAxVlkzWkRPUFV2M1ltS2QyMWR2Rk43OXJGZFY2ZUxGU3NFVnN0RTJMc2gyUHRNRFNRNjRueW9SOUVDUFhqLTRQckpXWXp4OFJjRWgzTXQ2SmpuemlZOW4xa1dVbXFZdlJDY3BWOGZNVjkwbHd4dldrMEt2YnlYTDNfYmV0cWlUMWpjTklGYUZzM3l6T29mc0pOZw?oc=5"}, {"paper": "সমকাল", "title": "শেখ হাসিনার দেশে ফেরার গুঞ্জন, বাংলাবান্ধা বন্দরসহ সীমান্তে ৩ স্তরের নিরাপত্তা", "topic": "আন্তর্জাতিক বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMijwdBVV95cUxQT3lqUEdkenN2MF9MUnhRRWNILVJ2aE1DYmRTUmlvVkdFbmd4LWlydE95aFZwVGlsOWJXNEJ0bW1uRTNBc3dUOVBadkp2ZVMyUDRHdHJ4dzBJNmpLekJHaWFwaUgxZHF5SEFqc1hGUl9LOFV0UklhTldiZ0hYcnVwTVhDM2liTDZxa3UyMy1QY2dERmMtc0QxaUJrbVduQ2FWMXg5TnJlLVotU1prUVR0UXZCTTBFRVF2d3JBMl9PM1hmLVY4TUdZWWcwa3pDckc1REllU0JmS2JtdnFCbllQOThBTjB1MGVydHVhUWFzQUVuSVlrYXd6RGR6UEtZbDZ5WHNsZXYwTGhNYWJTcHM3QXROcjNXS08xVG9LME8xZk1VNThVaU5iUXQyaWp4RzlVcjktZVk2MTFHWGN3RW1zMnRYUHFnRUp2a2RKYUZYekRMNXJlWTl2OTNyNWtRY0lOcGlaOEpmUDZKdlo5X1AxV05GY3VSOFdaLTdxLXBUVnBMLVpjV1VYLXY3RWFqYmRheE5tSG5RX002eXhaV3NLamwwb1o3RzV1UVBGN2NyeW92Ym5CM281ZGpDQTU3aGNoTC11MnpxTDJiSXdTaV9nbjBlMnZUYklsVmcya3NqaHJJaGxCcjJiUTJwZGhadV96bi11M3lmbE9YUUZGR242V010NVlyXzZMaTJOZVBEQkptVGxONW8zeUVIVmhJQWVoSzdHYl92N01WaDF6U3o1akV2N0IySkVsTkFwcGFIQ3N6UnpCZXBscGtDMzgzNXM3RzlTRHlUVGJIUzZKazVIZ0tCWnltYkJaNmc5RG9HX0QzTHNDU1N5d3Y5TFJhbUxlb2RudjZuYkEyQ0p0SmdpM3U3T0FlNThiZ1czZkZXOVFVMEk2cjdoNGJ1VTdYS1RvUzA5NzQ4X09GbWVwbk1mYXVDYWNkZi1HQXJ2Z0J1NnpCdDZqbF8zVEZveGxUX1lia2hjdTVDcEhuNVl5c0YzNzkxMTU2eE1tZFZpNmpWUFM5MVlBUmdCb25kUXoweDduUzQtQ1hTSTJLM2g5STZXS3B2OFpOUlhwZXFQLTdIaWlvWjYyOTRtek1ZRzljcTlzVEgyS0I4SDRBMFRYdXhVNVZMVXRSRUd5dFcyaURiY3pYNkdhMEhadDVsTnR2ZEdXc21NNzRKRDg0X0xOUmlQYU9mS2tvaVRwRnJfcHY5aw?oc=5"}, {"paper": "The Daily Star", "title": "Two more die with measles-like symptoms", "topic": null, "url": "https://www.thedailystar.net/news/bangladesh/news/two-more-die-measles-symptoms-4370636"}, {"paper": "প্রথম আলো", "title": "আজ থেকে ৩০ কোম্পানির শেয়ারে স্ক্রিপ নেটিং, কী সুবিধা, কার লাভ তাতে", "topic": null, "url": "https://www.prothomalo.com/business/market/wle6itzde8"}, {"paper": "যুগান্তর", "title": "শীত ও তাপমাত্রা নিয়ে আবহাওয়া অফিসের নতুন বার্তা", "topic": "পরিবেশ ও জলবায়ু", "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5FZHNCSi1wdC02TlV6SlJyUWlsVXhCU3I5X2V4dXNhV0xIaER3WUxsX3VfOEc2TjJCbUp6MW1kbkVlemxkbnl1NVQ5OGlmREZPTGRfblFRWW5ianYz?oc=5"}, {"paper": "দৈনিক ইত্তেফাক", "title": "চোখ রাঙানি দিয়ে বাংলাদেশের মানুষকে ভীত-সন্ত্রস্ত করা যাবে না: সমাজকল্যাণমন্ত্রী", "topic": "বাংলাদেশ বিষয়াবলি", "url": "https://news.google.com/rss/articles/CBMiygRBVV95cUxQOC1VWnBzSjhOZUkwbHYtUm5VNW9iZDUxX2t2b2ZvUFV2bEc5LTI3NWF6bGpBZXMzNzkzNE9PZV9fRXhBa21iRW5FM2hxSmdNU0dKRzBnX2g5dE1CT1lSYWcyRDIyREJUTnVRelJfNlB6dHFTVDRWY0NHYjlMM1E1S0wzN1VjNWIyWXNIRUxpaGRrd2JJRlY2RG9iNHl1TDZnbVJuODRySEpTbC1HWlFDV1ZYTnVvNWVPX1ZlWnVBdkhWc1RxUE4wSGRLbHNXV2tNbHFkQndaVVQxSDVpRk1FN1g2d3FBd1BhbUJDaWcxRFZES0lzbDByWnFPYVhmM2RnLVhyN19LRTNiR094QXVMQ3NrS0h4eXZYbzA0WjdDREhSUFIzVHdYa3hGaU9VbWJoNk95c3VsNXIyaXNsV212LURseGE3dElyMm45aDQ2dnh2cEMzaGJHNXZScG1mRTM0SWxDbkJSb24xZzBoTFVpSzhCaDFSQ3Z3SVNLYUdsRmNJOEZtdUwtNFdqZGticWt3MGYxdnlRbjJsMnRZOEhIWmhSdHlnN29WZGh6YUNPNVhEWHAzUG0xMUg3d1NTdzgxSnZjc2xJQXVmSEdjTVBkcFZWUjdpOFM1Zmp1V0hma05mUlBHdjcyOWJfY0JmRUlYdUJabWJZWkI1M1hqMmwtOUMzT21PR05Ebk1PdXNsbHhRUGxtVDZKb0F0VHRsRXpKR1JuOEZCbkdKcEpqcEozY2xpemc1am1rbWY2ZjVnSTdOYmhrOExhVzhn0gHPBEFVX3lxTE9RaUQ1RnMwMzZqdFhfeHF4NjJsQ3h1c0JtME9vVFpjTkkwVVFmenlScUp3cVNPdjRmcnhVN1UxY2pvR2tpRThSZTRVRVdTTUpXUG1NOEJwY2FJUU5XcTZvRWwtRWhaTnNrQ3FveHpWdF9MSGQ2Y2ctalQtNFZ1UW5UbnQzdm5fZmozaVJ3TE5Gb2c3S0xUaUs3Nmp2TmVDZGVyNWszNUtCeVpZaFdENTM3TEI2eWdRbUtGZjVQUkRVemMyenVuY3YwV3E4MmlvQk5iaWRaTDh3TEVYZU1NLVUxVmVMXzZhLVlXcUhpQ1QzWWVsRjdPTklzcVVpN1RRYm5NU1RqOWtRLXZyNWRmb2tpcWZCamp4OG8wb2hkZFVHWEM1Zk1Fa3QyNkNxaTI1YTcyazB5Uk9aRU82VVU5ckRJTmplaVdWbGFrR0IwQjBwU0xwVWpaNUl5RnE2a01BRkdiUk96aGFhRnJUYXlEb2kyMzRGcUN0YlpURWN5WXNyYTJWUk5jeDVqT3dWYU9YTEhWbURkQThtZlNLN2UxZkR0YVJIcEZObVdlM1lEYUNFWFNNSUxFUTdmRGZrQXh1d1pNTFlCczhQczFNQkxzNXpXLU80V1duVi1Qdm0zR2N0YjNMbVBxNHNGenI3MzRoREd0UjJaeExsamhjaXhhU1hSVklSX2hobEstamJUcW9wME5UY2l0cjRRcVc0dFNIWkVYMXlsRzduckhpTjlJYTVWTElDaHBzT2otSzE0Nnp0UzJ4M0hScHl4WXdscnAySQ?oc=5"}, {"paper": "সমকাল", "title": "জলবায়ু অভিঘাতে ঝুঁকিতে নারী শ্রমিকের জীবন", "topic": "পরিবেশ ও জলবায়ু", "url": "https://news.google.com/rss/articles/CBMiiwRBVV95cUxPcVRnU0VOUWxvdjdkRWtCSVo0c09OdUlGc2M4VGhDNmRHLWFuclBEOEVhb1FXdGwxekFPMC0xQlZnYWcweWczZlVXU1pIN2t6UGFEZlBVOGlqV3BRWGZZVzhDTS1vc2N4dDhxMXh6TXd0dTBjMHVkbGllNGFDRlFuRUlrMkNZclk5UHBhUkcyOFYxVUd2WXp4WW5iaFZCR1hVanJtb2Rpam1fSHdld1hTaUp3MHd2Y3prZ19DUTU1cDJmU1N6bG0yUUpQRkg4X2ZBNTdtazJ0TGllajJJbXpJLUhicV9LbzF4OW1faktsSzJOM05IMndSeFZNTGI0Y0dGTlV2RTRiUmEyOGJJWnJaOUNFNzNiYThYdERfZDMza0ZUUWZHNFRraVNQV1JVaHYtWHU4LVdCeGM0b3RUZXVNTDB6NXVpQmIxNjcwM1Yxa2tSeUNzQkVJaHpGYUllbTBuTWZ3andyZHN5bkJkdmZrWWJtWm5wU19fa1MtY2xBcmstdVJaUWJOSnpKTU5DY0VwekY4dWpPOVpzUkdPMTlNRTgtYlVoZVJxZ0tIUE9uZlgzaDFCNm5nRnZVRkhBM0d3Z1ZjbDFUTnlCeEtfcnEtN2FJa01jQzRJRHJCVFhLN0NETFZxaVNSQy1HdXJmSmo5TUVpaklvdzlxbUtHYXJKcjhsQkt6MmtMcmxN?oc=5"}, {"paper": "The Daily Star", "title": "Violence won’t topple govt", "topic": null, "url": "https://www.thedailystar.net/news/bangladesh/news/violence-wont-topple-govt-4370626"}], "updatedAt": "2026-12-27"};
-const cats={all:'সব',government:'সরকারি',bank:'ব্যাংক',private:'বেসরকারি',ngo:'NGO',international:'আন্তর্জাতিক'};
-let cat='all',saved=JSON.parse(localStorage.getItem('savedJobs')||'[]');
+const DATA={
+ "jobs": [
+  {
+   "id": 1,
+   "category": "government",
+   "organization": "BIAM Foundation",
+   "position": "Assistant Teacher (Secondary), Assistant Teacher (Primary), Demonstrator (Chemistry), Assistant Librarian, Office Assistant cum Computer Operator",
+   "eligibility": "Bachelor's degree with at least 2nd class in the relevant subject (teachers; B.Ed preferred/for higher grade); bachelor's + 6-month computer training (Office Assistant cum Computer Operator); bachelor's + library diploma (Assistant Librarian)",
+   "salary": null,
+   "deadline": "2026-12-24",
+   "location": "Dhaka, Narsingdi, Bogura, Natore, Naogaon, Nilphamari, Gaibandha, Sunamganj, Habiganj, Brahmanbaria, Cox's Bazar, Khulna, Madaripur, Chapainawabganj",
+   "vacancies": "65 total posts in circular",
+   "sourceName": "bdgovernmentjobs.com",
+   "sourceUrl": "https://bdgovernmentjobs.com/en/c/c0469-biam-foundation-school-and-college-job-circular-2026/",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 2,
+   "category": "bank",
+   "organization": "Shimanto Bank PLC",
+   "position": "Trainee Assistant Officer (Contractual) - CDS Project, Cox's Bazar",
+   "eligibility": "Bachelor/Honors; minimum Graduation in any discipline (preferably Business) from a reputed university; 3rd division/class discouraged; at least 1 year banking experience, freshers encouraged to apply",
+   "salary": null,
+   "deadline": "2026-12-24",
+   "location": "Cox's Bazar, transferable anywhere in Bangladesh",
+   "vacancies": null,
+   "sourceName": "jobfeeds.online",
+   "sourceUrl": "https://jobfeeds.online/jobs/bank-jobs/shimanto-bank-job-circular/",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 3,
+   "category": "ngo",
+   "organization": "BRAC",
+   "position": "Project Officer (Rice Fortification), FSSL, Bhasan Char, HCMP",
+   "eligibility": "Bachelor/Honors; Bachelor degree in any discipline from any UGC approved reputed institute; at least 2 years experience",
+   "salary": null,
+   "deadline": "2026-12-24",
+   "location": "Noakhali (Hatiya)",
+   "vacancies": null,
+   "sourceName": "bdjobs.com",
+   "sourceUrl": "https://bdjobs.com/h/details/1568216",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 4,
+   "category": "ngo",
+   "organization": "Handicap International-Humanity & Inclusion",
+   "position": "Rehabilitation Officer/Rehabilitation Clinician",
+   "eligibility": "Rehabilitation Officer: Bachelor's Degree in Occupational Therapy/Physiotherapy/Prosthetics and Orthotics/Speech and Language Therapy, Master's preferable; Rehabilitation Clinician: Diploma Degree in the same fields; at least 2 years of experience; only Bangladeshi nationals are eligible",
+   "salary": null,
+   "deadline": "2026-12-24",
+   "location": "Ukhiya, Chattogram",
+   "vacancies": "5",
+   "sourceName": "www.linkedin.com",
+   "sourceUrl": "https://www.linkedin.com/jobs/view/4503399694",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 5,
+   "category": "international",
+   "organization": "International Labour Organization (ILO)",
+   "position": "Programme Officer",
+   "eligibility": "First level university degree in economics, public policies",
+   "salary": null,
+   "deadline": "2026-12-24",
+   "location": "Dhaka",
+   "vacancies": null,
+   "sourceName": "jobs.ilo.org",
+   "sourceUrl": "https://jobs.ilo.org/job/Programme-Officer/14029-en_GB",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 6,
+   "category": "private",
+   "organization": "Nutrition Depot",
+   "position": "Retail & Customer Service Executive",
+   "eligibility": "Education: bachelor of science; Experience: 0-4 years",
+   "salary": null,
+   "deadline": "2026-12-25",
+   "location": "Dhaka (Banani)",
+   "vacancies": null,
+   "sourceName": "www.linkedin.com",
+   "sourceUrl": "https://www.linkedin.com/jobs/view/4493051502",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 18,
+   "category": "bank",
+   "organization": "City Bank PLC",
+   "position": "Assistant Officer - Small and Microfinance Business",
+   "eligibility": "Bachelor in any discipline; Fresher can apply, Junior Executive / Junior Officer level",
+   "salary": "Negotiable",
+   "deadline": "2026-12-25",
+   "location": "Anywhere in Bangladesh",
+   "vacancies": null,
+   "sourceName": "www.linkedin.com",
+   "sourceUrl": "https://www.linkedin.com/posts/careerfrequency_citybankplc-bankjobs-jobsinbangladesh-activity-7540652203712163840-bBD8",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 19,
+   "category": "ngo",
+   "organization": "BRAC",
+   "position": "Project Officer, Field Supervision, FSSL, Bhasan Char, HCMP",
+   "eligibility": "Bachelor degree any discipline, UGC approved; At least 2 years experience",
+   "salary": null,
+   "deadline": "2026-12-25",
+   "location": "Noakhali, Hatiya",
+   "vacancies": null,
+   "sourceName": "www.linkedin.com",
+   "sourceUrl": "https://www.linkedin.com/feed/update/urn:li:share:7539359744524832768",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 7,
+   "category": "government",
+   "organization": "Bangladesh Police",
+   "position": "Cadet Sub Inspector of Police (Unarmed)",
+   "eligibility": "At least a Bachelor's degree or equivalent qualification from an approved university, relevant computer proficiency, and the prescribed physical qualifications; unmarried male and female candidates from all districts of Bangladesh",
+   "salary": null,
+   "deadline": "2026-12-26",
+   "location": null,
+   "vacancies": null,
+   "sourceName": "morejobsbd.com",
+   "sourceUrl": "https://morejobsbd.com/government-jobs/2243/police-si-job-circular",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 8,
+   "category": "private",
+   "organization": "Savoy Ice Cream Factory Ltd",
+   "position": "Trainee Executive, Production | Quality Control",
+   "eligibility": "BSc in Food Science; 0-1 year experience, freshers can apply",
+   "salary": null,
+   "deadline": "2026-12-26",
+   "location": "Dorikandi, Sonargaon, Narayanganj",
+   "vacancies": null,
+   "sourceName": "www.linkedin.com",
+   "sourceUrl": "https://www.linkedin.com/posts/savoy-foodsciencejobs-jobsinbangladesh-activity-7538523784182616064-axqa",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 9,
+   "category": "private",
+   "organization": "Drug International Limited",
+   "position": "Medical Promotion Officer",
+   "eligibility": "Graduate / Master's in any discipline; Age limit: Below 32 years; Only fresh male candidates are eligible",
+   "salary": null,
+   "deadline": "2026-12-26",
+   "location": "Anywhere in Bangladesh",
+   "vacancies": "1",
+   "sourceName": "students.bd",
+   "sourceUrl": "https://students.bd/en/job/drug-international-medical-promotion-officer-walk-in-interview-2026",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 20,
+   "category": "private",
+   "organization": "Nagad Limited",
+   "position": "Field Compliance Officer",
+   "eligibility": "Bachelor/Honors, B.Sc in CSE/IT/EEE/ECE/ETE, or Bachelor's in Business, Finance, Accounting or related field (as stated for the circulars)",
+   "salary": null,
+   "deadline": "2026-12-26",
+   "location": "Dhaka and anywhere in Bangladesh",
+   "vacancies": null,
+   "sourceName": "students.bd",
+   "sourceUrl": "https://students.bd/en/job/nagad-limited-job-circular-2026?circular=application-security-engineer",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 21,
+   "category": "private",
+   "organization": "Nagad Limited",
+   "position": "Officer - Nagad Sheba, Customer Service (Trainee)",
+   "eligibility": "Minimum Bachelor's degree from any recognized public, private, or national university; Experience: NA",
+   "salary": null,
+   "deadline": "2026-12-26",
+   "location": "Anywhere in Bangladesh",
+   "vacancies": null,
+   "sourceName": "bdjobs.com",
+   "sourceUrl": "https://bdjobs.com/h/jobs/",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 23,
+   "category": "private",
+   "organization": "Crown Cement Concrete & Building Products Ltd.",
+   "position": "Management Trainee Officer (MTO)",
+   "eligibility": "B.Sc. in Civil Engineering from BUET, CUET, RUET, KUET, SUST, DUET, BRAC or NSU; Freshers can apply",
+   "salary": null,
+   "deadline": "2026-12-27",
+   "location": "Dhaka & Chattogram",
+   "vacancies": null,
+   "sourceName": "thecvguy.net",
+   "sourceUrl": "https://thecvguy.net/freshers-jobs/crown-cement-mto-2026/",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 24,
+   "category": "private",
+   "organization": "DBH Finance PLC",
+   "position": "Sales Officer (Product Marketing Officer)",
+   "eligibility": "Education: bachelor of science",
+   "salary": null,
+   "deadline": "2026-12-27",
+   "location": "Dhaka",
+   "vacancies": null,
+   "sourceName": "www.linkedin.com",
+   "sourceUrl": "https://www.linkedin.com/jobs/view/4493838936",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 31,
+   "category": "private",
+   "organization": "Crown Cement Concrete & Building Products Ltd.",
+   "position": "Management Trainee Officer (MTO), Marketing & Sales",
+   "eligibility": "B.Sc. in Civil Engineering from BUET, CUET, RUET, KUET, SUST, DUET, BRAC or NSU; freshers can apply",
+   "salary": null,
+   "deadline": "2026-12-27",
+   "location": "Dhaka & Chattogram",
+   "vacancies": null,
+   "sourceName": "thecvguy.net",
+   "sourceUrl": "https://thecvguy.net/freshers-jobs/crown-cement-mto-2026/",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 32,
+   "category": "ngo",
+   "organization": "SKS Foundation",
+   "position": "Assistant Field Officer",
+   "eligibility": "Minimum Bachelor degree/equivalent in any subject; 1-2 years field-level microcredit work in NGO/financial institution; motorcycle driving skill; relaxable for experienced; age max 35",
+   "salary": "BDT 20,500-29,235 per month",
+   "deadline": "2026-12-27",
+   "location": "Anywhere in Bangladesh (Sirajganj, Rajshahi, Pabna, Tangail, Thakurgaon, Nilphamari, Panchagarh, Dhaka, Cox's Bazar and Chattogram)",
+   "vacancies": "50",
+   "sourceName": "jobkhobor.com",
+   "sourceUrl": "https://jobkhobor.com/jobs/assistant-field-officer-wcvxxr",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 25,
+   "category": "ngo",
+   "organization": "ActionAid Bangladesh",
+   "position": "IGNITE Grant and REBUILD Program Coordinator",
+   "eligibility": "Bachelor's degree in Social Sciences, Development Studies, Community Development, International Relations, Public Administration, Project Management or related field (Master's/Postgraduate diploma desirable); at least 4-5 years of relevant experience",
+   "salary": null,
+   "deadline": "2026-12-28",
+   "location": "Dhaka",
+   "vacancies": "1",
+   "sourceName": "students.bd",
+   "sourceUrl": "https://students.bd/en/job/actionaid-bangladesh-job-circular-2026-ignite-grant-rebuild-coordinator",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 26,
+   "category": "ngo",
+   "organization": "Save the Children",
+   "position": "Officer - Health Information System (HIS)",
+   "eligibility": "Bachelor's degree in Public Health, Health Informatics, Statistics, Computer Science, or a related field; minimum 2-4 years of experience in Health Information Systems, MEAL, or data management in health programmes",
+   "salary": null,
+   "deadline": "2026-12-28",
+   "location": "Cox's Bazar",
+   "vacancies": null,
+   "sourceName": "tbsgraduates.net",
+   "sourceUrl": "https://tbsgraduates.net/job/officer-health-information-system-his-save-the-children/",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 27,
+   "category": "private",
+   "organization": "Nagad Limited",
+   "position": "N-Risers Internship Program Spring 2027",
+   "eligibility": "Bachelor/Honors with a minimum CGPA of 3.00; Fresh graduates aged 19-25",
+   "salary": null,
+   "deadline": "2026-12-28",
+   "location": "Dhaka and anywhere in Bangladesh",
+   "vacancies": null,
+   "sourceName": "students.bd",
+   "sourceUrl": "https://students.bd/en/job/nagad-limited-job-circular-2026?circular=application-security-engineer",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 33,
+   "category": "private",
+   "organization": "Advanced Chemical Industries PLC. (ACI)",
+   "position": "Field Marketing Executive, Pharmaceuticals Division",
+   "eligibility": "Masters or Graduate in any discipline with Science up to SSC; age below 32 years; ideal for dynamic fresh graduates and postgraduates",
+   "salary": null,
+   "deadline": "2026-12-28",
+   "location": "Anywhere in Bangladesh",
+   "vacancies": null,
+   "sourceName": "students.bd",
+   "sourceUrl": "https://students.bd/en/job/aci-plc-job-circular-2026-field-marketing-executive-walk-in-interview",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 34,
+   "category": "private",
+   "organization": "The White Horse Pharmaceuticals Limited",
+   "position": "Executive - Business Development",
+   "eligibility": "B.Pharm, M.Pharm (Pharmacy), MBBS, BDS, graduation or post graduation depending on the post; age limit 20 to 35 years; fresh graduates are encouraged to apply for the executive-level posts",
+   "salary": null,
+   "deadline": "2026-12-29",
+   "location": null,
+   "vacancies": null,
+   "sourceName": "ezjobsbangla.com",
+   "sourceUrl": "https://ezjobsbangla.com/job-circular/white-horse-pharma-job-circular",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 11,
+   "category": "private",
+   "organization": "Square Textiles Division",
+   "position": "Executive - Bills Payable & Internal Control",
+   "eligibility": "Master's degree in Accounting or Finance, with CA-CC or partly qualified from a reputed Chartered Accountancy firm; Fresh/1-2 years of relevant experience are preferred; age below 30 years; Experience: 0 to 2 years",
+   "salary": null,
+   "deadline": "2026-12-30",
+   "location": "Head Office at Uttara, Dhaka",
+   "vacancies": null,
+   "sourceName": "www.linkedin.com",
+   "sourceUrl": "https://www.linkedin.com/jobs/view/executive-bills-payable-internal-control-at-nextjobz-4503185192",
+   "fresherFriendly": true,
+   "honoursEligible": false,
+   "note": null
+  },
+  {
+   "id": 12,
+   "category": "private",
+   "organization": "Square Textiles Division",
+   "position": "Executive - Costing, Budgetary Control & MIS",
+   "eligibility": "Master's degree with CMA partly qualified (1200-1600 marks completed); Fresh/1-2 years of relevant experience in Costing & Budgetary control; maximum 30 years; Experience: 0 to 2 years",
+   "salary": null,
+   "deadline": "2026-12-30",
+   "location": "Head Office, Uttara, Dhaka",
+   "vacancies": null,
+   "sourceName": "www.linkedin.com",
+   "sourceUrl": "https://www.linkedin.com/jobs/view/4503183261",
+   "fresherFriendly": true,
+   "honoursEligible": false,
+   "note": null
+  },
+  {
+   "id": 35,
+   "category": "government",
+   "organization": "Taxes Zone-8, Dhaka",
+   "position": "Assistant (Prodhan Sohokari)",
+   "eligibility": "Bachelor's or equivalent degree in any discipline",
+   "salary": "BDT 24,000 - 58,000",
+   "deadline": "2026-12-30",
+   "location": "Dhaka",
+   "vacancies": "08",
+   "sourceName": "students.bd",
+   "sourceUrl": "https://students.bd/en/job/taxes-zone-8-dhaka-job-circular-2026-apply-online-tax8-teletalk-com-bd",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 36,
+   "category": "private",
+   "organization": "The White Horse Pharmaceuticals Limited",
+   "position": "Executive, PMD",
+   "eligibility": "B.Pharm, M.Pharm (Pharmacy), MBBS, BDS, graduation or post graduation depending on the post; age limit 20 to 35 years; fresh graduates are encouraged to apply for the executive-level posts",
+   "salary": null,
+   "deadline": "2026-12-30",
+   "location": null,
+   "vacancies": null,
+   "sourceName": "ezjobsbangla.com",
+   "sourceUrl": "https://ezjobsbangla.com/job-circular/white-horse-pharma-job-circular",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 13,
+   "category": "government",
+   "organization": "Bangladesh Bureau of Statistics (BBS)",
+   "position": "Graduate-level posts among 17 post categories (circular includes Statistical Assistant and Junior Statistical Assistant)",
+   "eligibility": "Qualifications range from the 8th class to a bachelor's degree (post-wise): 8th class, SSC, HSC, Diploma and graduate pass",
+   "salary": "Tk 20,000-58,000",
+   "deadline": "2026-12-31",
+   "location": null,
+   "vacancies": "196 total posts in circular",
+   "sourceName": "ezjobsbangla.com",
+   "sourceUrl": "https://ezjobsbangla.com/job-circular/bbs-job-circular",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 14,
+   "category": "government",
+   "organization": "Health Engineering Department (HED)",
+   "position": "Graduate-level posts among 6 post categories (circular includes Stenographer)",
+   "eligibility": "Class 8/JSC, SSC, HSC and graduation (post-wise); age must not exceed 32 years as on 01 December 2026",
+   "salary": "Tk 20,000-58,000",
+   "deadline": "2026-12-31",
+   "location": null,
+   "vacancies": "112 total posts in circular",
+   "sourceName": "ezjobsbangla.com",
+   "sourceUrl": "https://ezjobsbangla.com/job-circular/hed-job-circular",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 15,
+   "category": "government",
+   "organization": "Civil Surgeon Office, Jashore",
+   "position": "Computer Operator and other graduate-level posts among 9 post categories",
+   "eligibility": "Class 8, HSC and graduation (post-wise); Computer Operator: a graduation (honours) degree in Science, or an equivalent degree; only permanent residents of Jashore district may apply",
+   "salary": "Tk 24,000-58,000 (13th grade, Computer Operator)",
+   "deadline": "2026-12-31",
+   "location": "Jashore",
+   "vacancies": "199 total posts in circular",
+   "sourceName": "ezjobsbangla.com",
+   "sourceUrl": "http://ezjobsbangla.com/job-circular/cs-jashore-job-circular",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 16,
+   "category": "government",
+   "organization": "Directorate of Madrasah Education (DME)",
+   "position": "Administrative Officer, Upper Division Assistant, Computer Operator cum Lab Assistant",
+   "eligibility": "Administrative Officer and Upper Division Assistant: Master's degree or equivalent with at least 2nd class/CGPA, or 4-year Honours degree or equivalent; Computer Operator cum Lab Assistant: Bachelor's degree or equivalent with at least 2nd class/CGPA",
+   "salary": null,
+   "deadline": "2026-12-31",
+   "location": null,
+   "vacancies": "6 (total for circular)",
+   "sourceName": "students.bd",
+   "sourceUrl": "https://students.bd/en/job/directorate-of-madrasah-education-dme-job-circular-2026",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 17,
+   "category": "private",
+   "organization": "Paperfly Private Ltd.",
+   "position": "Executive - Sales",
+   "eligibility": "Fresh graduates with a Bachelor's degree in Business Administration, Marketing, Economics, or a related discipline from a reputed top tier university; prior internship, club leadership, or 0-1 year of experience is a plus, though not mandatory (also lists Experience: 1 to 3 years)",
+   "salary": null,
+   "deadline": "2026-12-31",
+   "location": "Dhaka",
+   "vacancies": null,
+   "sourceName": "www.linkedin.com",
+   "sourceUrl": "https://www.linkedin.com/jobs/view/excutive-sales-at-nextjobz-4488532467",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 28,
+   "category": "government",
+   "organization": "Bangladesh Bureau of Statistics (BBS)",
+   "position": "Statistical Assistant, Junior Statistical Assistant, Editing and Coding Assistant, Computer Operator",
+   "eligibility": "Bachelor's (grade 13/14 posts); Aged 18-32 on 1 December 2026",
+   "salary": "Tk 20,000-24,000 starting basic, grade 13-20 (9th pay scale)",
+   "deadline": "2026-12-31",
+   "location": "Applicants apply from their own district",
+   "vacancies": "196 vacancies in 17 posts (total circular)",
+   "sourceName": "bdgovernmentjobs.com",
+   "sourceUrl": "https://bdgovernmentjobs.com/en/c/c0453-bangladesh-bureau-of-statistics-job-circular-2026/",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 29,
+   "category": "private",
+   "organization": "Midasia Group",
+   "position": "Officer - Payroll",
+   "eligibility": "Bachelor of Business Administration (BBA) in Human Resource Management",
+   "salary": null,
+   "deadline": "2026-12-31",
+   "location": "Mirpur 14",
+   "vacancies": null,
+   "sourceName": "bdjobs.com",
+   "sourceUrl": "https://bdjobs.com/h/jobs/",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 37,
+   "category": "bank",
+   "organization": "Southeast Bank PLC",
+   "position": "Trainee Assistant Officer (Cash)",
+   "eligibility": null,
+   "salary": "Tk 26,000 per month in the first year and Tk 30,000 in the second year during two-year probation",
+   "deadline": "2026-12-31",
+   "location": null,
+   "vacancies": null,
+   "sourceName": "www.voiceofstartup.bd",
+   "sourceUrl": "https://www.voiceofstartup.bd/en/read/southeast-bank-is-giving-career-opportunities-to-newcomers",
+   "fresherFriendly": true,
+   "honoursEligible": false,
+   "note": null
+  },
+  {
+   "id": 38,
+   "category": "ngo",
+   "organization": "ActionAid Bangladesh",
+   "position": "Associate Programme Officer - Learning Sharing, Documentation & Communication",
+   "eligibility": "Bachelor's degree in Mass Communication, Journalism, Development Studies, Sociology, Social Sciences, English or any other relevant discipline (Master's degree will be an added advantage); minimum 2-3 years of relevant professional experience",
+   "salary": null,
+   "deadline": "2026-12-31",
+   "location": "Dhaka",
+   "vacancies": null,
+   "sourceName": "devlensbd.org",
+   "sourceUrl": "https://devlensbd.org/jobs/associate-programme-officer-learning-sharing-documentation-and-communi-caan0/",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 39,
+   "category": "bank",
+   "organization": "Bangladesh Bank",
+   "position": "Assistant Director (General)",
+   "eligibility": "HSC/equivalent, then a 4-year Honours degree, OR a Master's degree in any subject with Honours (combined Honours + Master's duration at least 4 years); at least 2 First Divisions/Classes across SSC and higher-level exams; no 3rd Division/Class at any stage; results published by 27/12/2026",
+   "salary": "Tk 44,000-105,900 plus allowances",
+   "deadline": "2027-01-11",
+   "location": null,
+   "vacancies": "150",
+   "sourceName": "jobkhobor.com",
+   "sourceUrl": "https://jobkhobor.com/jobs/bangladesh-bank-assistant-director-general-job-circular-2026-l75l5q",
+   "fresherFriendly": false,
+   "honoursEligible": true,
+   "note": "আবেদনের শেষ তারিখ বাড়ানো হয়েছে: ১১ জানুয়ারি ২০২৭। ফি/পেমেন্ট যাচাই: ১৪ জানুয়ারি ২০২৭।"
+  },
+  {
+   "id": 30,
+   "category": "bank",
+   "organization": "Bangladesh Bank",
+   "position": "Assistant Director (Research)",
+   "eligibility": "4-year Bachelor's (Honors) degree in Economics from a recognized university after passing HSC/equivalent; minimum 2 First Divisions/Classes in SSC and above examinations; no 3rd Division/Class at any level; research experience will be considered as an additional qualification",
+   "salary": null,
+   "deadline": "2027-01-17",
+   "location": null,
+   "vacancies": "18",
+   "sourceName": "students.bd",
+   "sourceUrl": "https://students.bd/en/job/bangladesh-bank-job-circular-2026-assistant-director-2?circular=ad-general-90-2026",
+   "fresherFriendly": true,
+   "honoursEligible": true,
+   "note": null
+  },
+  {
+   "id": 40,
+   "category": "government",
+   "organization": "Bangladesh Inland Water Transport Authority (BIWTA)",
+   "position": "Assistant Director (HR) / সহকারী পরিচালক (মানব সম্পদ), সহকারী বন্দর ও পরিবহন কর্মকর্তা, সহকারী পরিচালক (নৌনিরাপত্তা ও ট্রাফিক)/তৎসম",
+   "eligibility": "2nd class Honours with 2nd class Master's, or 1st class Master's (any subject); age 21-32 years as on 1 December 2026; experience not required, fresh graduates may apply",
+   "salary": null,
+   "deadline": "2027-01-20",
+   "location": null,
+   "vacancies": "6",
+   "sourceName": "thedailyjobs.com",
+   "sourceUrl": "https://thedailyjobs.com/job/assistant-director-hr-bangladesh-inland-water-transport-authority-biwta/",
+   "fresherFriendly": true,
+   "honoursEligible": false,
+   "note": null
+  }
+ ],
+ "headlines": [
+  {
+   "paper": "প্রথম আলো",
+   "title": "২০২৭ সালে কত বিদেশি শিক্ষার্থী নেবে, জানাল অস্ট্রেলিয়া",
+   "topic": "শিক্ষা",
+   "url": "https://www.prothomalo.com/education/higher-education/av64emz6ys"
+  },
+  {
+   "paper": "যুগান্তর",
+   "title": "প্রধানমন্ত্রীর ভারত সফর অনেকটাই চূড়ান্ত",
+   "topic": "বাংলাদেশ বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBCSE1VTHBYTGZmb3JqU2lRZXBFTVRTb3UyWVVvVHJYSGVmUEZUNkdNT2MwWXhxb1RhZmszb29lWTlqb3RfMi1EaTdRSkN4TldoTXZCVElDWk4?oc=5"
+  },
+  {
+   "paper": "দৈনিক ইত্তেফাক",
+   "title": "সরকারি কর্মচারীদের সন্তানদের শিক্ষাবৃত্তির আবেদন শুরু",
+   "topic": "শিক্ষা",
+   "url": "https://news.google.com/rss/articles/CBMi3wRBVV95cUxPYkpsNUFjZ3Q4bTFEcXRWTUVhb1VLSDd3WFlpS0hzODBKRXB4X04zVjJGVWJCR3Y1SFNfdmY5b0ZjNV9vNGxLbTdqZ0wybElzNDNGWnZFN3AwbTZmTVk3bEd1bkJ6ZXZrWnlwZzNrOG5wcE5pM3ZwQTI5aGpGMTBTakVVbTlPZ1ZoTzlOeWhPbktNNlFSWFRTd25nRFhZM0JYSjhHMGF4U3h3QUJ1X3NyNUg3YVFmVG9Rcy0xdXFtQkFRN3pLdlBobVJ5VElYazlmMWlVVnBYQjJjeVp5R000Z0ViTkFWUy1URzJ6OERjWmFONC1zdDRGaWRMM1hEZUhxUFpGTGdudjhzOWZwT1F4LThGVVVlWkRCdHk5S3BDS3plSVlSUzVCT2dmWTBLV0ZrSkE1Tkhqc0Jjd0F6dDh2Q2YtdURYSDF0VENhNGdaemt4b2o3TnV5azhuS01RdHc0RG9xb2lhX1pYSnJGbU0xaWhOUV8tek9hTmJsYkhSQ0o1YllUX3JrNGljc3JWcDI5SEEzTm04em9SbS1fS3dVRUJlU1F3QnpBMEMyRUJYZk5sSF9SWTlHSGR0emtoMURFcFFySlRVOHFzMWtGVElhd1ZQSVRKNTZJTUFnd1o4RDVOT244ZmlyXzdJem12bkh0VGc5eDNDTF9lN2tEV2RZalRybGFSM3BPRFRPMkxDSmRoQzE3a1c0NHF4ZVBaSW5vQ0I1QWoyX1hlUXRtNkNqTXJmaW54bm1YVFk1YS11cVVxTUdpdWtSNEhucWYwRURlLVJrYXBKLWxsM2w3NDJF0gHkBEFVX3lxTE5tdkVqREhXMlE5a3g1ZEh3NVBzaHctVjB2enR6YjBpS3JnN0kwWXVyUW5NbjROWFJoeTJjc3hZMTM2VkVTX0dXWnhMbE9RZUhQbGpPbEw1WVJBbll0NEFlcXRpU3Nhcmx4cVVkVU1nekdLNkRVNDJfSmhybktqVU9lNmtEQUxuOHNLSnlCbGdFS2RDMF9FUVZ4VjlOZmFYblNoZTgzT202ZHVFR0JndTctbmgxZWlnbEl4cWlxUWJBWW9FV1VqMjU3ZDZ6NUphYmw5NGc5UzZvWVF3M3hDS3pmREJrMHNwWVF0U3FDTzBHMkIxbnlRbEpkWnBmbHVIVnFKbGNvWEJ0SllRNjFQZkZ0eE0zeFRpalFVc3phR0N3VS1LelJ1QjNNR1UzN0RHRU5FSjI0Ti1GX1ZSU1J1dGxES3JaQWFVYUtiMzVDREV4VWs3VTM2ZXJOUW03TUJLUF9SMzlOdHdSaVk3VEFsdVJ6OE5pZmtfUnFDRXNxRGRXUTVLRlEwTDNZMnl1QnJPaWtqNGNZNzBWNmYxaS1haERibndmdENWb0VwQWl3U3JkaTNBXzNTU3F0V0lsaTg4UnpkblVtbm5faXlzNENnYURQRGM1R2kzUGtUeUMydDY2QkJabWtoX3ZBcFdBZjFmUEozTTdUWFVtay03Z2RZOG50cFpNekMwcVdIdmd6cWJudTZ6YkJhcDQzQXcybVZRSUFmR3ZUcU9LSXpZcE9Md2hmckpwMXNxN0EzSjZBaDdpLXktS1RKc3dzMnBJNTh6MVhsNGpKLWU3Q1h3VWF0VXhmNmt4SQ?oc=5"
+  },
+  {
+   "paper": "সমকাল",
+   "title": "পাটগ্রাম সীমান্তে ড্রোন ফেলে পালালেন ভারতীয় নাগরিক, উদ্ধার বিজিবির",
+   "topic": "আন্তর্জাতিক বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMilAZBVV95cUxPa2NPQ1F2MHNfY2dzS0wtZ05VcHVwSElYWlNJajhMdEFObWV3V1pCRGVtVmJDdmxXZXpuZ1RaLTdzYWZoczU2YmRISlM0dG1TQTZHa0EteWVGOS1NNmFkUjh5TDF4eTdFUGZiZllWaERIQ0EtLW9JODBzRjdLOVJCMTg3bGZrUTFPSkZ5YTU4TVdMaXNRend6WnJwdTUzRUJ0S2Eta0dDVGRIeG03V3BzeVgwQWN0bTZLRmUzM1ZrWi1zbV8wOHE4cDU4ZGdrU1BQZ21waHJOaFBDQk9jQmxHd0dUQTZUU0U4NjlrQm1PcUpZemdFakdtRnpOY3JHRnJjTUYzaWM4WS14YV9KTzMtenJBVFpJeWt5WHRJNFBiYVVQOEJLSFdBRWg4NDJia21OSjhKNGVkVWQ5U0Vha3ZXWkk3bk5LTUFEMGNVUUlkWXI0Q1d1MkFwNnUtTDVuTWhGMUVRLTBvZTRxTHN0U21QUUNib2I5NWk3MndpWVlOVjJCQkxuTGJSVFgwS0NXY2ZFOFg0XzJfaXRqVmhIbUFiWVZyUEJINGszMkI1ckNIVXdEOHNlV3lkM2VOSVBTTG9BVUJhUlZRWlZERlVIdnBlbEdUOFdTelU1cEw3ZVBWQ2RIaWVydzJvQ2pBRXktSFRCLXpwTURuTkQ1T1RHbWlQYk9QTXJ1V19sczV3TDBnRWJoTENhQ2doeEFka2ZOMjROZWdWbjVMQURSUXM0MWJ4QkpMM0huRlJaS09hZms5MzhUaHI3WXJuZllZRm9ic2pHZ2VGc3dYTndNbllDUC12OER1VEpBWWRUdWtMbFNpaW54UXhEeUQwMUU5YU01V2dCVTVaNE9lZ3NPQUFqY1RHeGE3NVJLSFQ2YlJnY3U0YjFRcG1yNXJTa0ttRzA0all6cGxaTHNMdkpzTm1HNFlNbU5nN3piY0x0M2ozcW5EeFotaV9DZ0x3ME1OaF9iSkVOSG1icXVkNFh0b2VRdTdxWVBvNU81b056VUZBbmt6SW1NT056Y0NfSGo2eFB6VEhlY241Zw?oc=5"
+  },
+  {
+   "paper": "The Daily Star",
+   "title": "Faisal Taher re-elected Uttara Club president",
+   "topic": "বাংলাদেশ বিষয়াবলি",
+   "url": "https://www.thedailystar.net/news/bangladesh/news/faisal-taher-re-elected-uttara-club-president-4370646"
+  },
+  {
+   "paper": "প্রথম আলো",
+   "title": "ভিনগ্রহ থেকে প্রথম বেতারসংকেত শনাক্ত করলেন বিজ্ঞানীরা",
+   "topic": "বিজ্ঞান ও প্রযুক্তি",
+   "url": "https://www.prothomalo.com/technology/science/g0q4n8dlxr"
+  },
+  {
+   "paper": "যুগান্তর",
+   "title": "বন ও পরিবেশ খাতে যোগ্যদের নিয়োগ নিশ্চিতে কাজ করব: পরিবেশমন্ত্রী",
+   "topic": "বাংলাদেশ বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB1NHl4ODNFeFljZjRIcUhFMXlQNWQzc3dJaGQ0TTA2Q3V4dEtGelk1R2NTYjQ5TnFlYU5oQ1NrQjIzcGE5MzdYNjFLZHgxY3RRVi1r?oc=5"
+  },
+  {
+   "paper": "দৈনিক ইত্তেফাক",
+   "title": "কিংবদন্তি কণ্ঠশিল্পী রুনা লায়লা ও সাবিনা ইয়াসমিনের সঙ্গে প্রধানমন্ত্রীর কুশল বিনিময়",
+   "topic": "বাংলাদেশ বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMi4gRBVV95cUxPZFAzYXplWk5wRUJOTmFTY2RoaG04c1hJLXg3MU9lRHpJbVNuZ0FxR3ZMdFEyb0FOWWw3b0ZNQ1pWZVNJaDdQVnRjWXNuekt4bk5rVWhzQnozMkoxQ29JNXN4UWwtN2VfUlBtUzhOZ2k3YUgwZ3B0cERjZmpLNVZzc1R4TnVlZWNKYmVlV2JYZXFEVjJGUXplQTZIMER4MXJYWnFRLW9hV2NvYl9NbkctU2lzMTYxS09vaEdEbm94eEV0MVpuTDBHeURHZDJJdUFsdUtmcW1pSlBpTjlxSmR4dGtYVFZGNVlGUEMtd1doVmVWalRzN19HRlFMcEhXdlYxUUxlS2Zrdm4ybDNWU1RjcUNRRFRBUkZ3WFFHYi1CNGl2azd3a3RVbDk3SUl0bWdtTmtEOGZwbDNNMUF1Rk4zcmlGOUN0RnVoNzVUbnlUR3FfNHQ1LUJfaEF3Vk52VUsta181bTgwOThTcjMwTjJsUDUycXpkSVREOFhTVVV5c1A2Z2tnWFNpWV9Dblk3anlSTjRzN1FWU2ZSQWwtUkRDR0VxS0ExNi1SeEZRM2RSakZ2TGw1TmU3b2xWSlFoN1FBSFZzc0hkX2NXYnktNm9WZnJ5UzNtUERINXBBRS13LXNmSWFYSGRvd2pVSURNa2FOeVhWeUlYYXhUaTAwRTdUQ25tOVRQa1hoVUVFUlhEcVo4MExGMVphaEpMZWRXOHltNFlDVGJNckVlenBOd3ZUZzJTajFMT0lsbFp2ckZ3RVBLandlWmJCaVdMTWJqTk04cWhyUlR0NF83YVlpRU9zWkZn0gHnBEFVX3lxTFB6SHFURjZBbjFpcGNkd1ZpYUduM3JkbFFCVktRTHVINExNWTJpdmNtaXBIdkxidEtvYkFlUWUyV2ZLaGlZby15LXZid3BoY3NNZVo4c2ZNcnF1VnNjNHlmRmFLTzFsOHlFVDF4WWNBT3pGYk50cVo3MzBpOExBanV3Vmlrdnp0SHBmbTZKQ0hCNEQxRXN2Y3RTVzc0SjBuTnJRYTNaQ0J5OG1BSk9ILUtRMGlhMjVQRWJfbXpuLWo2WXY4dnBqeW5hdVZmMmxZMTZjTV9KRlEwejYtbVhmUE9FMFhwVE03OVo0NEJYblhOWVVRT3p2bjB0ZUlXOXZISVhfZDZmZktPc1pfb0tTcVE4TTNWY25peUt4MWwySmRDSE93RnBGbUttV0ZrT3JoZkRHUTVxSklUSkJtYlA1OUhySFd4SE1pWS1FZjFKdVBtZ0VyeGR5cUlJRkZJUE9tUWtDVTIwVTgxWExyQTJ1NkpDNEQzSEVCdkRzZVI4WHltWGo0eC1acmd4SldMVDlMbTJtQk1lMmRkakpZaUxJUzlaQ01oaFJyd2VyY1NwbF93VDVJWkt3WVB1eXk4RmM5NXQ1NElBejFva3lZajd0WnpCQ2pQX1ljNFgteE1uc19BS0U2dG1BVUh3OUpEYl9UOUdZRy1Pbk9xelJOQ2xwQmNGX2h5MGEtWGlCTmdHcV9lX2VfU0hDajVkYU5ad1N5WVFOdENIZUktTEZybFBTQkJrRnhjcExvbDB4X2JIcHJuSWo5VmxfM2Eza2V4MnZkUXJuaEwycXQ1M1JoalpIQ29ZQ1dFYWN1TQ?oc=5"
+  },
+  {
+   "paper": "সমকাল",
+   "title": "বাংলাদেশ ব্যাংকের পাশে ককটেল বিস্ফোরণ, আটক ৩",
+   "topic": "অর্থনীতি ও ব্যাংকিং",
+   "url": "https://news.google.com/rss/articles/CBMingRBVV95cUxOZXp5T0g2dmlpTlFPYzhLVmZlQUdibU5SYWdwbGxINElmVlQzNlZHbzVVMUlvZl9tRVdXeFpLUXphTHFPRllHQ1BKZXdrV3BRWnFBWWppZ2I4YnVMZEx3RmxYYXNBbnh4Mkt3TTMzR3RGVDM0ZHV0NFNfVlp4VGtvMl9zU2dsYzRsYlYtX0UtVzBsdk8yTDhuVTk5RTN2UjNsYVlMWjE1SzdkdnFCb1R3MGh2aGNjNVFtWWk3UllnM1dFYWc5RjlrRnJJWHZ2YUlDb3BWTVZ0YnpNLUVFcjBMbHN5NHJTRDVnTVpKeWkyQWw1VVB1MldSVGxGN0Jibnc3cndkUUhTNTFwYndSTGtwbXdRRm9BUmFQVE53eWl3WUJ6UWtFVW9XcGgwUjhDMVppUzJXZ0tlVDY5MTA0OTAzY1c0VWFSQ3M5Z2FXcVg4dGZ0OWZyR3FNZW4xS1dCMUM0djV4MXpUeGFHZHczNzJzeHdQXzNkWERQVXVpYTFWbUx5RURTQkZQbnRPekFpeE1KS21iU09JQVNmUjU4a0pnU2FvVjBBanlReElnX25KMWZfX25FSjc1RE53YUJVUTloSHljeF96TVVvQUZ1RTlmcVhUVGxHekN3UnZZUW5lNnZFdFdsV3FxRVFZOUY3UGdwUVhSU2R1MGlZRXFiUllaRnhWemp2ZkdxMHZzSGJmdFNwZ0pJSldmREpuNjQ0QQ?oc=5"
+  },
+  {
+   "paper": "The Daily Star",
+   "title": "Wave of US military aircraft positioning near Cuba: AFP analysis",
+   "topic": null,
+   "url": "https://www.thedailystar.net/news/world/news/wave-us-military-aircraft-positioning-near-cuba-afp-analysis-4370661"
+  },
+  {
+   "paper": "প্রথম আলো",
+   "title": "‘দোষের বেলায় কও, চাঁদেরও কলঙ্ক আছে। নিজের কলঙ্ক ঢাকতে ফিল্টার মারো’ — কোল্ড সুপারমুন",
+   "topic": "বিজ্ঞান ও প্রযুক্তি",
+   "url": "https://www.prothomalo.com/fun/rgmi2jzmyl"
+  },
+  {
+   "paper": "যুগান্তর",
+   "title": "সংসদে আ স ম রবের দ্বিতীয় জানাজা, অংশ নিলেন রাষ্ট্রপতি ও প্রধানমন্ত্রী",
+   "topic": "বাংলাদেশ বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1OSkFnN0pwVllKSFAxNFd3Y3N0amJid3gtN0RmQnBOOU4tUzdha0ZVWGxCdjVFV2hZS25JaGJuamFUY24teFpJV2JRWFFhT0kzRzdV?oc=5"
+  },
+  {
+   "paper": "দৈনিক ইত্তেফাক",
+   "title": "বিটিভিকে হতে হবে জনগণের মুখপাত্র: প্রধানমন্ত্রী",
+   "topic": "বাংলাদেশ বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMivARBVV95cUxPdDNHQ1NFcUczejhqbzZEQlZyNEY4OUQzVTU1bF9KZWpCYzZGeFg3bDdRRVlUcTZEd1BBeGl3SnJHV1F0UXdmck9KOG1NR1NZbnMxbGM0YTFERi1Ic1djTTRuRVJBNFdrWnRObkl1aXlmU2hYMVR0TlIxcGRiWkZXOEZ6dkFxRHBSUUtyek5YSjRjeGZOODZRV0R0b2pkMm5PTU1uR3czbzBYcm84RUJ4RGpPM0lsN21UVEotNE9OVlFfVHJTR2E4Y0ltX2l3WFA1MmRBOTJfay1hNHoyd2dDYm8yLWgxcklxZDNsQTlWUzZsbjRpZ0JXNUtpdUIybFpJS2p5cXAxVU1ZMFFmRnNTeEktRlZScFViX0g4d1VuaDAtM0VyMW5TQl9ETkRRT2hqMGZsYl9PYTB3U3NYTlZ5elQ3RVVjYktzUV9GV1kwZm5OWkdRY05EVGFwaDhraTNyYkhLUXctbDFmNTlFVHJnejVXM21hRFhJNFRHaXU1YThSRnhQRW1WczM1QXluNFVPdV80QVZCNzNnRmhsai1qeHNhakVFaFdJOEVaaU5HX0pBR0NrRWRhTmk3cDFFSEtZU0tZMFNtRUNXTTZsOVlhWEJGNFVWZ3N5ODZldVdWNmpxR0tNQXB2X1Z6c2tsR2gxakpTZmVBNm95ZHVPM0k4QlZDMXd6bEtNeGx2NnFPdnoydHZ1ekdWNXV1bVlGN1p4OFRiWXFScW1FQ1NrUS1CRW5Oc1llOGg5TVYtUdIBwgRBVV95cUxNS0tRZG80NTA0ejBjVG1JVlhQQmlDNlZvdjZhMl9GblJzYWdpeEdKNHVPdkYwd1ExQWpWYjcwOHZDZzRIM2tNUUZBNng3YWtjbU53ZDc0dzdyQzJlaW1GdERrOUFHQmNDU2VjeExmRk1pb1d4SkNYM2x4SUlfOTlWMV9RZFFwOTRBVnRNZDIzanJ5OE90ZDRsMjN2dmI0YnBZYWpQRDY2bmdLN1NBMXJIUXQ0dlNsWDZ0WGUydGpEc3FzTHh5d3RYQW5pRUJBMnR5bUtyU3JYMHhhRDA2ZXpTaXlhZXU5S19Ub3dSbm1zOVlqRkhpejhZRjdKSUlhNVNrM0NCM1VhU1dyLWhZNktTSlZOU0NUZTBoUTZOZERURVlycmlIMmtudC1uTWhqbnotdmt5V213V0cxRHUtY0xFaUs5NVh5RllBQ2RpUGpUbDBGWVBHdkE0NEZDOHMyWVVTRno1Y0RZal9kclkxT2lJTDFOdmFUQjZfMDBqb2pSQ2duVmp5SThqbmxGS3FCb3hxcVp3VDRQbnJmZ0pHNUJYWl9vbjYxR01iVFRKT0dFYlRvQ2Vld1NnbEI4S1FIOHlGTU1LUDlLS1VoeWxsNnYtY05weGY5ODBFTFdkUWpiUmdWX2Y1YWd6cmpDeE1xMW1yMHd1Z05PazJGajRIbjZ6NUFjNTQzWXhQZHFQUzd3MGpsbXpFM3Y0UEFWMGQxQ2V2TXVPcHdfcmtGY3RBb0tjcUJMMXZFVkYyN0Rwelh3T3dhQQ?oc=5"
+  },
+  {
+   "paper": "সমকাল",
+   "title": "যারা এক কাপড়ে পালিয়ে যায় তারা আয়োজন করে ফেরে না: বিদ্যুৎ প্রতিমন্ত্রী",
+   "topic": "বাংলাদেশ বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMimgZBVV95cUxOYmhianZuWk4yZDBLN2FFTGVMOENZVjJoTGV3dk9qQUQ0QlRDN3JxYlQ0ekd2T0Vpa0kyN3BISEpPM0cyZ0RvWk9fYzh6aEExMU1Fakd6RDJPMDdmZkIxdWRNY21iSEpjdUxielMzRlROOFFsRjM5RjE3MGp0NnZRRzBXX2RpR1Z1U09RZ2lHa1lOQVdMZ0hEbWxvQ3NzMmNrSkdZa1ZGSjRwdnBDaEhJdFpodlBRSEZiaVFtelBjTkFyWnlZaVhaQ0tKaTZBTkU1UlFXb19UNWlLUFNnQ2FXcThnUm83VzdWSFk2UTNXa2JBRWdnS2Y2bGVMNEpiUy1yd1o4OW9NVmNrdWlpa293Vmh1NERXcl9MYjk5TF9CS0ZiWmI5YnlBMC1jVldYTlpXM2p2cjlaVW0xYWFBS3lqekFjbUxIM1FtZWZIZjZhd1JMWlg4d1drVzBGUlkxdEhSWjlhMzdOLTRxcHYzanFzeEYteVAtZjNtYUZ2U2hCMXlOdHd6cHEySVNqbERaTWY0NUxtSG1vdFhBcW9maFozQ3pxczhwSlN1RDFMcnppMVBlX3M5RjZ1V2x1RnplU1JPblc5VDFZYnVuZW82MWh3dGJ5MF80c1VERWJzWTNtMFU0ODNrNDZoSzFBcmNpSlI0LVB4b2RDaVB3Wm9fVTJWNWRROFhLcDNIc2lWVWNFamJZSERxbnZMcENxa3lQZ1ZiVWtJT1RMR3VPWnJQZGhMRE9tZkdmUEZ3VUtRY09peFhDMGViRy01U0I3WFNEeXlKcFFVYnBnYnlBV2dZVk0yLUctNWxqb09VS2c4YTZWVG8wR19BV2F1cWotb1liRW0temFNWXZ1TVlaNFZXaWxUeXJlcDcwT1I5elJMN3E4NnA5ajZrTGZGUFVWeFJEdGpRdndtbjFSZUxZZ2MxT2tSLVdpcUJqbjdqQW92bU9zVVM4anhYOEVzczk0endyQ01ndFc5UzhEZE10T1A5MEJKYWNsck9TSmtnOFZBdW95b0t5Um05a1lEdnd2anA4eTNYbHlXR2ltWTc4Zw?oc=5"
+  },
+  {
+   "paper": "The Daily Star",
+   "title": "Be honest and skilled citizens",
+   "topic": null,
+   "url": "https://www.thedailystar.net/news/bangladesh/news/be-honest-and-skilled-citizens-4370651"
+  },
+  {
+   "paper": "প্রথম আলো",
+   "title": "ভূমি মন্ত্রণালয়ে ৩০২ পদে চাকরি, জেনে নিন আবেদনের পূর্ণাঙ্গ নিয়ম",
+   "topic": null,
+   "url": "https://www.prothomalo.com/chakri/chakri-suggestion/eke8u2w4j9"
+  },
+  {
+   "paper": "যুগান্তর",
+   "title": "যশোর সীমান্তে কঠোর নিরাপত্তা, বিজিবির সঙ্গে পাহারায় বিএনপি-জামায়াত",
+   "topic": "বাংলাদেশ বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1pc0FiZTMyeU1ES01TS3VDUkJuRjMxVU9PMlAwUy1aSW1XdlpqR1ZWX3l0N3FnNVlUZDlXV1VJVlBIQnZZNDFrV0RUWHB6TE1makIzd0hmaTA?oc=5"
+  },
+  {
+   "paper": "দৈনিক ইত্তেফাক",
+   "title": "আল-জাজিরার কার্যালয় বন্ধ করল পাকিস্তান সরকার",
+   "topic": "বাংলাদেশ বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMimgRBVV95cUxQWXRYdjltRE5LMGNmejNfc0pEbWhHY1N0Y2k2T0xNeXpCX0pzNjNFel9RaGNJWEcwMDBabnJRcTZ2N09LSzBfbm9FX2ttRC1CZENxVS1rU0U1dWhjd0l0aUxJNEhDZ1N2dDlpMGlRQlhqS0hRR1VNb2N5WktZc2VWSG1HaXBZVFZNOGRaVllMQ0pibVFfazYyVl82SjlZX0ZKLU5xV2dFckJMa3dHOW1XNFhFLTRwZXphdnNuSVpfUUVmekRueEFSbG1mdjZOMFR6VUd4QTQ4bVU5RzhDNEd1SHlFQUs0T2JzVmpyNjQ4V20wTFg5d2tUdUZLaEtka05MUm85TzJHWkdNSTlBSUM3dWNKRjZCMFBWMWgwMUZLbFhWYlVKdGpPTW1wWGFkck5aWEhUSk5ZWjlMMEdqQ0JBSW9NQlRCTmdneFBSRXYwWkZKMWtuQWFkcF9MZnhYQWFNLVJ4T3RUeTRWYnVncXNXdXVPY2QzaXhkeFhXbXVERFhzcWl6OWhMTFhwV0l3VlBqZl9Bd0FPcE5kaWJjXzFQaEtFWTZPR0lYS293bWhvOE5GWGlWT0ZQXzV1QjQwNnA5eVZMMDBZMC01b1E3VTVmdDNvb1A0RDREaVZwS29laXp6dUtfSkJzMndkTUEwWXNkb3kzejBZbXRjYURCdE4wZVJkNkdxZHZ3U3RIY29BMWpsN3BEdGM3MmFR0gGfBEFVX3lxTE9JeGN2d0VSbEpqaWpPbFB5eXpuVWdMbi1rTXBrWEs3OElfV3ItYTgwYXZ6UGljVm9ocXg0M05rOTB1OGdTZi1jcC1mS0MwbDhBdDUyeVBpQV9PQjdVQmI5TVlLNzdTdUc2ZjlrQjBLcXhNbHNIaGpScGxXczlNZnFoblp4ZDExY0FZb0IyV3ZXbjRvTk1lUGNxZ1dNbHVmWXBBTjJza0xBSnB2eUd6TjlCY2RrRUNHMWtqYmFVdk94WU56RXQ4eEtPX1NlUFg2SDd4RWgycjZuRUhSZlpOSjh2eS05TDFTdFFhbE94a3BVektyakVmZ2E3M2taWkpLUzRaQlVjbnBfNmc2Rm1tbjZ1ZkdkaG5hUUtkdEJoRFFlaG5uUFRCYUhaMUlxMjNLRlVNVDRGYWpsdTljOTB4RXRjLVNPM3hCa0x3ei0zRzEwVXpYeGpyRXE1N2tWbHJURnRkX3J3WjRwM25za21PSElUdEtwbDRVOGRoWXVOMkNPcnpmemVqZGVlR3BfOU1yczJMTnZqdnRLaktBZjA5bDNudlBXUzhtbHhjcnN5ekJzb0FicXZoZG1QLVM5N2M1NWEwTV9rSUl1d2VwZVdBUlJBNlVXV1ZId24tMElDWERQcGlzZDJSbjJWVjFWbGsybjRYcTNTemR0aW01dVE5MFlKNTE3dlNDYWRaRHBMOERhUGt5UWplbDFUcE1KdFI0UQ?oc=5"
+  },
+  {
+   "paper": "সমকাল",
+   "title": "মন্ত্রীর বাসায় বিস্ফোরণ, সাবেক মেয়র-এমপিসহ ৫ জনের বিরুদ্ধে মামলা",
+   "topic": "বাংলাদেশ বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMi8gVBVV95cUxNZ0VvWC1GWnNOaURiSEE2TVF6dWhmbkx2LUFCTk5mR01fT2JQMklzUVdnWmwwWEQ5c0txWnJWNXNfUGFoeGZ0STZJdF9PNGgyOURnZTlSaVNCckVWeEd2NVQ3ZVI2WVdBbGdxLXhwRGRLRkVYYzlLSHdKeGg0MUhOVkdkRHFmNVV0YWRqbUM0Rk40RkFEZ2xBMTdSTVQzejZ6bjh5RFFkendXQnVJNGhJcE02R2N2N1dqdWJiQ1Q4RDRpRHVfenREMDlCLWE5WGN3TU1Xc1FENl9xVTFaNl9BdU1BSWEyUVJLUHpQMEJkNFlpdlBvX3ZsOFJIb25GNTRKaDBCaEVJZVYyU2NyZWNuNHhuZEJOVkZCdElFRnQ2cnE0b3diekprT041NFc1R0ZRNk0tQ2EtdldoNl81WkVhdG9kcWQzS0RhcHZ1VTJYSUtGVU9vbjgzSmRkN3NDUUhRd1h5VjExQnlwUHluQk1Jemtwc21pbE55QnN6dHVEbjVmUnc1cHFCRU16dDRDYjFOc1ljanF0R2E2ak9ROXVNeXZmUWVIdk5wRllJQmFLRHRWXzhFZ1RJR1VfdTN1TlRISFJXQkl0TzlVWHNxOGk4TzY2cHRYNVBEVTJyS29iNFE1S0pOUUhaZEIwNkRqSzE2Y1BNMnBzaXdOclRGWF9zNm5qd3NhamkxVTZZdmMxSngtZDJXcjZMRHZLbGFCN1FYMXZJbEtjcmpOLWRPYlNHVnNDRTlyWWJTVHNGVFZUSFpOeU14bkJmdXZMX21KSlZsRjFsZEhBanEwX18wWHVsM0JGRnROeGpWVXdub3Z5M0M1RUQ5WkJLcmN4cUN6clhhd2VLRjZtcW9tRk5XY1REcldIa0hNNGR5Tm5maWJDOHNYMnpkZmxVdUZYV2FvcFRWRXFjV0NpR3RUX3JybWhmVDQ5UDNHWVYwelhXeUs0Z0EyNXZMM1hwb0FSVFg1VmNVQkxJRjdqQzR5ZzVldnhRTXZ3?oc=5"
+  },
+  {
+   "paper": "The Daily Star",
+   "title": "Govt to expand village-based family welfare centres",
+   "topic": null,
+   "url": "https://www.thedailystar.net/news/bangladesh/news/govt-expand-village-based-family-welfare-centres-4370641"
+  },
+  {
+   "paper": "প্রথম আলো",
+   "title": "শীতের সন্ধ্যায় গরম নিহারির টানে মানুষ ছোটেন ইয়ারুলের হোটেলে",
+   "topic": null,
+   "url": "https://www.prothomalo.com/bangladesh/district/inatvahjxs"
+  },
+  {
+   "paper": "যুগান্তর",
+   "title": "মার্কিন সেনাদের জন্য পাঁচ বছরের খরচ রেকর্ড ১০.২৫ বিলিয়ন ডলারে তুলছে জাপান",
+   "topic": "অর্থনীতি ও ব্যাংকিং",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pNUd4VXBDSlpYZkhxdFlCTzhzNkRMSDl3dGJDTjdRWldSTEZEQ2NxbzdXUll3SlREdllRbkJaanNpd0ZiSTZ4V0pQa3J3RnRjRFAtWnlkdTd3dw?oc=5"
+  },
+  {
+   "paper": "দৈনিক ইত্তেফাক",
+   "title": "দাউদ ইব্রাহিমের মুম্বাইয়ের বাসভবন ভেঙে ফেলার নির্দেশ হাইকোর্টের",
+   "topic": "বাংলাদেশ বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMipARBVV95cUxPc0FocU5DcWFlUjktSzh6cms3QTNLZ2U5R1czWUQ0VUh3eFV3MXlFcDdSdjktZmxybGJoaHJXeDhpOVEtRDk4Y2hMWEJwUW9ncTYtQlkyV1M4OGp3My14RTY3M21GV0hsSk5kT0o1YXRfNVdYc0ZoTVA3SzI2VUpValFFa3d4Yk1Td0ViYlVrTlZrbGxjMTBRUzVPTUg5MkVCM0x1UG5xLWZScFNuay1SVmhQeEFoUmN3TktFd0V0TkFuQUxqRFQ2Ny1nVEVpaWFpMmVxWnhXOXZGSTgwR1k1OWl1WVEzaklyUjhxZGZFejN3WWxOYmF2eFZPM1I1bF94and5Rmszdk5jOV9jOU52SVBRU1dMMlllOENJYU5IbU4yOUloOTJ2UEVfZk1oNHM4TnFUQ2I5NHNOTlpQZlJhQjJqQlN4RVNYSHNfN2Z4UWNTczdhajBpaUhwdXB5Mk9saFNBZEJWMklLWk9QOGxucWYwVFJmS1NCZ1pPa3dFbnBuX1RKWFZuZk9fdy1CcUhXald0VENrVzl6eklUR2FwNWRSRkgwMFF5S2c3RmVLYmNsY3k1eUg1RWFaUFRnU2tRX0Y2M3JvdERvRjZua1hFT3FNS2VFaW11WE85WWx5WXZ3b3d2WEpiWFlRd0hGYXUwU2lXdmJuSlBteThMQ2ZlMHZyb0JnZXladGJNU1dqSzRFRzJwT3NjTnNnVHRoMWdTdV9kZNIBqgRBVV95cUxOTTVOS3pGNGx4Mjk4Y3d2NXNsUFJ3WHhHejRtZmJPN0xLSmtreXp2bVhzSlZxeFlvSGwtejVMbksxUTNwVmtFSDBkM2M1Y0FGeEpRZ29yYjV1YTBKWGNCVkV0bWdNaEkta1lPQVhWWENRNU5faGJQejNDdDZfMWtmUkpoTzE3V2lxanpZa0N3UHl2MS1KQmllNkhlTUF4ZFNzVkxybjdGRXNyRWtxM0dDVE5YZzhZcWtPSkZtdVVhWUpxaUFrLW1JblJydnlyaTJ0dE4yYXhua19fLXJPNmNuc0dEamhFSmNNeUVFNmZ6VTdxamhRcTRLTEs5bG9xXzNJMVFaR0Rha0VuNzMyLVBIbFhyNzR5d2trTzlwUDJOaHR1M3JXaE1DcUVHMVlIRFhpa1JqaTVXZGlobXlDTG10UGJ2LXN4RkxhMDRUVmo0VXFyNnpwUDdCM1RFcEVmUkRWcUxLQi1Dd2ZYM0dzTUFmbWlXc1lsS3N5VkxySDUyY2t5NlB0eUg1LWdYTFp3cU9FWnZJc0lWYTAxVlkzWkRPUFV2M1ltS2QyMWR2Rk43OXJGZFY2ZUxGU3NFVnN0RTJMc2gyUHRNRFNRNjRueW9SOUVDUFhqLTRQckpXWXp4OFJjRWgzTXQ2SmpuemlZOW4xa1dVbXFZdlJDY3BWOGZNVjkwbHd4dldrMEt2YnlYTDNfYmV0cWlUMWpjTklGYUZzM3l6T29mc0pOZw?oc=5"
+  },
+  {
+   "paper": "সমকাল",
+   "title": "শেখ হাসিনার দেশে ফেরার গুঞ্জন, বাংলাবান্ধা বন্দরসহ সীমান্তে ৩ স্তরের নিরাপত্তা",
+   "topic": "আন্তর্জাতিক বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMijwdBVV95cUxQT3lqUEdkenN2MF9MUnhRRWNILVJ2aE1DYmRTUmlvVkdFbmd4LWlydE95aFZwVGlsOWJXNEJ0bW1uRTNBc3dUOVBadkp2ZVMyUDRHdHJ4dzBJNmpLekJHaWFwaUgxZHF5SEFqc1hGUl9LOFV0UklhTldiZ0hYcnVwTVhDM2liTDZxa3UyMy1QY2dERmMtc0QxaUJrbVduQ2FWMXg5TnJlLVotU1prUVR0UXZCTTBFRVF2d3JBMl9PM1hmLVY4TUdZWWcwa3pDckc1REllU0JmS2JtdnFCbllQOThBTjB1MGVydHVhUWFzQUVuSVlrYXd6RGR6UEtZbDZ5WHNsZXYwTGhNYWJTcHM3QXROcjNXS08xVG9LME8xZk1VNThVaU5iUXQyaWp4RzlVcjktZVk2MTFHWGN3RW1zMnRYUHFnRUp2a2RKYUZYekRMNXJlWTl2OTNyNWtRY0lOcGlaOEpmUDZKdlo5X1AxV05GY3VSOFdaLTdxLXBUVnBMLVpjV1VYLXY3RWFqYmRheE5tSG5RX002eXhaV3NLamwwb1o3RzV1UVBGN2NyeW92Ym5CM281ZGpDQTU3aGNoTC11MnpxTDJiSXdTaV9nbjBlMnZUYklsVmcya3NqaHJJaGxCcjJiUTJwZGhadV96bi11M3lmbE9YUUZGR242V010NVlyXzZMaTJOZVBEQkptVGxONW8zeUVIVmhJQWVoSzdHYl92N01WaDF6U3o1akV2N0IySkVsTkFwcGFIQ3N6UnpCZXBscGtDMzgzNXM3RzlTRHlUVGJIUzZKazVIZ0tCWnltYkJaNmc5RG9HX0QzTHNDU1N5d3Y5TFJhbUxlb2RudjZuYkEyQ0p0SmdpM3U3T0FlNThiZ1czZkZXOVFVMEk2cjdoNGJ1VTdYS1RvUzA5NzQ4X09GbWVwbk1mYXVDYWNkZi1HQXJ2Z0J1NnpCdDZqbF8zVEZveGxUX1lia2hjdTVDcEhuNVl5c0YzNzkxMTU2eE1tZFZpNmpWUFM5MVlBUmdCb25kUXoweDduUzQtQ1hTSTJLM2g5STZXS3B2OFpOUlhwZXFQLTdIaWlvWjYyOTRtek1ZRzljcTlzVEgyS0I4SDRBMFRYdXhVNVZMVXRSRUd5dFcyaURiY3pYNkdhMEhadDVsTnR2ZEdXc21NNzRKRDg0X0xOUmlQYU9mS2tvaVRwRnJfcHY5aw?oc=5"
+  },
+  {
+   "paper": "The Daily Star",
+   "title": "Two more die with measles-like symptoms",
+   "topic": null,
+   "url": "https://www.thedailystar.net/news/bangladesh/news/two-more-die-measles-symptoms-4370636"
+  },
+  {
+   "paper": "প্রথম আলো",
+   "title": "আজ থেকে ৩০ কোম্পানির শেয়ারে স্ক্রিপ নেটিং, কী সুবিধা, কার লাভ তাতে",
+   "topic": null,
+   "url": "https://www.prothomalo.com/business/market/wle6itzde8"
+  },
+  {
+   "paper": "যুগান্তর",
+   "title": "শীত ও তাপমাত্রা নিয়ে আবহাওয়া অফিসের নতুন বার্তা",
+   "topic": "পরিবেশ ও জলবায়ু",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5FZHNCSi1wdC02TlV6SlJyUWlsVXhCU3I5X2V4dXNhV0xIaER3WUxsX3VfOEc2TjJCbUp6MW1kbkVlemxkbnl1NVQ5OGlmREZPTGRfblFRWW5ianYz?oc=5"
+  },
+  {
+   "paper": "দৈনিক ইত্তেফাক",
+   "title": "চোখ রাঙানি দিয়ে বাংলাদেশের মানুষকে ভীত-সন্ত্রস্ত করা যাবে না: সমাজকল্যাণমন্ত্রী",
+   "topic": "বাংলাদেশ বিষয়াবলি",
+   "url": "https://news.google.com/rss/articles/CBMiygRBVV95cUxQOC1VWnBzSjhOZUkwbHYtUm5VNW9iZDUxX2t2b2ZvUFV2bEc5LTI3NWF6bGpBZXMzNzkzNE9PZV9fRXhBa21iRW5FM2hxSmdNU0dKRzBnX2g5dE1CT1lSYWcyRDIyREJUTnVRelJfNlB6dHFTVDRWY0NHYjlMM1E1S0wzN1VjNWIyWXNIRUxpaGRrd2JJRlY2RG9iNHl1TDZnbVJuODRySEpTbC1HWlFDV1ZYTnVvNWVPX1ZlWnVBdkhWc1RxUE4wSGRLbHNXV2tNbHFkQndaVVQxSDVpRk1FN1g2d3FBd1BhbUJDaWcxRFZES0lzbDByWnFPYVhmM2RnLVhyN19LRTNiR094QXVMQ3NrS0h4eXZYbzA0WjdDREhSUFIzVHdYa3hGaU9VbWJoNk95c3VsNXIyaXNsV212LURseGE3dElyMm45aDQ2dnh2cEMzaGJHNXZScG1mRTM0SWxDbkJSb24xZzBoTFVpSzhCaDFSQ3Z3SVNLYUdsRmNJOEZtdUwtNFdqZGticWt3MGYxdnlRbjJsMnRZOEhIWmhSdHlnN29WZGh6YUNPNVhEWHAzUG0xMUg3d1NTdzgxSnZjc2xJQXVmSEdjTVBkcFZWUjdpOFM1Zmp1V0hma05mUlBHdjcyOWJfY0JmRUlYdUJabWJZWkI1M1hqMmwtOUMzT21PR05Ebk1PdXNsbHhRUGxtVDZKb0F0VHRsRXpKR1JuOEZCbkdKcEpqcEozY2xpemc1am1rbWY2ZjVnSTdOYmhrOExhVzhn0gHPBEFVX3lxTE9RaUQ1RnMwMzZqdFhfeHF4NjJsQ3h1c0JtME9vVFpjTkkwVVFmenlScUp3cVNPdjRmcnhVN1UxY2pvR2tpRThSZTRVRVdTTUpXUG1NOEJwY2FJUU5XcTZvRWwtRWhaTnNrQ3FveHpWdF9MSGQ2Y2ctalQtNFZ1UW5UbnQzdm5fZmozaVJ3TE5Gb2c3S0xUaUs3Nmp2TmVDZGVyNWszNUtCeVpZaFdENTM3TEI2eWdRbUtGZjVQUkRVemMyenVuY3YwV3E4MmlvQk5iaWRaTDh3TEVYZU1NLVUxVmVMXzZhLVlXcUhpQ1QzWWVsRjdPTklzcVVpN1RRYm5NU1RqOWtRLXZyNWRmb2tpcWZCamp4OG8wb2hkZFVHWEM1Zk1Fa3QyNkNxaTI1YTcyazB5Uk9aRU82VVU5ckRJTmplaVdWbGFrR0IwQjBwU0xwVWpaNUl5RnE2a01BRkdiUk96aGFhRnJUYXlEb2kyMzRGcUN0YlpURWN5WXNyYTJWUk5jeDVqT3dWYU9YTEhWbURkQThtZlNLN2UxZkR0YVJIcEZObVdlM1lEYUNFWFNNSUxFUTdmRGZrQXh1d1pNTFlCczhQczFNQkxzNXpXLU80V1duVi1Qdm0zR2N0YjNMbVBxNHNGenI3MzRoREd0UjJaeExsamhjaXhhU1hSVklSX2hobEstamJUcW9wME5UY2l0cjRRcVc0dFNIWkVYMXlsRzduckhpTjlJYTVWTElDaHBzT2otSzE0Nnp0UzJ4M0hScHl4WXdscnAySQ?oc=5"
+  },
+  {
+   "paper": "সমকাল",
+   "title": "জলবায়ু অভিঘাতে ঝুঁকিতে নারী শ্রমিকের জীবন",
+   "topic": "পরিবেশ ও জলবায়ু",
+   "url": "https://news.google.com/rss/articles/CBMiiwRBVV95cUxPcVRnU0VOUWxvdjdkRWtCSVo0c09OdUlGc2M4VGhDNmRHLWFuclBEOEVhb1FXdGwxekFPMC0xQlZnYWcweWczZlVXU1pIN2t6UGFEZlBVOGlqV3BRWGZZVzhDTS1vc2N4dDhxMXh6TXd0dTBjMHVkbGllNGFDRlFuRUlrMkNZclk5UHBhUkcyOFYxVUd2WXp4WW5iaFZCR1hVanJtb2Rpam1fSHdld1hTaUp3MHd2Y3prZ19DUTU1cDJmU1N6bG0yUUpQRkg4X2ZBNTdtazJ0TGllajJJbXpJLUhicV9LbzF4OW1faktsSzJOM05IMndSeFZNTGI0Y0dGTlV2RTRiUmEyOGJJWnJaOUNFNzNiYThYdERfZDMza0ZUUWZHNFRraVNQV1JVaHYtWHU4LVdCeGM0b3RUZXVNTDB6NXVpQmIxNjcwM1Yxa2tSeUNzQkVJaHpGYUllbTBuTWZ3andyZHN5bkJkdmZrWWJtWm5wU19fa1MtY2xBcmstdVJaUWJOSnpKTU5DY0VwekY4dWpPOVpzUkdPMTlNRTgtYlVoZVJxZ0tIUE9uZlgzaDFCNm5nRnZVRkhBM0d3Z1ZjbDFUTnlCeEtfcnEtN2FJa01jQzRJRHJCVFhLN0NETFZxaVNSQy1HdXJmSmo5TUVpaklvdzlxbUtHYXJKcjhsQkt6MmtMcmxN?oc=5"
+  },
+  {
+   "paper": "The Daily Star",
+   "title": "Violence won’t topple govt",
+   "topic": null,
+   "url": "https://www.thedailystar.net/news/bangladesh/news/violence-wont-topple-govt-4370626"
+  }
+ ],
+ "updatedAt": "2026-12-27"
+};
+const cats={government:'সরকারি',bank:'ব্যাংক',private:'বেসরকারি',ngo:'এনজিও',international:'আন্তর্জাতিক'};
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const today=new Date();today.setHours(0,0,0,0);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fmt(d){if(!d)return'—';return new Date(d+'T00:00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})}
-document.getElementById('stats').innerHTML=`<div class="stat"><b>${DATA.jobs.length}</b>মোট চাকরি</div><div class="stat"><b>${DATA.jobs.filter(j=>new Date(j.deadline)>=today).length}</b>চলমান</div><div class="stat"><b>${DATA.headlines.length}</b>হেডলাইন</div>`;
-const tabs=document.getElementById('tabs');
-Object.entries(cats).forEach(([k,v])=>{const b=document.createElement('button');b.className='tab'+(k=='all'?' on':'');b.textContent=v;b.onclick=()=>{cat=k;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');render()};tabs.appendChild(b)});
+document.getElementById('datePill').textContent='📅 '+new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const upd=new Date((DATA.updatedAt||'2026-12-27')+'T08:36:00');
+document.getElementById('updated').textContent='সর্বশেষ হালনাগাদ: '+upd.toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'})+', '+bn('8:36')+' AM';
+document.getElementById('hlNote').textContent='হেডলাইন হালনাগাদ: '+upd.toLocaleDateString('bn-BD',{day:'numeric',month:'long'})+' সকাল '+bn('8:36')+' AM · বিসিএস ও প্রতিযোগিতামূলক পরীক্ষায় আসার মতো হেডলাইন আগে সাজানো হয় · হেডলাইনে চাপ দিলে মূল খবর খুলবে';
+
+let view='home',saved=JSON.parse(localStorage.getItem('savedJobs')||'[]'),tracker=JSON.parse(localStorage.getItem('trackerJobs')||'{}');
+const active=j=>new Date(j.deadline+'T00:00:00')>=today;
+const cnt=f=>DATA.jobs.filter(j=>active(j)&&f(j)).length;
+const navItems=[
+ ['home','🏠 হোম',cnt(()=>true)],
+ ['latest','✨ সর্বশেষ চাকরি',cnt(()=>true)],
+ ['government','🏛 সরকারি',cnt(j=>j.category=='government')],
+ ['bank','🏦 ব্যাংক',cnt(j=>j.category=='bank')],
+ ['private','🏢 বেসরকারি',cnt(j=>j.category=='private')],
+ ['ngo','🤝 এনজিও',cnt(j=>j.category=='ngo')],
+ ['international','🌐 আন্তর্জাতিক',cnt(j=>j.category=='international')],
+ ['saved','🔖 সংরক্ষিত',saved.length],
+ ['tracker','📋 আবেদন ট্র্যাকার',Object.keys(tracker).length]];
+function renderNav(){
+ document.getElementById('nav').innerHTML=navItems.map(([k,label])=>{
+  let c=k=='saved'?saved.length:k=='tracker'?Object.keys(tracker).length:navItems.find(x=>x[0]==k)[2];
+  return `<button class="${view==k?'on':''}" onclick="setView('${k}')">${label} <span class="cnt">${bn(c)}</span></button>`}).join('');
+}
+function setView(v){view=v;renderNav();render();document.getElementById('grid').scrollIntoView({behavior:'smooth',block:'start'})}
 function render(){
- let list=DATA.jobs.filter(j=>(cat=='all'||j.category==cat)
-  &&(!document.getElementById('fresh').value||j.fresherFriendly)
-  &&(!document.getElementById('savedOnly').checked||saved.includes(j.id))
+ let list=DATA.jobs.filter(j=>{
+  if(view=='saved')return saved.includes(j.id);
+  if(view=='tracker')return tracker[j.id];
+  if(cats[view])return j.category==view;
+  return true;})
+  .filter(j=>(!document.getElementById('fresh').value||j.fresherFriendly)
   &&((j.organization+' '+j.position).toLowerCase().includes(document.getElementById('q').value.toLowerCase())));
- if(document.getElementById('sort').value=='new')list=[...list].reverse();
+ list=[...list].sort((a,b)=>document.getElementById('sort').value=='new'?b.id-a.id:new Date(a.deadline)-new Date(b.deadline));
  document.getElementById('grid').innerHTML=list.length?list.map(j=>{
   const dl=new Date(j.deadline+'T00:00:00'),exp=dl<today,soon=!exp&&(dl-today)/864e5<=3;
   return `<article class="card ${exp?'exp':''}"><span class="badge">${cats[j.category]||j.category}</span>
@@ -68,14 +928,22 @@ function render(){
   ${j.vacancies?'পদসংখ্যা: '+esc(j.vacancies)+'<br>':''}শেষ তারিখ: <b>${fmt(j.deadline)}</b>
   ${j.note?'<br>'+esc(j.note):''}<br>সূত্র: ${esc(j.sourceName||'')}</div>
   ${j.sourceUrl?`<a class="btn" href="${esc(j.sourceUrl)}" target="_blank" rel="noopener">আবেদন / বিস্তারিত</a>`:''}
-  <button class="save" onclick="toggleSave(${j.id})">${saved.includes(j.id)?'★ সেভ করা':'☆ সেভ করুন'}</button></article>`}).join('')
-  :'<p>কোনো চাকরি পাওয়া যায়নি।</p>';
+  <button class="save" onclick="toggleSave(${j.id})">${saved.includes(j.id)?'★ সংরক্ষিত':'☆ সংরক্ষণ'}</button>
+  <button class="track" onclick="toggleTrack(${j.id})">${tracker[j.id]?'✓ ট্র্যাকারে আছে':'＋ ট্র্যাকার'}</button></article>`}).join('')
+  :'<p class="empty">এখানে এখনো কোনো চাকরি নেই।</p>';
 }
-function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!=id):[...saved,id];localStorage.setItem('savedJobs',JSON.stringify(saved));render()}
-['q','fresh','sort','savedOnly'].forEach(id=>document.getElementById(id).addEventListener('input',render));
-render();
+function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!=id):[...saved,id];localStorage.setItem('savedJobs',JSON.stringify(saved));renderNav();render()}
+function toggleTrack(id){tracker[id]?delete tracker[id]:tracker[id]='আগ্রহী';localStorage.setItem('trackerJobs',JSON.stringify(tracker));renderNav();render()}
+['q','fresh','sort'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+renderNav();render();
+
 let hi=0,paused=false;
-function showHl(){const h=DATA.headlines[hi];if(!h)return;document.getElementById('hl').innerHTML=`<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a><div class="meta">${esc(h.paper)} • ${esc(h.topic||'')}</div>`}
+function showHl(){const h=DATA.headlines[hi];if(!h)return;
+ document.getElementById('hlCounter').textContent=bn(hi+1)+' / '+bn(DATA.headlines.length);
+ document.getElementById('hlPaper').textContent=h.paper||'';
+ const t=document.getElementById('hlTopic');t.textContent=h.topic||'';t.style.display=h.topic?'':'none';
+ const a=document.getElementById('hlTitle');a.textContent=h.title;a.href=h.url||'#';
+ document.getElementById('hlBar').style.width=((hi+1)/DATA.headlines.length*100)+'%';}
 document.getElementById('next').onclick=()=>{hi=(hi+1)%DATA.headlines.length;showHl()};
 document.getElementById('prev').onclick=()=>{hi=(hi-1+DATA.headlines.length)%DATA.headlines.length;showHl()};
 document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'▶':'⏸'};
