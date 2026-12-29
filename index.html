@@ -45,7 +45,7 @@ input,select{background:rgba(35,16,58,.55);color:#fff;border:1px solid rgba(255,
 .badge.exp{background:#8b2e2e;color:#fff}.badge.soon{background:#d99a2b;color:#201400}
 h3{margin:10px 0 4px}.org{color:#f2b8d8;font-weight:600}.meta{color:#e8d5e8;font-size:14.5px;line-height:1.65}
 a.btn{display:inline-block;margin-top:10px;background:linear-gradient(90deg,#cab5a7,#f2b8d8);color:#3a174f;padding:9px 16px;border-radius:10px;text-decoration:none;font-weight:700}
-button.save,button.track{margin-top:10px;margin-left:8px;background:transparent;border:1px solid #f2b8d8;color:#f2b8d8;padding:9px 14px;border-radius:10px;cursor:pointer;font:inherit}
+button.save,button.track,button.reminder{margin-top:10px;margin-left:8px;background:transparent;border:1px solid #f2b8d8;color:#f2b8d8;padding:9px 14px;border-radius:10px;cursor:pointer;font:inherit}
 section{margin:34px 0}h2{color:#f2b8d8}.papers{display:flex;gap:12px;flex-wrap:wrap}.papers a{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid rgba(255,170,220,.6);padding:14px 20px;border-radius:14px;text-decoration:none;min-height:64px;flex:1 1 180px;transition:transform .15s,box-shadow .15s}.papers a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}.papers img{max-height:38px;max-width:190px;width:auto;height:auto;object-fit:contain;display:block}
 footer{text-align:center;color:#d3aed0;padding:26px 16px;font-size:14px}
 .empty{color:#e8cfe4;padding:30px;text-align:center}
@@ -118,7 +118,7 @@ button.remind{margin-top:10px;margin-left:8px;background:transparent;border:1px 
 
 <div class="controls"><input id="q" placeholder="চাকরি খুঁজুন — প্রতিষ্ঠান বা পদের নাম…">
 <select id="fresh"><option value="">সব অভিজ্ঞতা</option><option value="1">ফ্রেশারদের জন্য</option></select>
-<select id="sort"><option value="deadline">ডেডলাইন অনুযায়ী</option><option value="new">নতুন আগে</option></select></div>
+<select id="sort"><option value="deadline">ডেডলাইন অনুযায়ী</option><option value="new">নতুন আগে</option><option value="match">🎯 ম্যাচ স্কোর অনুযায়ী</option></select></div>
 <div class="grid" id="grid"></div>
 
 
@@ -160,12 +160,12 @@ document.getElementById('hlNote').textContent='হেডলাইন হাল�
 
 let profile=null;try{profile=JSON.parse(localStorage.getItem('cvProfile')||'null')}catch(e){}
 let reminders={};try{reminders=JSON.parse(localStorage.getItem('jobReminders')||'{}')}catch(e){}
-function fillProfile(){if(!profile)return;pfDegree.value=profile.degree||'';pfSubject.value=profile.subject||'';pfCgpa.value=profile.cgpa||'';pfExp.value=profile.exp||'';pfSkills.value=profile.skills||'';
+function fillProfile(){if(!profile)return;document.getElementById('pfDegree').value=profile.degree||'';document.getElementById('pfSubject').value=profile.subject||'';document.getElementById('pfCgpa').value=profile.cgpa||'';document.getElementById('pfExp').value=profile.exp||'';document.getElementById('pfSkills').value=profile.skills||'';
  document.getElementById('profileMsg').textContent='✅ প্রোফাইল সেভ আছে — প্রতিটি কার্ডে ম্যাচ % দেখাচ্ছে।';}
 function saveProfile(){profile={degree:pfDegree.value,subject:pfSubject.value.trim(),cgpa:pfCgpa.value,exp:pfExp.value,skills:pfSkills.value.trim()};
  if(!profile.degree&&!profile.subject&&!profile.skills){document.getElementById('profileMsg').textContent='অন্তত ডিগ্রি, বিষয় বা স্কিলের একটি দিন।';profile=null;return}
  localStorage.setItem('cvProfile',JSON.stringify(profile));
- document.getElementById('profileMsg').textContent='✅ হয়ে গেছে — নিচের প্রতিটি কার্ডে আপনার ম্যাচ % ও কারণ দেখুন।';render();}
+ document.getElementById('profileMsg').textContent='✅ হয়ে গেছে — নিচের প্রতিটি কার্ডে আপনার ম্যাচ % ও কারণ দেখুন। সেরা ম্যাচগুলো আগে সাজানো হয়েছে।';document.getElementById('sort').value='match';render();document.getElementById('nav').scrollIntoView({behavior:'smooth',block:'start'});}
 function clearProfile(){profile=null;localStorage.removeItem('cvProfile');['pfDegree','pfSubject','pfCgpa','pfExp','pfSkills'].forEach(id=>document.getElementById(id).value='');
  document.getElementById('profileMsg').textContent='প্রোফাইল মুছে ফেলা হয়েছে।';render();}
 function matchScore(j){if(!profile)return null;
@@ -256,19 +256,25 @@ function render(){
   return true;})
   .filter(j=>(!document.getElementById('fresh').value||j.fresherFriendly)
   &&((j.organization+' '+j.position).toLowerCase().includes(document.getElementById('q').value.toLowerCase())));
- list=[...list].sort((a,b)=>document.getElementById('sort').value=='new'?b.id-a.id:(a.deadline?new Date(a.deadline):new Date('2999-01-01'))-(b.deadline?new Date(b.deadline):new Date('2999-01-01')));
+ const sortMode=document.getElementById('sort').value;
+ list=[...list].sort((a,b)=>{if(sortMode=='match'&&profile){const d=(matchScore(b)?.score||0)-(matchScore(a)?.score||0);if(d)return d}return sortMode=='new'?b.id-a.id:(a.deadline?new Date(a.deadline):new Date('2999-01-01'))-(b.deadline?new Date(b.deadline):new Date('2999-01-01'))});
  const card=j=>{
   const dl=j.deadline?new Date(j.deadline+'T00:00:00'):null,soon=dl&&(dl-today)/864e5<=3;
+  const ms=matchScore(j),cd=countdownText(j);
   return `<article class="card"><span class="badge">${cats[j.category]||j.category}</span>
-  ${soon?'<span class="badge soon">শীঘ্রই শেষ</span>':''}
+  ${cd?`<span class="badge count${daysLeft(j)===0?' today':''}">${cd}</span>`:''}
+  ${ms?`<span class="badge match">🎯 CV ম্যাচ ${bn(ms.score)}%</span>`:''}
+  ${soon&&daysLeft(j)>0?'<span class="badge soon">শীঘ্রই শেষ</span>':''}
   <h3>${esc(j.position)}</h3><div class="org">${esc(j.organization)}</div>
   <div class="meta">${j.eligibility?'যোগ্যতা: '+esc(j.eligibility)+'<br>':''}
   ${j.salary?'বেতন: '+esc(j.salary)+'<br>':''}${j.location?'স্থান: '+esc(j.location)+'<br>':''}
   ${j.vacancies?'পদসংখ্যা: '+esc(j.vacancies)+'<br>':''}শেষ তারিখ: <b>${j.deadline?fmt(j.deadline):'দেওয়া নেই'}</b>
   ${j.note?'<br>'+esc(j.note):''}<br>সূত্র: ${esc(j.sourceName||'')}</div>
+  ${ms?`<div class="matchBox">🎯 <b>CV ম্যাচ ${bn(ms.score)}%</b> — ${esc(ms.reason)}</div>`:''}
   ${j.sourceUrl?`<a class="btn" href="${esc(j.sourceUrl)}" target="_blank" rel="noopener">আবেদন / বিস্তারিত</a>`:''}
   <button class="save" onclick="toggleSave(${j.id})">${saved.includes(j.id)?'★ সংরক্ষিত':'☆ সংরক্ষণ'}</button>
-  <button class="track" onclick="toggleTrack(${j.id})">${tracker[j.id]?'✓ ট্র্যাকারে আছে':'＋ ট্র্যাকার'}</button></article>`};
+  <button class="track" onclick="toggleTrack(${j.id})">${tracker[j.id]?'✓ ট্র্যাকারে আছে':'＋ ট্র্যাকার'}</button>
+  ${j.deadline?`<button class="reminder" onclick="setReminder(${j.id})" title="ডেডলাইনের ১ দিন আগের ক্যালেন্ডার রিমাইন্ডার (.ics) ডাউনলোড হবে। ইমেইল রিমাইন্ডার Muse Space সংস্করণে আছে।">${reminders[j.id]?'🔔 রিমাইন্ডার সেভ আছে':'🔔 রিমাইন্ডার'}</button>`:''}</article>`};
  let html='';
  if(view=='foreign'){['Gulf','Asia','Europe/Cruise'].forEach(rg=>{const g=list.filter(j=>(j.region||'Gulf')==rg);if(g.length)html+='<div class="grouphead">✈️ '+rg+' ('+bn(g.length)+')</div>'+g.map(card).join('')})}else html=list.map(card).join('');
  document.getElementById('grid').innerHTML=list.length?html
